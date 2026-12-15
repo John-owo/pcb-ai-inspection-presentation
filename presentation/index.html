@@ -1,0 +1,533 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI-Powered PCB Visual Inspection — Pilot Proposal</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="css/deck.css">
+<link rel="stylesheet" href="css/slides.css">
+<link rel="stylesheet" href="css/dark.css">
+<link rel="stylesheet" href="css/line.css">
+</head>
+<body>
+<div id="viewport">
+<div id="stage">
+<svg id="line-svg" width="1920" height="1080" aria-hidden="true"></svg>
+<svg id="tether" width="1920" height="1080" aria-hidden="true"><path d=""/></svg>
+<div id="world">
+
+<!-- ============ A · OPENING (Speaker A — Monkey) ============ -->
+<section class="slide paper" id="s-title" data-section="opening" data-speaker="A" data-title="Opening — a tiny defect" data-foot="none" data-time="11">
+  <div class="half-r" style="width:1060px"><img src="media/renders/hero_macro_defect.jpg" alt="Macro render of a PCB with a solder bridge between two chip leads" style="object-position:72% 50%"></div>
+  <div class="mark stop" style="left:1585px;top:472px;width:120px;height:100px"><i></i><b>Solder bridge</b></div>
+  <p class="tag t-tag">Pilot proposal for quality management</p>
+  <h1><span class="nw">AI-powered</span> PCB visual inspection</h1>
+  <div class="ybar"></div>
+  <p class="lead sub">A proposal to pilot it on one production line</p>
+  <p class="meta">English final presentation · 15 December 2026</p>
+  <p class="caption br on-img">3D render made for this presentation</p>
+  <aside class="notes">
+    <p class="cue">[A · Monkey] [slide appears — pause, let the image land]</p>
+    <p>Please Imagine this scene: a tiny solder defect on a PCB and past inspection.</p>
+  </aside>
+</section>
+
+<section class="slide paper" id="s-chain" data-section="opening" data-speaker="A" data-title="One tiny defect, real consequences" data-label="Opening" data-time="22">
+  <h2 class="head">One missed defect can travel all the way to the customer.</h2>
+  <div class="track">
+    <div class="line"></div>
+    <div class="stop-pt s1"><span class="dot"></span><h3>Tiny solder defect</h3><p>passes inspection</p></div>
+    <div class="stop-pt s2"><span class="dot"></span><h3>Assembled and shipped</h3><p>inside a finished product</p></div>
+    <div class="stop-pt s3"><span class="dot"></span><h3>A few days later</h3><p>the product is in use</p></div>
+    <div class="stop-pt s4"><span class="dot"></span><h3>The product fails</h3><p>at the customer</p></div>
+  </div>
+  <div class="costs" data-step="1">
+    <p class="costs-lead">What the factory then deals with</p>
+    <ul><li>Customer complaints</li><li>Costly compensation</li><li>Damaged business trust</li></ul>
+  </div>
+  <p class="caption bl">Illustrative scenario</p>
+  <aside class="notes">
+    <p>It gets assembled into a finished product and shipped to a customer. A few days later, the product fails.</p>
+    <p class="cue">[click → consequences appear]</p>
+    <p>Suddenly, your factor is dealing with customer complaints, costly compensation, and damaged business trust—all cost because of one missed tiny defect.</p>
+  </aside>
+</section>
+
+<section class="slide paper" id="s-bg" data-section="opening" data-speaker="A" data-title="Background — smaller, more complex boards" data-label="Opening" data-time="33">
+  <p class="tag" style="position:absolute;left:120px;top:110px">The quality challenge</p>
+  <h2 class="bghead">Parts keep shrinking.<br>The quality bar<br>does not.</h2>
+  <p class="body bgtext">Most factories still rely on manual inspection or traditional automated optical inspection (AOI). Both helped for years, and both are starting to struggle with today’s boards.</p>
+  <div class="panel drawing">
+    <p class="dtitle">Chip resistor case sizes, drawn to scale</p>
+    <div class="scalebar"><i></i><span>1 mm</span></div>
+    <div class="parts">
+      <div class="part"><div class="chipc" style="width:220px;height:138px"></div><b>0805</b><span>2.0 × 1.25 mm</span></div>
+      <div class="part"><div class="chipc" style="width:176px;height:88px"></div><b>0603</b><span>1.6 × 0.8</span></div>
+      <div class="part"><div class="chipc" style="width:110px;height:55px"></div><b>0402</b><span>1.0 × 0.5</span></div>
+      <div class="part"><div class="chipc" style="width:66px;height:33px"></div><b>0201</b><span>0.6 × 0.3</span></div>
+      <div class="part"><div class="chipc" style="width:44px;height:22px"></div><b class="hl">01005</b><span>0.4 × 0.2</span></div>
+    </div>
+    <p class="dsrc">Imperial case codes, length × width. Source: Wikipedia, “List of electronic component packaging types” [S19]</p>
+  </div>
+  <aside class="notes">
+    <p>In electronics manufacturing, PCBs are getting smaller in size and more complex in structure every year.</p>
+    <p>As quality management supervisors, you face a tough challenge every day: how to maintain high product quality under tight time pressure.</p>
+    <p>Right now, most factories rely on manual inspection or traditional automated optical inspection. While these methods used to be very helpful, they are starting to struggle with today’s products.</p>
+  </aside>
+</section>
+
+<section class="slide paper" id="s-goal" data-section="opening" data-speaker="A" data-title="Objective &amp; overview" data-label="Opening" data-time="25">
+  <div class="half-r" style="width:700px"><img src="media/renders/hero_station.jpg" alt="Render of the proposed inspection station" style="object-position:78% 50%"></div>
+  <p class="tag" style="position:absolute;left:120px;top:110px">Our goal today</p>
+  <h2 class="goal">Start <span class="nw">AI-powered</span> visual inspection on one production line first.</h2>
+  <ol class="agenda">
+    <li><b>Problem</b><span>Where today’s inspection falls short</span></li>
+    <li><b>Solution</b><span>Our AI system and how it works</span></li>
+    <li><b>Benefits</b><span>Value, costs and feasibility</span></li>
+  </ol>
+  <aside class="notes">
+    <p>Our goal today is to show why your factory should introduce an AI-powered visual inspection system on one production line first.</p>
+    <p>First, we’ll examine the limitations of current inspection methods. Next, we’ll explain our AI solution and how it works. Finally, we’ll look at the system’s value, costs, and overall feasibility.</p>
+    <p class="cue">[hand over to B]</p>
+  </aside>
+</section>
+
+<!-- ============ B · PROBLEM ============ -->
+<section class="slide paper" id="s-flow" data-section="problem" data-speaker="B" data-title="Current inspection process" data-label="Problem" data-time="20">
+  <h2 class="head">Today, AOI flags boards and people check them again.</h2>
+  <div class="panel flowpanel"></div>
+  <svg class="flow" viewBox="0 0 1680 560" aria-label="Current inspection flow">
+    <defs>
+      <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#6B7176"/></marker>
+      <marker id="ah-w" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#111315"/></marker>
+      <marker id="ah-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#D0342C"/></marker>
+    </defs>
+    <g font-family="Barlow" fill="#111315">
+      <text x="0" y="262" font-size="34" font-weight="700">Boards</text>
+      <text x="0" y="300" font-size="24" fill="#6B7176">from the line</text>
+      <path d="M170 270 H300" stroke="#6B7176" stroke-width="3" marker-end="url(#ah)" fill="none"/>
+      <rect x="310" y="190" width="330" height="160" fill="#111315"/>
+      <text x="475" y="262" text-anchor="middle" font-size="36" font-weight="700" fill="#FFFFFF">Traditional AOI</text>
+      <text x="475" y="304" text-anchor="middle" font-size="24" fill="#B9BEC1">fixed, rule-based checks</text>
+      <path d="M640 230 H730 Q760 230 760 200 V110 Q760 80 790 80 H1395" stroke="#6B7176" stroke-width="3" fill="none" marker-end="url(#ah)"/>
+      <text x="790" y="62" font-size="24" fill="#6B7176">no flag</text>
+      <text x="1410" y="92" font-size="34" font-weight="700">Next stage</text>
+      <path d="M640 310 H700 Q730 310 730 340 V410 Q730 440 760 440 H880" stroke="#111315" stroke-width="4" fill="none" marker-end="url(#ah-w)"/>
+      <rect x="750" y="396" width="104" height="34" fill="#FFC400"/><text x="802" y="421" text-anchor="middle" font-size="24" font-weight="700">flagged</text>
+      <g fill="#1B7A4E" stroke="#0F5B3A" stroke-width="2"><rect x="890" y="470" width="74" height="50"/><rect x="900" y="442" width="74" height="50"/><rect x="910" y="414" width="74" height="50"/></g>
+      <text x="937" y="552" text-anchor="middle" font-size="22" fill="#6B7176">queue</text>
+      <rect x="1010" y="362" width="360" height="160" fill="#FFC400"/>
+      <text x="1190" y="436" text-anchor="middle" font-size="36" font-weight="700">Manual re-check</text>
+      <text x="1190" y="476" text-anchor="middle" font-size="24" font-weight="600">the bottleneck</text>
+      <path d="M1290 362 V250 Q1290 220 1320 220 H1500 Q1530 220 1530 190 V118" stroke="#111315" stroke-width="3" stroke-dasharray="10 8" fill="none" marker-end="url(#ah-w)"/>
+      <text x="1320" y="205" font-size="24" font-weight="600">good after all</text>
+      <path d="M1370 470 H1430" stroke="#D0342C" stroke-width="3" fill="none" marker-end="url(#ah-s)"/>
+      <text x="1445" y="462" font-size="34" font-weight="700" fill="#D0342C">Real defect</text>
+      <text x="1445" y="498" font-size="24" fill="#6B7176">rework or scrap</text>
+    </g>
+  </svg>
+  <aside class="notes">
+    <p>Currently, our PCB production line relies on a combination of traditional Automated Optical Inspection (AOI) and manual visual checks. While this setup worked in the past, it has become a major bottleneck for our quality control and profit margins.</p>
+  </aside>
+</section>
+
+<section class="slide paper" id="s-overkill" data-section="problem" data-speaker="B" data-title="Why AOI gives false alarms" data-label="Problem" data-time="20">
+  <h2 class="head">Rigid rules flag harmless variations.</h2>
+  <div class="cases">
+    <figure><div class="img"><img src="media/renders/ok_reference_closeup.jpg" alt="" style="filter:brightness(1.55) contrast(.8) saturate(.85)"><div class="mark" style="left:30%;top:36%;width:40%;height:30%"><i></i></div></div>
+      <figcaption><b>Lighting shift</b><span class="wait lamp">Flagged</span><span class="go lamp">Board is fine</span></figcaption></figure>
+    <figure><div class="img"><img src="media/renders/ok_reference_closeup.jpg" alt=""><div class="glare"></div><div class="mark" style="left:44%;top:30%;width:30%;height:36%"><i></i></div></div>
+      <figcaption><b>Surface reflection</b><span class="wait lamp">Flagged</span><span class="go lamp">Board is fine</span></figcaption></figure>
+    <figure><div class="img"><img src="media/renders/ok_reference_closeup.jpg" alt="" style="transform:rotate(2.2deg) scale(1.08) translate(6px,4px)"><div class="mark" style="left:56%;top:34%;width:26%;height:32%"><i></i></div></div>
+      <figcaption><b>Part tolerance</b><span class="wait lamp">Flagged</span><span class="go lamp">Board is fine</span></figcaption></figure>
+  </div>
+  <div class="def"><p class="term">Overkill</p><p class="lead">The industry’s name for a good board flagged as defective: a false alarm.</p></div>
+  <p class="caption bl">Illustration: one defect-free rendered board with simulated lighting, glare and tolerance changes.</p>
+  <aside class="notes">
+    <p>First, traditional AOI lacks flexibility. Because it operates on rigid, rule-based algorithms, it cannot adapt to minor variations.</p>
+    <p>Even slight lighting shifts, surface reflections, or tiny component tolerances trigger massive false alarms—a problem known in the industry as "overkill."</p>
+  </aside>
+</section>
+
+<section class="slide paper" id="s-recheck" data-section="problem" data-speaker="B" data-title="The cost of repeated checks" data-label="Problem" data-time="34">
+  <h2 class="head">Every re-check costs time, money and attention.</h2>
+  <div class="wage">
+    <p class="fig figure-num"><span class="hl" data-count>NT$196</span></p>
+    <p class="figunit">per hour, Taiwan’s statutory minimum wage in 2026</p>
+    <p class="small figsrc">A legal floor for normal working hours; the real cost of an inspector hour is higher. It rises to NT$205 on 1 January 2027. Ministry of Labor [S5, S7]</p>
+  </div>
+  <div class="panel fatigue">
+    <h3>Human attention fades over a long inspection shift</h3>
+    <svg viewBox="0 0 736 300" aria-label="Illustrative attention curve">
+      <g font-family="Barlow" font-size="22" fill="#6B7176">
+        <line x1="30" y1="10" x2="30" y2="250" stroke="#B9BEC1" stroke-width="2"/>
+        <line x1="30" y1="250" x2="730" y2="250" stroke="#B9BEC1" stroke-width="2"/>
+        <defs><pattern id="hatch-y" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="12" height="12" fill="rgba(255,226,122,.08)"/><line x1="0" y1="0" x2="0" y2="12" stroke="rgba(255,226,122,.55)" stroke-width="3"/></pattern></defs><path d="M32 50 C 150 52, 210 66, 300 108 S 490 186, 570 200 S 690 214, 728 220 V250 H32 Z" fill="#FFC400" opacity=".5"/>
+        <path d="M32 50 C 150 52, 210 66, 300 108 S 490 186, 570 200 S 690 214, 728 220" fill="none" stroke="#111315" stroke-width="5"/>
+        <text x="40" y="34">Attention</text><text x="728" y="282" text-anchor="end">Time on task</text>
+        <text x="728" y="34" text-anchor="end" font-style="italic">Illustrative shape, not measured data</text>
+      </g>
+    </svg>
+    <p class="micro">Tired eyes miss micro-defects:</p>
+    <div class="defects"><span>Hairline cracks</span><span>Cold solder joints</span></div>
+  </div>
+  <aside class="notes">
+    <p>Second, to double-check these false alarms, we depend heavily on human operators. With Taiwan’s minimum wage reaching 196 NTD per hour in 2026, paying staff to verify products over and over significantly drives up operating costs.</p>
+    <p class="cue">[gesture to the curve]</p>
+    <p>More critically, human vision suffers from rapid fatigue. After just two hours of continuous inspection, concentration drops sharply, leading to inconsistent judgment and missed micro-defects like hairline cracks or cold solder joints.</p>
+    <p class="flag" id="flag-fatigue">FLAG for B: “after just two hours” — see docs/claim_review.md. The slide shows only a qualitative, illustrative curve.</p>
+  </aside>
+</section>
+
+<section class="slide paper" id="s-escape" data-section="problem" data-speaker="B" data-title="When defects escape" data-label="Problem" data-time="37">
+  <h2 class="head">When defects reach customers, costs pile up.</h2>
+  <div class="bars">
+    <div class="bar b1"><h3>Rework</h3><p>expensive repairs</p></div>
+    <div class="bar b2"><h3>Scrap</h3><p>wasted boards and material</p></div>
+    <div class="bar b3"><h3>Warranty claims</h3><p>returns and replacements</p></div>
+    <div class="bar b4"><h3>Brand reputation</h3><p>the hardest to win back</p></div>
+  </div>
+  <div class="axis"><span>Found in the factory</span><span>Found by the customer</span></div>
+  <div class="q" data-step="1"><p>So, how can we break this cycle?</p></div>
+  <aside class="notes">
+    <p>According to electronics manufacturing benchmarks, manual inspection only achieves around 80% accuracy, while traditional AOI often generates false-call rates exceeding 30%.</p>
+    <p class="flag" id="flag-bench">FLAG for B: the 80% / 30% figures are not shown on the slide until a source is confirmed — see docs/claim_review.md.</p>
+    <p>When defective PCBs slip past our line and reach customers, the financial impact is severe—resulting in expensive rework, high material scrap rates, warranty claims, and damaged brand reputation.</p>
+    <p class="cue">[click → question appears]</p>
+    <p>Clearly, continuing with these outdated methods is no longer sustainable. So, how can we break this cycle of high costs and inspection errors?</p>
+    <p class="cue">[hand over to C · John]</p>
+  </aside>
+</section>
+
+<!-- ============ C · SOLUTION (Speaker C — John) ============ -->
+<section class="slide paper" id="s-solution" data-section="solution" data-speaker="C" data-title="Our solution" data-label="Solution" data-time="18">
+  <div class="sol-img"><img src="media/renders/closing_wide.jpg" alt="Render of the proposed inspection line"></div>
+  <p class="tag" style="position:absolute;left:120px;top:84px">Our proposal</p>
+  <h2 class="solhead">Camera, AI and automation on the line</h2>
+  <ol class="film-only sol-parts"><li><b>Industrial camera</b>takes a picture of every board</li><li><b>AI model</b>checks each image for defects</li><li><b>Automation</b>sends a board on, or holds it for review</li><li><b>Existing quality gate</b>stays on during the pilot</li></ol>
+  <svg class="leaders" viewBox="0 0 1920 1080" aria-hidden="true">
+    <g stroke="#FFC400" stroke-width="3" fill="none">
+      <path d="M922 505 V332 H1050"/><path d="M650 470 V420 H330"/><path d="M1390 650 V820 H1460"/><path d="M1612 430 V340"/>
+    </g>
+    <g fill="#FFC400"><circle cx="922" cy="505" r="8"/><circle cx="650" cy="470" r="8"/><circle cx="1390" cy="650" r="8"/><circle cx="1612" cy="430" r="8"/></g>
+  </svg>
+  <div class="callout" style="left:1062px;top:296px"><h3>Industrial camera</h3><p>takes a picture of every board</p></div>
+  <div class="callout r" style="left:120px;top:388px;width:200px"><h3>AI model</h3><p>checks each image for defects</p></div>
+  <div class="callout" style="left:1472px;top:788px;width:330px"><h3>Automation</h3><p>sends a board on, or holds it for review</p></div>
+  <div class="callout" style="left:1540px;top:268px;width:330px"><h3 class="small-h">Existing quality gate</h3><p>stays on during the pilot</p></div>
+  <p class="caption bl on-img">Concept render of the proposed pilot line</p>
+  <aside class="notes">
+    <p>To solve these problems, we propose an AI-powered visual inspection system.</p>
+    <p>Our system combines industrial cameras, artificial intelligence, and automation to automatically detect defects on PCBs.</p>
+    <p>Now, let me show you how our system works.</p>
+    <p class="cue">[→ next slide: animation]</p>
+  </aside>
+</section>
+
+<section class="slide night" id="s-video" data-section="solution" data-speaker="C" data-title="How it works — 3D workflow animation" data-foot="none" data-time="41">
+  <video id="wf-video" src="media/video/pcb_workflow.mp4" poster="media/video/poster.jpg" preload="auto" playsinline muted></video>
+  <img class="fallback" src="media/video/storyboard.jpg" alt="Storyboard of the workflow animation">
+  <div class="play" id="wf-play"><div class="btn"></div><div class="hint">Play the workflow (Enter)</div></div>
+  <div class="vstate" id="wf-state"></div>
+  <aside class="notes">
+    <p class="cue">[demo cue] Press ENTER (or click) to start the animation. Enter again = pause/resume · R = restart · → after it ends = next slide.</p>
+    <p class="cue">[animation 0–7 s · board enters on conveyor]</p>
+    <p>First, the PCB enters the inspection system through a conveyor belt.</p>
+    <p class="cue">[7–15 s · camera + ring light capture]</p>
+    <p>Next, an industrial camera takes a picture of the PCB.</p>
+    <p class="cue">[15–24 s · AI analysis on the interface]</p>
+    <p>Then, our AI model analyzes the image and checks for defects.</p>
+    <p class="cue">[24–35 s · pass vs. manual review]</p>
+    <p>Finally, if no defects are detected, the PCB moves to the next stage. Otherwise, it is sent to a separate area for further inspection.</p>
+    <p class="src">Concept animation of the proposed pilot — not real machine footage. Fallback: animation/output/storyboard.jpg or the MP4 in media/video.</p>
+  </aside>
+</section>
+
+<section class="slide paper" id="s-ai" data-section="solution" data-speaker="C" data-title="AI defect detection" data-label="Solution" data-time="20">
+  <h2 class="head">The AI model learns what defects look like from labelled images.</h2>
+  <div class="vs">
+    <div class="row"><p class="k">Traditional AOI</p><p>Hand-written rules and fixed thresholds. Small, harmless variations trigger alarms.</p></div>
+    <div class="row ai"><p class="k">AI model</p><p>Trained on many images of good and defective boards, labelled by people.</p></div>
+  </div>
+  <div class="types">
+    <figure><div class="img"><img src="media/renders/defect_missing_component.jpg" alt="Missing component"><div class="mark" style="left:36%;top:37%;width:28%;height:28%"><i></i></div></div><figcaption><b>Missing component</b>empty pads where a part should be</figcaption></figure>
+    <figure><div class="img"><img src="media/renders/defect_shifted_component.jpg" alt="Shifted component"><div class="mark" style="left:30%;top:33%;width:42%;height:32%"><i></i></div></div><figcaption><b>Incorrect position</b>a part rotated or shifted off its pads</figcaption></figure>
+    <figure><div class="img"><img src="media/renders/defect_solder_bridge.jpg" alt="Solder bridge"><div class="mark" style="left:36%;top:38%;width:26%;height:26%"><i></i></div></div><figcaption><b>Soldering defect</b>here, a bridge between two leads</figcaption></figure>
+  </div>
+  <p class="caption" style="left:760px;bottom:64px">Illustrative renders of the defect types, not model output.</p>
+  <aside class="notes">
+    <p>The key part of our system is artificial intelligence.</p>
+    <p>Unlike traditional AOI, our AI model learns from a large number of PCB images.</p>
+    <p>It can identify different types of defects, such as missing components, incorrect component positions, and soldering defects.</p>
+    <p class="flag" id="flag-ai">FLAG for C (John): our classroom model is trained on bare-board defects (DeepPCB), not on these assembly defects — see docs/claim_review.md for suggested wording.</p>
+  </aside>
+</section>
+
+<section class="slide night" id="s-demo" data-section="solution" data-speaker="C" data-title="Live demonstration" data-label="Solution" data-time="55">
+  <h2 class="dhead">Live demo: AI defect detection</h2>
+  <p class="mode idle" id="demo-mode">Starting the AI engine</p>
+  <div class="picker" id="demo-picker"></div>
+  <div class="btns"><button class="act" id="demo-run">Run inspection</button><button class="act ghost" id="demo-clear">Clear</button></div>
+  <p class="keys">Keys: <kbd>1</kbd>–<kbd>4</kbd> choose a board, <kbd>Enter</kbd> runs, <kbd>C</kbd> clears, <kbd>T</kbd> shows the dataset’s labels</p>
+  <div class="view" id="demo-view"><div class="empty" id="demo-empty">Choose a board, then press Enter</div><img id="demo-img" alt="" style="display:none"><canvas id="demo-canvas" width="1280" height="1280"></canvas><div class="scan"></div></div>
+  <div class="result">
+    <div class="status" id="demo-status"></div>
+    <div class="dets" id="demo-dets"></div>
+    <div class="meta" id="demo-meta"></div>
+  </div>
+  <p class="fine" id="demo-fine"></p>
+  <aside class="notes">
+    <p class="cue">[demo cue] Keys: 1–4 choose a board · ENTER run · C clear · → next slide (when results are shown).</p>
+    <p class="cue">Suggested run: 2 (defective board) → Enter; then 1 (its defect-free template) → Enter.</p>
+    <p>Now, let's take a look at a real demonstration.</p>
+    <p>Here, we have an image of a PCB.</p>
+    <p>Our AI model automatically detects defects and marks their locations on the image.</p>
+    <p>As you can see, we can easily identify where the problems are.</p>
+    <p class="flag" id="flag-demo">Mode badge shows LIVE (real in-browser inference) or RECORDED (real outputs of the same model, saved earlier). Say which one if asked.</p>
+    <p class="cue">[transition to D]</p>
+    <p>Now that we know how the system works, let's move on to the benefits it can bring to our company.</p>
+  </aside>
+</section>
+
+<!-- ============ D · BENEFITS (D's 8 beats, same order) ============ -->
+<section class="slide paper d-board" id="s-d1" data-section="benefits" data-speaker="D" data-title="Imagine you’re checking a board (PDF p1)" data-label="Benefits" data-time="15">
+  <div class="copy">
+    <h2>Imagine you’re checking a board</h2>
+    <p class="lead">The machine flags a problem.<br>You look closer. Everything’s fine.</p>
+    <p class="punch"><span class="hl">That’s a false alarm.</span></p>
+  </div>
+  <div class="panel" style="left:820px;top:0;right:0;bottom:0"></div>
+  <figure class="board"><img src="media/renders/board_good_top_crop.jpg" alt="Top view of a rendered circuit board">
+    <div class="mark" style="left:673px;top:225px;width:100px;height:68px"><i></i><b>AOI: possible defect at Y1</b></div></figure>
+  <svg class="lead-line" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M1583 463 V640 H1690 V720" fill="none" stroke="#111315" stroke-width="3"/></svg>
+  <figure class="zoom"><img src="media/renders/queue_q3.jpg" alt="Close-up of crystal Y1"><figcaption><span class="lamp go">Closer look: nothing wrong</span></figcaption></figure>
+  <p class="caption bl">Illustration made from a rendered board</p>
+  <aside class="notes">
+    <p>So, can AI help us save time and improve quality?</p>
+    <p>People can make mistakes when they are tired.</p>
+    <p>Traditional AOI is fast and consistent, but sometimes it gives false alarms.</p>
+  </aside>
+</section>
+
+<section class="slide paper d-board" id="s-d2" data-section="benefits" data-speaker="D" data-title="AI can double-check those alerts (PDF p2)" data-label="Benefits" data-time="12">
+  <div class="copy">
+    <h2>AI can <span class="nw">double-check</span> those alerts</h2>
+    <p class="lead">Less time checking good boards.</p>
+    <p class="punch"><span class="hl">More time for real problems.</span></p>
+  </div>
+  <div class="panel" style="left:820px;top:0;right:0;bottom:0"></div>
+  <div class="queue">
+    <p class="qhead"><span>AOI alarms on one board</span><span>AI double-check</span></p>
+    <ol>
+      <li class=""><img src="media/renders/queue_q1.jpg" alt=""><span class="where">Resistors R1–R5</span><span class="lamp go">Looks fine, back to the line</span></li>
+      <li class=""><img src="media/renders/queue_q2.jpg" alt=""><span class="where">U2, pins 1–8</span><span class="lamp go">Looks fine, back to the line</span></li>
+      <li class=""><img src="media/renders/queue_q3.jpg" alt=""><span class="where">Crystal Y1</span><span class="lamp go">Looks fine, back to the line</span></li>
+      <li class="hot"><img src="media/renders/queue_q4.jpg" alt=""><span class="where">U1, pins 18–20</span><span class="lamp wait">Possible solder bridge: to an inspector</span></li>
+      <li class=""><img src="media/renders/queue_q5.jpg" alt=""><span class="where">Capacitors C1, C2</span><span class="lamp go">Looks fine, back to the line</span></li>
+      <li class=""><img src="media/renders/queue_q6.jpg" alt=""><span class="where">Transistors Q1, Q2</span><span class="lamp go">Looks fine, back to the line</span></li>
+    </ol>
+  </div>
+  <p class="caption bl">Illustration of the idea on a rendered board, not real model output</p>
+  <aside class="notes">
+    <p>AI can help reduce these false alarms.</p>
+    <p>This means workers can spend less time checking good boards and focus more on real problems.</p>
+  </aside>
+</section>
+
+<section class="slide paper d-case" id="s-d3" data-section="benefits" data-speaker="D" data-title="How much time can AI save? (PDF p3)" data-label="Benefits" data-time="14">
+  <h2 class="head">How much time can AI save?</h2>
+  <p class="sub">Siemens added AI to four PCB assembly lines in Rastatt, Germany</p>
+  <div class="pic"><img src="media/pdf/p3_img1.jpg" alt="Monitor showing AOI inspection results at Siemens Rastatt"></div>
+  <div class="stat" style="top:360px"><p class="v figure-num"><span class="hl" data-count>60%</span></p><p class="l">less time spent reviewing inspection results by hand</p></div>
+  <p class="scope">Reported by Siemens in a vendor case study. There, AI double-checks AOI alarms on four AOI-equipped lines. Not a forecast for our factory.</p>
+  <p class="caption bl">Figures and photograph: Siemens Digital Industries Software, Siemens Rastatt case study [S1]. Used for class only.</p>
+  <aside class="notes">
+    <p>Let’s look at a real example.</p>
+    <p>Siemens, a company in Germany, added AI to four PCB assembly lines.</p>
+    <p>The team spent 60 percent less time reviewing inspection results.</p>
+  </aside>
+</section>
+
+<section class="slide paper d-case" id="s-d4" data-section="benefits" data-speaker="D" data-title="What did Siemens save in the first year? (PDF p4)" data-label="Benefits" data-time="11">
+  <h2 class="head">What did Siemens save in the first year?</h2>
+  <p class="sub">Siemens added AI to four PCB assembly lines in Rastatt, Germany</p>
+  <div class="pic"><img src="media/pdf/p4_img1.jpg" alt="Illustration: PCB, euro notes and a calculator"></div>
+  <div class="stat" style="top:330px"><p class="v mid figure-num"><span class="hl" data-count>€160,287</span></p><p class="l">in first-year savings</p></div>
+  <div class="stat" style="top:620px"><p class="v mid figure-num"><span class="hl" data-count data-count-delay="900">8 months</span></p><p class="l">to recover the investment</p></div>
+  <p class="caption bl">Figures reported by Siemens, Siemens Rastatt case study [S1]. AI-generated illustration from D’s deck.</p>
+  <aside class="notes">
+    <p>The factory also saved about 160,000 euros in the first year.</p>
+    <p>It took only eight months to earn back the investment.</p>
+  </aside>
+</section>
+
+<section class="slide paper d-split" id="s-d5" data-section="benefits" data-speaker="D" data-title="Would it pay off for us? (PDF p5)" data-label="Benefits" data-footx="1000" data-time="15">
+  <div class="half-l" style="width:900px"><img src="media/pdf/p5_img2.jpg" alt="Industrial camera on a stand above a PCB fixture" style="object-position:42% 50%"></div>
+  <div class="copyR">
+    <h2>Would it pay off for us?</h2>
+    <p class="punch"><span class="hl">The camera is only part of the cost.</span></p>
+    <p class="lead">We also need to set it up, label images and update the software.</p>
+  </div>
+  <div class="strip" style="left:1000px;top:730px;width:800px;height:240px"><img src="media/pdf/p5_img1.jpg" alt="Inspection image of a PCB with detection boxes"></div>
+  <p class="caption" style="left:1000px;bottom:64px">Images on slides 17, 18 and 20 come from D’s reference deck (sources to be confirmed by D)</p>
+  <aside class="notes">
+    <p>Of course, AI is not free.</p>
+    <p>We need to pay for equipment and system setup.</p>
+    <p>We also need to collect and label images and keep the AI system updated.</p>
+  </aside>
+</section>
+
+<section class="slide paper d-split" id="s-d6" data-section="benefits" data-speaker="D" data-title="Where could we save? (PDF p6)" data-label="Benefits" data-time="12">
+  <div class="half-r" style="width:820px"><img src="media/pdf/p6_img1.jpg" alt="Rework of a PCB with soldering tools" style="object-position:40% 50%"></div>
+  <div class="copyL">
+    <h2>Where could we save?</h2>
+    <ul class="saves"><li>Fewer repairs</li><li>Less waste</li><li>Fewer customer returns</li></ul>
+  </div>
+  <div class="strip" style="left:120px;top:640px;width:620px;height:210px"><img src="media/pdf/p6_img2.jpg" alt="Box of returned PCBs"></div>
+  <p class="weigh">Then weigh these savings against the <span class="hl">total cost</span>.</p>
+  <aside class="notes">
+    <p>However, AI may help reduce labor costs, rework, waste, and customer returns.</p>
+    <p>We need to compare these savings with the total cost.</p>
+  </aside>
+</section>
+
+<section class="slide paper d-split" id="s-d7" data-section="benefits" data-speaker="D" data-title="AI can make mistakes (PDF p7)" data-label="Benefits" data-footx="980" data-time="13">
+  <div class="lightpair">
+    <figure><img src="media/renders/ok_reference_closeup.jpg" alt="Board close-up in usual lighting"><figcaption>Usual lighting</figcaption></figure>
+    <figure><img src="media/renders/ok_reference_closeup.jpg" alt="The same board close-up with changed lighting" style="filter:brightness(.62) contrast(1.45) saturate(.55) sepia(.35)"><div class="glare2"></div>
+      <div class="mark" style="left:300px;top:150px;width:300px;height:190px"><i></i><b>Looks unusual: an inspector checks</b></div><figcaption>Same board, lighting changed</figcaption></figure>
+  </div>
+  <div class="copyR" style="left:980px;top:290px">
+    <h2>AI can make mistakes</h2>
+    <p class="lead">Even a change in lighting<br>can affect the results.</p>
+    <p class="punch"><span class="hl">Inspectors still need to check anything that looks unusual.</span></p>
+  </div>
+  <aside class="notes">
+    <p>AI can still make mistakes.</p>
+    <p>For example, changes in lighting or product design can affect its performance.</p>
+    <p>That’s why we still need human inspectors.</p>
+  </aside>
+</section>
+
+<section class="slide paper d-split" id="s-d8" data-section="benefits" data-speaker="D" data-title="Start with one line (PDF p8)" data-label="Benefits" data-footx="980" data-time="25">
+  <div class="half-l" style="width:860px"><img src="media/pdf/p8_img1.jpg" alt="PCB production line with boards on a conveyor"></div>
+  <div class="copyR" style="left:980px;top:290px">
+    <h2>Start with one line</h2>
+    <p class="lead">Can we cut false alarms and save time and money without missing more defects?</p>
+    <p class="punch"><span class="hl">If we can, let’s expand to more lines.</span></p>
+  </div>
+  <aside class="notes">
+    <p>We suggest starting with one production line first.</p>
+    <p>We can check if AI reduces false alarms and saves time and money without missing more defects.</p>
+    <p>If the results are good, we can use it on more production lines.</p>
+    <p class="cue">[hand back to A · Monkey]</p>
+    <p>Now, I’ll hand it back to Monkey to wrap up our presentation.</p>
+  </aside>
+</section>
+
+<!-- ============ A · CLOSE ============ -->
+<section class="slide paper" id="s-conclude" data-section="close" data-speaker="A" data-title="To conclude — summary" data-label="Conclusion" data-time="39">
+  <div class="copy">
+    <p class="tag">To conclude</p>
+    <h2>Why is AI visual inspection worth trying?</h2>
+    <dl class="recap">
+      <dt>Problem</dt><dd>Manual checks and traditional AOI can miss defects or give inconsistent results.</dd>
+      <dt>Solution</dt><dd>An AI system helps catch defects more consistently.</dd>
+      <dt>Benefits</dt><dd>Even counting costs, value and feasibility, it is worth evaluating.</dd>
+    </dl>
+  </div>
+  <div class="half-r" style="width:620px"><img src="media/renders/hero_macro_defect.jpg" alt="The tiny defect from the opening" style="object-position:73% 50%"></div>
+  <div class="mark stop cb" style="left:1695px;top:472px;width:120px;height:100px"><i></i><b>Remember this one?</b></div>
+  <aside class="notes">
+    <p>To conclude, let’s return to our main point : why is AI visual inspection worth trying?</p>
+    <p>Remember the defective PCB we mentioned at the beginning? Through today’s presentation, we saw how manual inspection and traditional AOI can easily lead to missed defects or inconsistent results. We also see how an AI system works to help manufacturers catch defects more consistently. At the same time, even when we consider the implementation costs, value, and overall feasibility, it is still well worth evaluating.</p>
+  </aside>
+</section>
+
+<section class="slide paper" id="s-action" data-section="close" data-speaker="A" data-title="Action request — one-line trial" data-label="Conclusion" data-time="24">
+  <h2 class="head">Start with one line, measure, then decide.</h2>
+  <ol class="phases">
+    <li><b>Before the trial</b>Set clear measures and record today’s baseline on a labelled sample.</li>
+    <li><b>Trial on one line</b>AI assists; existing checks stay on.</li>
+    <li><b>Decide</b>Expand to more lines only if the data supports it.</li>
+  </ol>
+  <table class="metrics">
+    <tr><th>What we measure</th><th>How</th></tr>
+    <tr><td>Miss rate</td><td>defective boards missed ÷ known defective boards</td></tr>
+    <tr><td>False-alarm rate</td><td>good boards flagged ÷ known good boards</td></tr>
+    <tr><td>Inspection time</td><td>review time per board, before and during the trial</td></tr>
+    <tr><td>Costs and savings</td><td>actual trial costs compared with actual savings</td></tr>
+  </table>
+  <aside class="notes">
+    <p>Therefore, we recommend starting with a trial on one production line and deciding whether to expand after confirming the results. Before the trial begins, we can set clear evaluation,such as miss rate, false alarm rate, and inspection time—so future decisions can be based on real data.</p>
+  </aside>
+</section>
+
+<section class="slide paper" id="s-thanks" data-section="close" data-speaker="A" data-title="Thank you / Q&amp;A" data-label="Questions" data-time="8">
+  <div class="half-r" style="width:1060px"><img src="media/renders/hero_station.jpg" alt="Render of the inspection station" style="object-position:70% 50%"></div>
+  <div class="copy">
+    <h1>Thank you.</h1>
+    <div class="ybar" style="margin:44px 0 40px"></div>
+    <p class="lead">We’d be happy to take your questions.</p>
+  </div>
+  <aside class="notes">
+    <p>Thank you for your time and attention. We’d be happy to take your questions</p>
+    <p class="cue">[Q&amp;A — all speakers. References are on the next (appendix) slide.]</p>
+  </aside>
+</section>
+
+<!-- ============ APPENDIX ============ -->
+<section class="slide paper appx" id="s-refs" data-section="appendix" data-speaker="—" data-title="References" data-label="References and credits (appendix, for questions)">
+  <h2 class="head">References and credits</h2>
+  <div class="refs"><p class="h">Sources for figures and claims</p>
+<p><b>S1</b>Siemens Digital Industries Software. <i>Using AOI false call reduction software increases first pass yield by 42 percent</i> — Siemens Rastatt case study (undated; vendor-reported). <a>resources.sw.siemens.com/en-US/case-study-siemens-rastatt</a></p>
+<p><b>S2</b>Segev, S. (2023, Aug 14). <i>Siemens Rastatt increases first pass yield by 42 percent with AOI false call reduction software.</i> Siemens Opcenter blog.</p>
+<p><b>S5</b>Ministry of Labor, Taiwan (2025, Sep 26). Minimum wage from 1 Jan 2026: NT$29,500 / month, NT$196 / hour. <a>mol.gov.tw/1607/1632/1640/84947/</a></p>
+<p><b>S7</b>Ministry of Labor, Taiwan (2026, Sep 24). Minimum wage from 1 Jan 2027: NT$30,900 / month, NT$205 / hour. <a>mol.gov.tw/1607/1632/1633/99195</a></p>
+<p><b>S9</b>See, J. E. (2012). <i>Visual Inspection: A Review of the Literature</i> (SAND2012-8590). Sandia National Laboratories. doi:10.2172/1055636</p>
+<p><b>S10</b>Pfab, K., &amp; Rothering, M. (2025). <i>Towards improved research methodologies for industrial AI: A case study of false call reduction.</i> arXiv:2506.14521</p>
+<p><b>S12</b>Koh Young (n.d.). <i>AI-Powered AOI: The key to higher yields and smarter factories.</i> <a>kohyoung.com/en/?p=17980</a></p>
+<p><b>S13</b>Bell, N. (2026). <i>Knocking down the bone pile: X-ray inspection of BGA solder joints.</i> I-Connect007 / SMT007.</p>
+<p><b>S14</b>Vardya, A. (2025). <i>UHDI fundamentals: UHDI technology and automated inspection.</i> I-Connect007 / Design007.</p>
+<p><b>S15</b>IPC (2024, Apr 8). <i>IPC releases “J” revisions to two leading standards for electronics assembly</i> (IPC-A-610J, J-STD-001J).</p>
+<p><b>S16</b>Tang, S., He, F., Huang, X., &amp; Yang, J. (2019). <i>Online PCB defect detector on a new PCB defect dataset</i> (DeepPCB). arXiv:1902.06197</p>
+<p><b>S19</b>Wikipedia. <i>List of electronic component packaging types</i> — rectangular passive components (accessed 15 Dec 2026).</p>
+<p class="h">Images, demo &amp; tools</p>
+<p><b>IMG</b>3D renders and the workflow animation: made for this presentation in Blender 4.0 — illustrative concept, not real equipment.</p>
+<p><b>IMG</b>Slides 16–18 and 20: images from D’s reference deck; origin to be confirmed by D. Slide 16 illustration is AI-generated. Slides 13, 14 and 19 use our own renders.</p>
+<p><b>IMG</b>Slide 15 photo: © Siemens Digital Industries Software (S1) — classroom use only, not for public sharing.</p>
+<p><b>DEMO</b>Model: YOLO detector trained by our group on DeepPCB (bare-board copper defects; research use). Demo images from the held-out test split. Ultralytics YOLO (AGPL-3.0); ONNX Runtime Web (MIT).</p>
+<p><b>FONT</b>Barlow (slides; github.com/google/fonts); Inter and JetBrains Mono (animation overlays, demo readouts). SIL Open Font License 1.1.</p>
+<p class="h">Speaker review</p>
+<p>Figures without a confirmed source are not shown on slides; the spoken drafts are unchanged. See docs/claim_review.md.</p>
+</div>
+  <aside class="notes"><p class="cue">Appendix for Q&amp;A — not part of the 10-minute talk.</p></aside>
+</section>
+
+</div>
+  <div id="line-hud" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div id="progress"></div>
+  <div id="pageno"></div>
+  <div id="blackout"></div>
+</div>
+</div>
+<div id="overview"></div>
+<div id="help">
+  <b>Keys</b><br>
+  <kbd>→</kbd> <kbd>Space</kbd> <kbd>PgDn</kbd> next · <kbd>←</kbd> <kbd>PgUp</kbd> back<br>
+  <kbd>F</kbd> fullscreen · <kbd>P</kbd> presenter notes<br>
+  <kbd>O</kbd> overview · <kbd>B</kbd> black screen<br>
+  <kbd>12</kbd> then <kbd>G</kbd> go to slide 12<br>
+  Video slide: <kbd>Enter</kbd> play or pause, <kbd>R</kbd> restart<br>
+  Demo slide: <kbd>1</kbd>–<kbd>4</kbd> board, <kbd>Enter</kbd> run, <kbd>C</kbd> clear, <kbd>T</kbd> dataset labels
+</div>
+<div id="toast"></div>
+<script src="vendor/ort/ort.wasm.min.js"></script>
+<script src="js/demo-data.js"></script>
+<script src="js/media.js"></script>
+<script src="js/demo.js"></script>
+<script src="js/line.js"></script>
+<script src="js/deck.js"></script>
+</body>
+</html>

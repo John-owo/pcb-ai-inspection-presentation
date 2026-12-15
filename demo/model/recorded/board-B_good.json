@@ -1,0 +1,122 @@
+{
+  "image": "board-B_good.jpg",
+  "width": 640,
+  "height": 640,
+  "model": "pcb_defect_yolo.onnx",
+  "conf_threshold": 0.5,
+  "iou_threshold": 0.5,
+  "latency_ms": 35.7,
+  "latency_note": "median of 10 runs, end-to-end (preprocess+onnxruntime CPU+postprocess), single image, after 1 warm-up run",
+  "detections": [
+    {
+      "cls": 5,
+      "label": "pin-hole",
+      "score": 0.738,
+      "box": [
+        211.1,
+        411.6,
+        243.7,
+        441.9
+      ]
+    },
+    {
+      "cls": 5,
+      "label": "pin-hole",
+      "score": 0.7242,
+      "box": [
+        211.2,
+        148.5,
+        242.1,
+        178.5
+      ]
+    },
+    {
+      "cls": 5,
+      "label": "pin-hole",
+      "score": 0.7206,
+      "box": [
+        614.5,
+        440.7,
+        640.0,
+        471.2
+      ]
+    },
+    {
+      "cls": 5,
+      "label": "pin-hole",
+      "score": 0.6733,
+      "box": [
+        477.0,
+        441.7,
+        508.0,
+        472.4
+      ]
+    },
+    {
+      "cls": 5,
+      "label": "pin-hole",
+      "score": 0.6532,
+      "box": [
+        614.5,
+        176.5,
+        640.0,
+        207.7
+      ]
+    },
+    {
+      "cls": 5,
+      "label": "pin-hole",
+      "score": 0.6516,
+      "box": [
+        340.5,
+        177.0,
+        370.6,
+        207.8
+      ]
+    },
+    {
+      "cls": 5,
+      "label": "pin-hole",
+      "score": 0.5933,
+      "box": [
+        477.0,
+        177.4,
+        507.2,
+        208.3
+      ]
+    },
+    {
+      "cls": 5,
+      "label": "pin-hole",
+      "score": 0.5824,
+      "box": [
+        570.6,
+        569.0,
+        603.5,
+        600.7
+      ]
+    },
+    {
+      "cls": 5,
+      "label": "pin-hole",
+      "score": 0.5533,
+      "box": [
+        340.5,
+        441.1,
+        371.3,
+        471.6
+      ]
+    },
+    {
+      "cls": 5,
+      "label": "pin-hole",
+      "score": 0.5296,
+      "box": [
+        572.3,
+        42.3,
+        601.7,
+        70.7
+      ]
+    }
+  ]
+}

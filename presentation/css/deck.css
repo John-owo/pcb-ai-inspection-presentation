@@ -1,0 +1,138 @@
+/* =========================================================================
+   Deck design system v3 — "Industrial brochure" (owner's choice, option A)
+   White pages, half-bleed renders, black bold Barlow headlines, one accent:
+   safety yellow (factory floor marking). Status: green pass · yellow review · red defect.
+   Stage 1920 × 1080, scaled to fit the window.
+   ========================================================================= */
+
+/* Barlow (OFL, google/fonts): normal = 100 %, Semi Condensed = 87.5 %, Condensed = 75 % */
+@font-face { font-family: "Barlow"; src: url("../fonts/Barlow-Regular.ttf") format("truetype"); font-weight: 400; font-style: normal; font-stretch: 100%; font-display: block; }
+@font-face { font-family: "Barlow"; src: url("../fonts/Barlow-Italic.ttf") format("truetype"); font-weight: 400; font-style: italic; font-stretch: 100%; font-display: block; }
+@font-face { font-family: "Barlow"; src: url("../fonts/Barlow-Medium.ttf") format("truetype"); font-weight: 500; font-style: normal; font-stretch: 100%; font-display: block; }
+@font-face { font-family: "Barlow"; src: url("../fonts/Barlow-SemiBold.ttf") format("truetype"); font-weight: 600; font-style: normal; font-stretch: 100%; font-display: block; }
+@font-face { font-family: "Barlow"; src: url("../fonts/Barlow-Bold.ttf") format("truetype"); font-weight: 700; font-style: normal; font-stretch: 100%; font-display: block; }
+@font-face { font-family: "Barlow"; src: url("../fonts/BarlowSemiCondensed-Medium.ttf") format("truetype"); font-weight: 500; font-style: normal; font-stretch: 87.5%; font-display: block; }
+@font-face { font-family: "Barlow"; src: url("../fonts/BarlowSemiCondensed-SemiBold.ttf") format("truetype"); font-weight: 600; font-style: normal; font-stretch: 87.5%; font-display: block; }
+@font-face { font-family: "Barlow"; src: url("../fonts/BarlowSemiCondensed-Bold.ttf") format("truetype"); font-weight: 700; font-style: normal; font-stretch: 87.5%; font-display: block; }
+@font-face { font-family: "Barlow"; src: url("../fonts/BarlowCondensed-SemiBold.ttf") format("truetype"); font-weight: 600; font-style: normal; font-stretch: 75%; font-display: block; }
+@font-face { font-family: "Barlow"; src: url("../fonts/BarlowCondensed-Bold.ttf") format("truetype"); font-weight: 700; font-style: normal; font-stretch: 75%; font-display: block; }
+@font-face { font-family: "JetBrains Mono"; src: url("../fonts/jetbrains-mono-latin-500-normal.woff2") format("woff2"); font-weight: 500; font-display: block; }
+
+:root {
+  --y: #FFC400;          /* safety yellow: the one accent */
+  --y-soft: #FFF1BF;
+  --y-ink: #7A5C00;      /* yellow-family text that is readable on white */
+  --ink: #111315;
+  --body: #2F3438;
+  --grey: #6B7176;
+  --line: #D9DDDA;
+  --tint: #EEF0EE;       /* panels on white */
+  --white: #FFFFFF;
+  --go: #1F8A4C; --stop: #D0342C;
+  /* dark "machine screen" slides (video, demo) */
+  --night: #0E1114; --night-2: #181C20; --night-line: #2E3439; --snow: #F2F3F1; --haze: #8E979D;
+  --go-n: #4CC98A; --wait-n: #FFC400; --stop-n: #FF5E52;
+  --f: "Barlow", "Segoe UI", Arial, sans-serif;
+  --f-data: "JetBrains Mono", Consolas, monospace;   /* machine output only (demo) */
+  --pad-x: 120px;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+body { font-family: var(--f); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+
+/* ---------- stage ---------- */
+#viewport { position: fixed; inset: 0; background: #000; }
+#stage { width: 1920px; height: 1080px; transform-origin: 0 0; position: absolute; left: 0; top: 0; overflow: hidden; }
+.slide { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: hidden; visibility: hidden; }
+.slide.active { visibility: visible; z-index: 2; }
+.slide.leaving { visibility: visible; z-index: 1; }
+.slide > aside.notes { display: none !important; }
+.paper { background: var(--white); color: var(--ink); }
+.night { background: var(--night); color: var(--snow); }
+
+/* ---------- footer (generated from data-label) ---------- */
+.foot { position: absolute; left: var(--pad-x); right: var(--pad-x); bottom: 34px; display: flex; justify-content: space-between; align-items: baseline;
+  font: 500 18px/1 var(--f); z-index: 6; pointer-events: none; color: var(--grey); }
+.night .foot { color: var(--haze); }
+.foot .pg { font-variant-numeric: tabular-nums; }
+
+/* ---------- type ---------- */
+h1, h2, h3, p { margin: 0; }
+h1, h2 { font-stretch: 87.5%; font-weight: 700; letter-spacing: -.01em; }
+h1 { font-size: 128px; line-height: .95; }
+h2 { font-size: 84px; line-height: 1; }
+h3 { font-size: 38px; line-height: 1.12; font-weight: 700; font-stretch: 87.5%; }
+.lead { font-size: 36px; line-height: 1.32; font-weight: 500; color: var(--body); }
+.night .lead { color: #D6DADC; }
+.body { font-size: 28px; line-height: 1.42; color: var(--body); }
+.small { font-size: 22px; line-height: 1.42; color: var(--grey); }
+.muted { color: var(--grey); } .night .muted { color: var(--haze); }
+.figure-num { font-stretch: 75%; font-weight: 700; letter-spacing: -.01em; font-variant-numeric: lining-nums; line-height: .85; }
+.hl { background: linear-gradient(var(--y), var(--y)) no-repeat 0 86% / 100% 30%; }
+.caption { position: absolute; font: 400 17px/1.4 var(--f); color: var(--grey); z-index: 5; }
+.caption.br { right: var(--pad-x); bottom: 64px; text-align: right; } .caption.bl { left: var(--pad-x); bottom: 64px; }
+.caption.on-img { color: rgba(255,255,255,.85); text-shadow: 0 1px 4px rgba(0,0,0,.9); }
+
+/* tag: yellow square + plain words (sentence case) */
+.tag { display: flex; gap: 14px; align-items: center; font: 600 24px/1 var(--f); color: var(--ink); }
+.tag::before { content: ""; width: 26px; height: 26px; background: var(--y); flex: none; }
+.night .tag { color: var(--snow); }
+.ybar { width: 140px; height: 14px; background: var(--y); }
+
+/* status words */
+.lamp { display: inline-flex; align-items: center; gap: 12px; font-weight: 600; font-size: 24px; white-space: nowrap; }
+.lamp::before { content: ""; width: 14px; height: 14px; border-radius: 50%; background: currentColor; flex: none; }
+.lamp.go { color: var(--go); } .lamp.stop { color: var(--stop); }
+.lamp.wait { color: var(--ink); } .lamp.wait::before { background: var(--y); box-shadow: 0 0 0 2px var(--ink); }
+.night .lamp.go { color: var(--go-n); } .night .lamp.wait { color: var(--wait-n); } .night .lamp.wait::before { background: var(--wait-n); box-shadow: none; } .night .lamp.stop { color: var(--stop-n); }
+
+/* inspection marker (AOI-style corner brackets) */
+.mark { position: absolute; pointer-events: none; --c: var(--y); --arm: 24px; --w: 4px; }
+.mark::before, .mark::after, .mark > i::before, .mark > i::after { content: ""; position: absolute; width: var(--arm); height: var(--arm); border: var(--w) solid var(--c); }
+.mark::before { left: 0; top: 0; border-right: 0; border-bottom: 0; }
+.mark::after { right: 0; top: 0; border-left: 0; border-bottom: 0; }
+.mark > i::before { left: 0; bottom: 0; border-right: 0; border-top: 0; }
+.mark > i::after { right: 0; bottom: 0; border-left: 0; border-top: 0; }
+.mark.go { --c: var(--go-n); } .mark.stop { --c: var(--stop-n); }
+.mark > b { position: absolute; left: 0; bottom: calc(100% + 10px); font: 700 22px/1 var(--f); color: var(--ink); background: var(--c); padding: 7px 10px; white-space: nowrap; }
+.mark.stop > b { color: #fff; }
+
+/* ---------- builds (only where the speaker reveals) ---------- */
+[data-step] { transition: opacity .4s ease; }
+[data-step].pending { opacity: 0; }
+body.print [data-step].pending { opacity: 1; }
+
+/* ---------- layout helpers ---------- */
+.full { position: absolute; inset: 0; }
+.cover { width: 100%; height: 100%; object-fit: cover; display: block; }
+.half-r { position: absolute; right: 0; top: 0; height: 1080px; overflow: hidden; }
+.half-l { position: absolute; left: 0; top: 0; height: 1080px; overflow: hidden; }
+.half-r img, .half-l img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.head { position: absolute; left: var(--pad-x); top: 100px; width: 1680px; }
+.panel { position: absolute; background: var(--tint); }
+
+/* ---------- persistent deck UI (outside slides) ---------- */
+#progress { position: absolute; left: 0; right: 0; bottom: 0; height: 6px; z-index: 20; display: flex; gap: 3px; }
+#progress .seg { flex: var(--n) 1 0; background: rgba(140,148,152,.28); position: relative; overflow: hidden; }
+#progress .seg > i { position: absolute; inset: 0; width: 0; background: var(--y); transition: width .4s ease; }
+#pageno { display: none; }
+#blackout { position: absolute; inset: 0; background: #000; z-index: 50; display: none; }
+#blackout.on { display: block; }
+
+#overview { position: fixed; inset: 0; z-index: 100; background: rgba(10,12,14,.97); display: none; overflow: auto; padding: 40px; }
+#overview.on { display: block; }
+#overview .grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 22px; }
+#overview .thumb { position: relative; aspect-ratio: 16/9; overflow: hidden; border: 2px solid #2A2F33; cursor: pointer; background: #000; }
+#overview .thumb.cur { border-color: var(--y); }
+#overview .thumb .inner { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; pointer-events: none; }
+#overview .thumb .inner .slide { opacity: 1; visibility: visible; transition: none; }
+#overview .thumb .lab { position: absolute; left: 0; bottom: 0; right: 0; padding: 6px 10px; font: 13px var(--f); color: #F2F3F1; background: rgba(14,17,20,.88); z-index: 9; }
+
+#help { position: fixed; right: 24px; top: 24px; z-index: 110; background: rgba(14,17,20,.96); border: 1px solid #2E3439; color: #F2F3F1; padding: 22px 26px; font: 15px/1.75 var(--f); display: none; border-radius: 6px; }
+#help.on { display: block; } #help kbd { font: 700 14px var(--f); color: var(--y); }
+#toast { position: fixed; left: 50%; bottom: 40px; transform: translateX(-50%); z-index: 120; background: rgba(14,17,20,.94); color: #F2F3F1; border: 1px solid #2E3439; padding: 10px 18px; font: 15px var(--f); border-radius: 6px; opacity: 0; transition: opacity .3s; pointer-events: none; }
+#toast.on { opacity: 1; }
+body.hide-cursor { cursor: none; }
+body.print .slide { transition: none !important; }
+@media (prefers-reduced-motion: reduce) { [data-step] { transition: none !important; } }

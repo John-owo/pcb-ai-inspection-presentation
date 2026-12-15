@@ -1,0 +1,53 @@
+{
+  "defect_missing_component.jpg": {
+    "size": [
+      1200,
+      1200
+    ],
+    "aoi_centre_px": [
+      600.0,
+      600.0
+    ]
+  },
+  "defect_shifted_component.jpg": {
+    "size": [
+      1200,
+      1200
+    ],
+    "aoi_centre_px": [
+      600.0,
+      600.0
+    ]
+  },
+  "defect_solder_bridge.jpg": {
+    "size": [
+      1200,
+      1200
+    ],
+    "aoi_centre_px": [
+      600.0,
+      600.0
+    ]
+  },
+  "ok_reference_closeup.jpg": {
+    "size": [
+      1200,
+      1200
+    ],
+    "aoi_centre_px": [
+      600.0,
+      600.0
+    ]
+  },
+  "hero_macro_defect.jpg": {
+    "size": [
+      2400,
+      1350
+    ],
+    "defect_centre_px": [
+      1755.3,
+      652.5
+    ],
+    "note": "pixel position of the solder-bridge centre"
+  }
+}

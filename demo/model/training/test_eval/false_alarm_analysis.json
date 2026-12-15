@@ -1,0 +1,204 @@
+{
+ "note": "VAL-split templates (100, not used for training); detections at conf>t",
+ "sweep": [
+  {
+   "conf": 0.25,
+   "images_with_false_alarm": 49,
+   "false_boxes_by_class": {
+    "mousebite": 14,
+    "short": 16,
+    "open": 8,
+    "spur": 12,
+    "pin-hole": 49,
+    "copper": 5
+   }
+  },
+  {
+   "conf": 0.3,
+   "images_with_false_alarm": 47,
+   "false_boxes_by_class": {
+    "mousebite": 12,
+    "open": 7,
+    "spur": 9,
+    "short": 10,
+    "pin-hole": 41,
+    "copper": 5
+   }
+  },
+  {
+   "conf": 0.4,
+   "images_with_false_alarm": 36,
+   "false_boxes_by_class": {
+    "open": 4,
+    "spur": 5,
+    "short": 7,
+    "pin-hole": 26,
+    "copper": 2,
+    "mousebite": 7
+   }
+  },
+  {
+   "conf": 0.5,
+   "images_with_false_alarm": 24,
+   "false_boxes_by_class": {
+    "spur": 2,
+    "short": 5,
+    "copper": 1,
+    "pin-hole": 19,
+    "mousebite": 4
+   }
+  },
+  {
+   "conf": 0.6,
+   "images_with_false_alarm": 18,
+   "false_boxes_by_class": {
+    "short": 4,
+    "copper": 1,
+    "pin-hole": 13,
+    "spur": 1,
+    "mousebite": 3
+   }
+  },
+  {
+   "conf": 0.7,
+   "images_with_false_alarm": 12,
+   "false_boxes_by_class": {
+    "short": 2,
+    "copper": 1,
+    "pin-hole": 7,
+    "spur": 1,
+    "mousebite": 2
+   }
+  },
+  {
+   "conf": 0.75,
+   "images_with_false_alarm": 9,
+   "false_boxes_by_class": {
+    "short": 1,
+    "copper": 1,
+    "pin-hole": 5,
+    "mousebite": 2
+   }
+  },
+  {
+   "conf": 0.8,
+   "images_with_false_alarm": 5,
+   "false_boxes_by_class": {
+    "copper": 1,
+    "pin-hole": 3,
+    "mousebite": 1
+   }
+  }
+ ],
+ "test_template_sensitivity_NOT_used_for_selection": [
+  {
+   "conf": 0.25,
+   "images_with_false_alarm": 266,
+   "false_boxes_by_class": {
+    "pin-hole": 270,
+    "mousebite": 34,
+    "spur": 33,
+    "copper": 21,
+    "short": 261,
+    "open": 73
+   }
+  },
+  {
+   "conf": 0.4,
+   "images_with_false_alarm": 192,
+   "false_boxes_by_class": {
+    "pin-hole": 178,
+    "spur": 17,
+    "copper": 12,
+    "short": 175,
+    "mousebite": 15,
+    "open": 32
+   }
+  },
+  {
+   "conf": 0.5,
+   "images_with_false_alarm": 157,
+   "false_boxes_by_class": {
+    "pin-hole": 139,
+    "copper": 7,
+    "short": 132,
+    "spur": 8,
+    "mousebite": 8,
+    "open": 10
+   }
+  },
+  {
+   "conf": 0.6,
+   "images_with_false_alarm": 110,
+   "false_boxes_by_class": {
+    "pin-hole": 91,
+    "copper": 5,
+    "short": 93,
+    "spur": 5,
+    "mousebite": 4,
+    "open": 3
+   }
+  },
+  {
+   "conf": 0.7,
+   "images_with_false_alarm": 66,
+   "false_boxes_by_class": {
+    "pin-hole": 50,
+    "short": 40,
+    "copper": 2,
+    "spur": 5,
+    "open": 2,
+    "mousebite": 2
+   }
+  },
+  {
+   "conf": 0.75,
+   "images_with_false_alarm": 41,
+   "false_boxes_by_class": {
+    "pin-hole": 31,
+    "short": 19,
+    "spur": 3,
+    "open": 1,
+    "mousebite": 1,
+    "copper": 1
+   }
+  },
+  {
+   "conf": 0.8,
+   "images_with_false_alarm": 20,
+   "false_boxes_by_class": {
+    "pin-hole": 14,
+    "short": 7,
+    "spur": 2,
+    "open": 1,
+    "mousebite": 1
+   }
+  }
+ ],
+ "test_tested_FP_by_predicted_class_conf0.5": {
+  "pin-hole": 139,
+  "short": 104,
+  "open": 28,
+  "copper": 11,
+  "mousebite": 17,
+  "spur": 6
+ },
+ "test_tested_wrong_class_pairs_gt_to_pred": {
+  "mousebite->open": 4,
+  "short->copper": 1,
+  "spur->short": 8,
+  "short->pin-hole": 1,
+  "open->short": 2,
+  "pin-hole->short": 1,
+  "mousebite->pin-hole": 2,
+  "open->mousebite": 4,
+  "copper->spur": 1,
+  "copper->short": 1,
+  "spur->mousebite": 1,
+  "pin-hole->mousebite": 1,
+  "spur->copper": 1,
+  "short->short": 1,
+  "mousebite->mousebite": 1,
+  "short->spur": 1
+ }
+}

@@ -1,0 +1,199 @@
+{
+  "image": "board-B_defect.jpg",
+  "width": 640,
+  "height": 640,
+  "model": "pcb_defect_yolo.onnx",
+  "conf_threshold": 0.5,
+  "iou_threshold": 0.5,
+  "latency_ms": 37.1,
+  "latency_note": "median of 10 runs, end-to-end (preprocess+onnxruntime CPU+postprocess), single image, after 1 warm-up run",
+  "detections": [
+    {
+      "cls": 2,
+      "label": "mousebite",
+      "score": 0.8706,
+      "box": [
+        209.3,
+        66.5,
+        236.7,
+        97.8
+      ]
+    },
+    {
+      "cls": 1,
+      "label": "short",
+      "score": 0.8615,
+      "box": [
+        569.1,
+        397.9,
+        607.3,
+        436.5
+      ]
+    },
+    {
+      "cls": 4,
+      "label": "copper",
+      "score": 0.8609,
+      "box": [
+        29.3,
+        218.0,
+        63.1,
+        251.7
+      ]
+    },
+    {
+      "cls": 2,
+      "label": "mousebite",
+      "score": 0.8283,
+      "box": [
+        389.8,
+        71.5,
+        418.4,
+        99.7
+      ]
+    },
+    {
+      "cls": 5,
+      "label": "pin-hole",
+      "score": 0.8209,
+      "box": [
+        247.3,
+        143.2,
+        274.1,
+        170.8
+      ]
+    },
+    {
+      "cls": 3,
+      "label": "spur",
+      "score": 0.8119,
+      "box": [
+        215.7,
+        182.9,
+        257.8,
+        216.8
+      ]
+    },
+    {
+      "cls": 5,
+      "label": "pin-hole",
+      "score": 0.7988,
+      "box": [
+        211.2,
+        148.3,
+        241.1,
+        180.1
+      ]
+    },
+    {
+      "cls": 0,
+      "label": "open",
+      "score": 0.7354,
+      "box": [
+        465.4,
+        320.1,
+        498.0,
+        365.3
+      ]
+    },
+    {
+      "cls": 5,
+      "label": "pin-hole",
+      "score": 0.7315,
+      "box": [
+        210.7,
+        412.1,
+        241.9,
+        444.0
+      ]
+    },
+    {
+      "cls": 5,
+      "label": "pin-hole",
+      "score": 0.6714,
+      "box": [
+        614.1,
+        176.3,
+        640.0,
+        207.7
+      ]
+    },
+    {
+      "cls": 5,
+      "label": "pin-hole",
+      "score": 0.6625,
+      "box": [
+        614.6,
+        441.3,
+        640.0,
+        471.7
+      ]
+    },
+    {
+      "cls": 5,
+      "label": "pin-hole",
+      "score": 0.6605,
+      "box": [
+        477.9,
+        441.9,
+        508.8,
+        472.6
+      ]
+    },
+    {
+      "cls": 5,
+      "label": "pin-hole",
+      "score": 0.6285,
+      "box": [
+        476.7,
+        177.2,
+        508.3,
+        208.3
+      ]
+    },
+    {
+      "cls": 5,
+      "label": "pin-hole",
+      "score": 0.6261,
+      "box": [
+        340.0,
+        441.6,
+        371.1,
+        472.4
+      ]
+    },
+    {
+      "cls": 5,
+      "label": "pin-hole",
+      "score": 0.5888,
+      "box": [
+        340.0,
+        177.2,
+        370.9,
+        208.4
+      ]
+    },
+    {
+      "cls": 5,
+      "label": "pin-hole",
+      "score": 0.5296,
+      "box": [
+        568.5,
+        40.6,
+        599.9,
+        71.8
+      ]
+    },
+    {
+      "cls": 5,
+      "label": "pin-hole",
+      "score": 0.5147,
+      "box": [
+        568.7,
+        570.6,
+        600.0,
+        601.9
+      ]
+    }
+  ]
+}

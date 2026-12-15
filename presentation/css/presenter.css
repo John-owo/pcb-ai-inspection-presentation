@@ -1,0 +1,26 @@
+/* Presenter window (opened with P). Never shown to the audience. */
+body.presenter { background: #050B12; color: #E8EEF2; overflow: hidden; font-family: var(--f); }
+#pv { display: grid; grid-template-rows: auto 1fr auto; height: 100vh; padding: 16px 20px; gap: 14px; }
+#pv header { display: flex; align-items: center; gap: 24px; font: 500 15px var(--f); letter-spacing: .04em; }
+#pv-pos { flex: 1; color: #C9D5DF; }
+#pv-speaker { padding: 6px 12px; border: 2px solid var(--go-n); color: var(--go-n); border-radius: 4px; font-weight: 700; }
+#pv-speaker[data-sp="B"] { border-color: var(--wait-n); color: var(--wait-n); }
+#pv-speaker[data-sp="C"] { border-color: #7AB8FF; color: #7AB8FF; }
+#pv-speaker[data-sp="D"] { border-color: #C3A6FF; color: #C3A6FF; }
+#pv-timers { display: flex; gap: 18px; align-items: center; }
+#pv-timers b { font-size: 22px; color: #fff; } #pv-timers b.over { color: var(--stop-n); }
+#pv-timers button { background: #12263A; color: #E8EEF2; border: 1px solid #21405A; padding: 6px 10px; font: 13px var(--f); border-radius: 4px; cursor: pointer; }
+#pv main { display: grid; grid-template-columns: 1.35fr 1fr; gap: 20px; min-height: 0; }
+#pv .lbl { font: 500 12px var(--f); letter-spacing: .16em; text-transform: uppercase; color: #93A6B6; margin: 0 0 6px; }
+#pv .frame { position: relative; width: 100%; aspect-ratio: 16/9; overflow: hidden; border: 1px solid #21405A; background: #000; }
+#pv .frame .inner { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; }
+#pv .frame .slide { opacity: 1; visibility: visible; transition: none; }
+#pv .frame .end { display: grid; place-items: center; height: 100%; color: #93A6B6; font: 16px var(--f); }
+#pv-right { display: flex; flex-direction: column; min-height: 0; }
+#pv .frame.small { width: 70%; margin-bottom: 14px; }
+#pv-notes { flex: 1; overflow: auto; background: #0B1A2A; border: 1px solid #21405A; padding: 18px 22px; font-size: 23px; line-height: 1.5; }
+#pv-notes p { margin: 0 0 12px; }
+#pv-notes .cue { font: 600 16px/1.4 var(--f); color: var(--go-n); letter-spacing: .04em; margin: 4px 0 10px; }
+#pv-notes .flag { font: 500 15px/1.45 var(--f); color: var(--wait-n); border-left: 3px solid var(--wait-n); padding-left: 10px; }
+#pv-notes .src { font: 400 14px/1.4 var(--f); color: #93A6B6; }
+#pv footer { font: 12px var(--f); color: #5F7385; }

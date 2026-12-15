@@ -1,0 +1,71 @@
+/* =========================================================================
+   Dark theme for slide content shown on the blueprint line (body.dark).
+   (Originally written for the scroll-film mode (owner reference: a scroll-story site where scrolling drives the
+   camera through cinematic scenes). A 3D camera journey through the inspection line
+   (media/journey/, rendered by animation/render_journey.py) fills the screen and is
+   scrubbed by the scroll position; each section's content floats over it.
+   Used by the blueprint line mode (body.line.dark). ?classic → plain slides. PDF → plain slides.
+   ========================================================================= */
+
+
+/* ---------- light-on-film theme for every content section ---------- */
+body.dark #world > .slide.paper {
+  background: transparent; color: #fff;
+  --ink: #FFFFFF; --body: #E3E7EA; --grey: #AAB3BA; --line: rgba(255,255,255,.22);
+  --tint: rgba(10,14,18,.58); --white: transparent; --go: #57D392; --stop: #FF6A5E;
+}
+body.dark .panel { backdrop-filter: blur(14px) saturate(1.1); -webkit-backdrop-filter: blur(14px); border: 1px solid rgba(255,255,255,.12); }
+body.dark .hl { background: none; color: var(--y); }
+body.dark .caption { color: rgba(255,255,255,.66); }
+body.dark .tag { color: #fff; }
+
+/* surfaces that stay yellow keep dark text */
+body.dark #s-overkill .def, body.dark #s-overkill .def *, body.dark #s-ai .vs .row.ai, body.dark #s-ai .vs .row.ai *,
+body.dark #s-d2 li.hot, body.dark #s-d2 li.hot *, body.dark #s-escape .q, body.dark #s-escape .q *,
+body.dark #s-goal .agenda li::before, body.dark .mark > b { color: #111315 !important; }
+body.dark .mark.stop > b { color: #fff !important; }
+body.dark #s-d2 li.hot .lamp::before { background: #111315 !important; }
+
+/* pictures that duplicate the 3D scene are dropped; other pictures become framed cards */
+body.dark #s-title .half-r, body.dark #s-goal .half-r, body.dark #s-conclude .half-r, body.dark #s-thanks .half-r,
+body.dark #s-title .caption, body.dark #s-title .mark, body.dark #s-conclude .mark { display: none; }
+body.dark #s-d5 .half-l, body.dark #s-d8 .half-l { top: 120px; height: 840px; left: 120px; width: 780px !important; box-shadow: 0 30px 60px rgba(0,0,0,.5); }
+body.dark #s-d6 .half-r { top: 120px; height: 840px; right: 120px; width: 720px !important; box-shadow: 0 30px 60px rgba(0,0,0,.5); }
+body.dark #s-d7 .lightpair { left: 120px; top: 120px; height: 840px; width: 780px; }
+body.dark #s-d7 .lightpair figure { width: 780px; height: 420px; }
+body.dark #s-d7 .lightpair figcaption { background: rgba(10,14,18,.85); color: #fff; }
+
+/* section-specific fixes for dark surroundings */
+body.dark #s-chain .dot { background: transparent; }
+body.dark #s-chain .s1 .dot { background: var(--y); }
+body.dark #s-chain .line { background: linear-gradient(90deg, #fff 0 72%, var(--stop) 90%); }
+body.dark #s-escape .b1 { background: rgba(255,106,94,.22); } body.dark #s-escape .b2 { background: rgba(255,106,94,.4); }
+body.dark #s-escape .b3 { background: rgba(255,106,94,.62); } body.dark #s-escape .b4 { background: var(--stop); }
+body.dark #s-recheck .defects span { background: #fff; color: #111315; }
+body.dark #s-flow svg [fill="#111315"]:not(rect) { fill: #fff; }
+body.dark #s-flow svg rect[fill="#111315"] { fill: rgba(255,255,255,.08); stroke: #fff; stroke-width: 2; }
+body.dark #s-flow svg [stroke="#111315"] { stroke: #fff; }
+body.dark #s-flow svg marker path[fill="#111315"] { fill: #fff; }
+body.dark #s-flow svg text[fill="#6B7176"], body.dark #s-recheck svg [fill="#6B7176"] { fill: #AAB3BA; }
+body.dark #s-flow svg rect[fill="#FFC400"] + text, body.dark #s-flow svg rect[x="1010"] ~ text[x="1190"] { fill: #111315; }
+body.dark #s-recheck svg path[stroke="#111315"] { stroke: #fff; }
+body.dark #s-recheck svg line { stroke: rgba(255,255,255,.35); }
+body.dark #s-solution .sol-img { display: block; left: 1000px; right: 0; top: 0; bottom: 0; }
+body.dark #s-solution .sol-img img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 55%; }
+body.dark #s-solution svg.leaders, body.dark #s-solution .callout { display: none; }
+body.dark .appx .refs a { color: #9FD4FF; }
+body.dark #s-demo, body.dark #s-video { background: rgba(6,9,12,.72); }
+body.dark #s-video video { background: transparent; }
+
+/* print / classic keep the plain white deck */
+.film-only { display: none; }
+body.dark .film-only { display: block; }
+body.dark #s-solution .solhead { top: 230px; }
+body.dark #s-solution .tag { top: 180px !important; }
+body.dark #s-solution .sol-parts { position: absolute; left: var(--pad-x); top: 420px; width: 760px; margin: 0; padding: 0; list-style: none; counter-reset: sp; }
+body.dark #s-solution .sol-parts li { counter-increment: sp; display: grid; grid-template-columns: 60px 1fr; column-gap: 8px; padding: 20px 0; border-top: 1px solid rgba(255,255,255,.22); font-size: 26px; color: #E3E7EA; }
+body.dark #s-solution .sol-parts li::before { content: counter(sp); grid-row: span 2; width: 40px; height: 40px; background: var(--y); color: #111315; display: grid; place-items: center; font: 700 22px var(--f); }
+body.dark #s-solution .sol-parts b { font: 700 36px var(--f); font-stretch: 87.5%; color: #fff; }
+body.dark #s-bg .chipc { background: linear-gradient(90deg, #E6E9EB 0 17%, #6E767E 17% 83%, #E6E9EB 83%); }
+body.dark #s-solution .solhead { width: 820px; }
+body.dark #s-solution .sol-parts { top: 500px; }

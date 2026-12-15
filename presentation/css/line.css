@@ -1,0 +1,125 @@
+/* =========================================================================
+   Blueprint production line (owner's choice B). The deck is one long line drawn as an
+   engineering blueprint. The camera drives from station to station; at each stop the
+   station pops out its slide as a card (and pulls it back in before driving on).
+   body.line → this mode (default)   ?classic → plain slides   body.print → PDF
+   ========================================================================= */
+
+body.line {
+  --bp-1: #0D3566; --bp-2: #11427D; --bp-grid: rgba(190,220,255,.11); --bp-line: #D2E8FF;
+  --bp-ink: #EAF4FF; --bp-muted: #8FB2D8; --bp-yellow: #FFE27A; --bp-mint: #7CF2C4; --bp-coral: #FF8A70; --bp-sky: #9CD3FF;
+}
+#line-svg, #tether { display: none; }
+body.line #stage {
+  background-image: linear-gradient(var(--bp-grid) 1px, transparent 1px), linear-gradient(90deg, var(--bp-grid) 1px, transparent 1px),
+    radial-gradient(ellipse 80% 70% at 40% 35%, var(--bp-2), var(--bp-1));
+  background-size: 40px 40px, 40px 40px, auto;
+}
+body.line #line-svg { display: block; position: absolute; left: 0; top: 0; z-index: 0; overflow: visible; }
+body.line #tether { display: block; position: absolute; left: 0; top: 0; z-index: 3; pointer-events: none; }
+
+/* line art */
+#line-svg .f { stroke: var(--bp-line); stroke-width: 1.6; stroke-linejoin: round; }
+#line-svg .m-t { fill: rgba(160,205,255,.11); } #line-svg .m-l { fill: rgba(160,205,255,.04); } #line-svg .m-r { fill: rgba(160,205,255,.075); }
+#line-svg .fr-t { fill: rgba(160,205,255,.07); } #line-svg .fr-l { fill: rgba(160,205,255,.03); } #line-svg .fr-r { fill: rgba(160,205,255,.05); }
+#line-svg .belt-t { fill: rgba(160,205,255,.12); } #line-svg .belt-l { fill: rgba(160,205,255,.05); } #line-svg .belt-r { fill: rgba(160,205,255,.08); }
+#line-svg .pcb-t { fill: rgba(124,242,196,.26); } #line-svg .pcb-l { fill: rgba(124,242,196,.10); } #line-svg .pcb-r { fill: rgba(124,242,196,.16); }
+#line-svg .chip { fill: rgba(210,232,255,.45); }
+#line-svg .a1 { fill: var(--bp-coral); } #line-svg .a2 { fill: var(--bp-mint); } #line-svg .a3 { fill: var(--bp-yellow); } #line-svg .a4 { fill: var(--bp-sky); }
+#line-svg .a1, #line-svg .a2, #line-svg .a3, #line-svg .a4 { stroke: none; }
+#line-svg .stripe { stroke: rgba(210,232,255,.35); stroke-width: 2; }
+#line-svg .grid { stroke: rgba(190,220,255,.10); stroke-width: 1; } #line-svg .grid.strong { stroke: rgba(190,220,255,.2); }
+#line-svg .stn-plate { fill: var(--bp-ink); }
+#line-svg .stn-label { font: 700 26px var(--f); font-stretch: 87.5%; fill: var(--bp-1); }
+#line-svg .dim { stroke: var(--bp-muted); stroke-width: 1.4; }
+#line-svg .dim-t { font: 500 18px var(--f); fill: var(--bp-muted); }
+#line-svg .beam { fill: var(--bp-yellow); opacity: 0; }
+#line-svg .beam.on { animation: lbeam 1.4s ease-out; }
+@keyframes lbeam { 0% { opacity: 0; } 25% { opacity: .55; } 100% { opacity: 0; } }
+
+#tether path { fill: none; stroke: var(--bp-yellow); stroke-width: 3; stroke-dasharray: 9 9; opacity: 0; transition: opacity .3s; }
+#tether.on path { opacity: 1; animation: march 1.2s linear infinite; }
+@keyframes march { to { stroke-dashoffset: -36; } }
+
+/* ---------- the card: a blueprint drawing sheet pulled out of the station ----------
+   outer edge = sheet trim, inner hairline = drawing frame, strip at the bottom = title block.
+   The slide sits inside the frame at 80 %. */
+body.line #world { position: absolute; left: 328px; top: 66px; width: 1568px; height: 948px; z-index: 4; overflow: hidden;
+  background-color: #17518F;
+  background-image: linear-gradient(rgba(234,244,255,.11) 1px, transparent 1px), linear-gradient(90deg, rgba(234,244,255,.11) 1px, transparent 1px),
+    linear-gradient(rgba(234,244,255,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(234,244,255,.045) 1px, transparent 1px);
+  background-size: 96px 96px, 96px 96px, 24px 24px, 24px 24px; background-position: 16px 16px;
+  border: 2px solid rgba(234,244,255,.9); border-radius: 2px;
+  box-shadow: 0 36px 80px rgba(2,14,34,.55);
+  transform-origin: var(--ox, 0px) var(--oy, 400px); opacity: 0; transform: scale(.03); pointer-events: none; }
+body.line #world::before { content: ""; position: absolute; left: 14px; top: 14px; width: 1536px; height: 864px; border: 1.5px solid rgba(234,244,255,.55); z-index: 5; pointer-events: none; }
+body.line #world::after { content: ""; position: absolute; left: 14px; top: 0; width: 1538px; height: 14px; z-index: 5; pointer-events: none;
+  background: repeating-linear-gradient(90deg, rgba(234,244,255,.7) 0 1.5px, transparent 1.5px 192px) 0 4px / 100% 10px no-repeat; }
+body.line #world > .slide { left: 14px; top: 14px; transform: scale(.8); transform-origin: 0 0; }
+#tblock { display: none; }
+body.line #tblock { display: grid; position: absolute; left: 14px; top: 886px; width: 1536px; height: 46px; z-index: 5;
+  grid-template-columns: 1.15fr 2fr .55fr .7fr; border: 1.5px solid rgba(234,244,255,.55); }
+#tblock .c { display: flex; align-items: baseline; gap: 12px; padding: 0 16px; border-left: 1.5px solid rgba(234,244,255,.55); line-height: 43px; white-space: nowrap; overflow: hidden; }
+#tblock .c:first-child { border-left: 0; }
+#tblock small { font: 500 14px var(--f); color: #A9C7E6; }
+#tblock b { font: 600 20px var(--f); font-stretch: 87.5%; color: #EAF4FF; }
+#tblock .st b { color: #FFE27A; }
+body.line #world.free #tblock, body.line #world.free::before, body.line #world.free::after { display: none; }
+body.line #world.in { animation: card-in .62s cubic-bezier(.2, 1.2, .35, 1) forwards; pointer-events: auto; }
+body.line #world.out { animation: card-out .32s cubic-bezier(.6, 0, .9, .4) forwards; }
+body.line #world.sheet-out > .slide.active { animation: sheet-out .16s ease-in forwards; }
+body.line #world.sheet-in > .slide.active { animation: sheet-in .26s cubic-bezier(.2,.8,.3,1) both; }
+@keyframes card-in { from { opacity: 0; transform: scale(.03); } 22% { opacity: 1; } to { opacity: 1; transform: scale(1); } }
+@keyframes card-out { from { opacity: 1; transform: scale(1); } to { opacity: 0; transform: scale(.03); } }
+@keyframes sheet-out { to { opacity: 0; translate: calc(var(--dir, 1) * -48px) 0; } }
+@keyframes sheet-in { from { opacity: 0; translate: calc(var(--dir, 1) * 48px) 0; } to { opacity: 1; translate: 0 0; } }
+
+/* stops without a card: title and thank-you sit straight on the blueprint */
+body.line #world.free { left: 0; top: 0; width: 1920px; height: 1080px; border: 0; box-shadow: none; border-radius: 0; transform-origin: 30% 50%;
+  background: linear-gradient(90deg, rgba(11,46,92,.94) 0 28%, rgba(11,46,92,.6) 40%, rgba(11,46,92,0) 56%); }
+body.line #world.free > .slide { left: 0; top: 0; transform: none; }
+body.line #world.free.in { animation: free-in .7s ease forwards; }
+body.line #world.free.out { animation: free-out .3s ease forwards; }
+@keyframes free-in { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+@keyframes free-out { from { opacity: 1; } to { opacity: 0; } }
+
+/* content on the sheet: line work instead of filled blocks, photos pasted in with a frame */
+body.line #world > .slide.paper { --tint: rgba(234,244,255,.05); --line: rgba(234,244,255,.3); --y: #FFE27A; --grey: #B5CFEA; --body: #DCEAF8; --stop: #FF8A70; --go: #7CF2C4; }
+body.line #world > .slide.night { background: transparent; }
+body.line #world > .slide .foot { display: none; }
+body.line .panel, body.line #s-chain .costs, body.line #s-ai .vs .row:not(.ai) { backdrop-filter: none; -webkit-backdrop-filter: none; border: 0; box-shadow: inset 0 0 0 2px rgba(234,244,255,.32); }
+body.line #world .half-r { top: 80px; height: 920px; right: 80px; }
+body.line #world .half-l { top: 80px; height: 920px; left: 80px; }
+body.line #world .half-r:has(img), body.line #world .half-l:has(img), body.line #s-solution .sol-img, body.line #s-d7 .lightpair figure {
+  outline: 2px solid rgba(234,244,255,.85); outline-offset: 10px; box-shadow: none; }
+body.line #s-goal .half-r, body.line #s-conclude .half-r { display: block; }
+body.line #s-solution .sol-img { left: 1010px; right: 80px; top: 80px; bottom: 80px; }
+body.line #s-overkill .def { right: 80px; }
+body.line #s-escape .q { left: 80px; right: 80px; bottom: 70px; height: 170px; }
+body.line #s-chain .costs { left: 80px; right: 80px; padding-left: calc(var(--pad-x) - 80px); }
+body.line #s-video video, body.line #s-video .fallback { background: transparent; }
+body.line #progress { display: none; }
+/* cost bars: drawn as outlined blocks, only the customer-side cost is filled */
+body.line #s-escape .bar { background: transparent !important; color: #EAF4FF; box-shadow: inset 0 0 0 2.5px var(--stop); }
+body.line #s-escape .b1 { box-shadow: inset 0 0 0 2.5px rgba(255,138,112,.45); }
+body.line #s-escape .b2 { box-shadow: inset 0 0 0 2.5px rgba(255,138,112,.7); }
+body.line #s-escape .b3 { background: repeating-linear-gradient(135deg, rgba(255,138,112,.32) 0 3px, transparent 3px 14px) !important; }
+body.line #s-escape .b4 { background: var(--stop) !important; color: #0D3566; }
+body.line #s-escape .b4 * { color: #0D3566 !important; }
+/* attention curve: hatched area instead of a translucent yellow wash */
+body.line #s-recheck svg path[fill="#FFC400"] { fill: url(#hatch-y); opacity: 1; }
+body.line #s-recheck svg path[stroke="#111315"] { stroke: #FFE27A; }
+body.line #s-chain .costs ul { gap: 48px; }
+body.line #s-chain .costs li { font-size: 46px; white-space: nowrap; }
+body.line.carded #line-svg .stn-plate, body.line.carded #line-svg .stn-label { opacity: 0; }
+#line-svg .stn-plate, #line-svg .stn-label { transition: opacity .3s; }
+
+/* where we are on the line (station dots) */
+#line-hud { display: none; }
+body.line #line-hud { display: flex; position: absolute; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 6; gap: 10px; align-items: center; }
+#line-hud i { width: 54px; height: 6px; border-radius: 3px; background: rgba(210,232,255,.22); }
+#line-hud i.on { background: var(--bp-yellow); }
+
+/* ---------- classic / print: plain slides ---------- */
+body:not(.line) #world > .slide { top: 0; }
+#overview .thumb .inner .slide, #pv .frame .slide { top: 0 !important; left: 0 !important; transform: none !important; visibility: visible; }

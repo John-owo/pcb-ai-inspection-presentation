@@ -1,0 +1,89 @@
+{
+  "image": "board-A_defect.jpg",
+  "width": 640,
+  "height": 640,
+  "model": "pcb_defect_yolo.onnx",
+  "conf_threshold": 0.5,
+  "iou_threshold": 0.5,
+  "latency_ms": 39.2,
+  "latency_note": "median of 10 runs, end-to-end (preprocess+onnxruntime CPU+postprocess), single image, after 1 warm-up run",
+  "detections": [
+    {
+      "cls": 5,
+      "label": "pin-hole",
+      "score": 0.9312,
+      "box": [
+        333.1,
+        36.9,
+        388.6,
+        68.0
+      ]
+    },
+    {
+      "cls": 2,
+      "label": "mousebite",
+      "score": 0.901,
+      "box": [
+        200.6,
+        222.3,
+        242.4,
+        266.1
+      ]
+    },
+    {
+      "cls": 1,
+      "label": "short",
+      "score": 0.8863,
+      "box": [
+        402.4,
+        319.5,
+        435.6,
+        381.1
+      ]
+    },
+    {
+      "cls": 4,
+      "label": "copper",
+      "score": 0.87,
+      "box": [
+        357.5,
+        166.0,
+        399.7,
+        201.9
+      ]
+    },
+    {
+      "cls": 0,
+      "label": "open",
+      "score": 0.8538,
+      "box": [
+        280.3,
+        351.6,
+        341.0,
+        408.9
+      ]
+    },
+    {
+      "cls": 3,
+      "label": "spur",
+      "score": 0.8162,
+      "box": [
+        214.0,
+        163.9,
+        254.1,
+        204.5
+      ]
+    },
+    {
+      "cls": 5,
+      "label": "pin-hole",
+      "score": 0.6195,
+      "box": [
+        260.1,
+        196.4,
+        304.7,
+        242.7
+      ]
+    }
+  ]
+}

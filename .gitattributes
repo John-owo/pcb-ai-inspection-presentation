@@ -1,0 +1,11 @@
+* text=auto
+*.png binary
+*.jpg binary
+*.mp4 binary
+*.pdf binary
+*.onnx binary
+*.pt binary
+*.blend binary
+*.wasm binary
+*.ttf binary
+*.woff2 binary

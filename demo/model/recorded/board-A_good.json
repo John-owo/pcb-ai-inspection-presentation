@@ -1,0 +1,56 @@
+{
+  "image": "board-A_good.jpg",
+  "width": 640,
+  "height": 640,
+  "model": "pcb_defect_yolo.onnx",
+  "conf_threshold": 0.5,
+  "iou_threshold": 0.5,
+  "latency_ms": 36.2,
+  "latency_note": "median of 10 runs, end-to-end (preprocess+onnxruntime CPU+postprocess), single image, after 1 warm-up run",
+  "detections": [
+    {
+      "cls": 5,
+      "label": "pin-hole",
+      "score": 0.675,
+      "box": [
+        260.4,
+        285.7,
+        303.7,
+        328.6
+      ]
+    },
+    {
+      "cls": 5,
+      "label": "pin-hole",
+      "score": 0.6617,
+      "box": [
+        260.5,
+        202.3,
+        303.9,
+        244.5
+      ]
+    },
+    {
+      "cls": 5,
+      "label": "pin-hole",
+      "score": 0.5662,
+      "box": [
+        261.2,
+        118.1,
+        304.1,
+        161.6
+      ]
+    },
+    {
+      "cls": 5,
+      "label": "pin-hole",
+      "score": 0.5354,
+      "box": [
+        262.0,
+        36.2,
+        303.4,
+        76.5
+      ]
+    }
+  ]
+}

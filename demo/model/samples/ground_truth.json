@@ -1,0 +1,181 @@
+{
+  "source": "DeepPCB test split (official test.txt), https://github.com/tangsanli5201/DeepPCB, commit 08e98c4",
+  "selection_rule": "Fixed before any model output was seen: among official test-split tested images that contain all 6 defect classes, take the first image ID from each of the first two board groups (group00041, group12000). Each defect image is paired with its own defect-free template.",
+  "box_format": "[x1,y1,x2,y2] in original 640x640 pixels, from the DeepPCB annotation file (type-1 = class index)",
+  "samples": {
+    "board-A_defect.jpg": {
+      "deeppcb_id": "00041204",
+      "deeppcb_file": "group00041/00041/00041204_test.jpg",
+      "ground_truth": [
+        {
+          "cls": 0,
+          "label": "open",
+          "box": [
+            281,
+            351,
+            340,
+            408
+          ]
+        },
+        {
+          "cls": 1,
+          "label": "short",
+          "box": [
+            404,
+            317,
+            433,
+            378
+          ]
+        },
+        {
+          "cls": 2,
+          "label": "mousebite",
+          "box": [
+            202,
+            224,
+            240,
+            265
+          ]
+        },
+        {
+          "cls": 3,
+          "label": "spur",
+          "box": [
+            217,
+            165,
+            252,
+            204
+          ]
+        },
+        {
+          "cls": 4,
+          "label": "copper",
+          "box": [
+            359,
+            167,
+            398,
+            200
+          ]
+        },
+        {
+          "cls": 5,
+          "label": "pin-hole",
+          "box": [
+            335,
+            38,
+            388,
+            65
+          ]
+        }
+      ]
+    },
+    "board-A_good.jpg": {
+      "deeppcb_id": "00041204",
+      "deeppcb_file": "group00041/00041/00041204_temp.jpg",
+      "ground_truth": [],
+      "note": "defect-free template"
+    },
+    "board-B_defect.jpg": {
+      "deeppcb_id": "12000001",
+      "deeppcb_file": "group12000/12000/12000001_test.jpg",
+      "ground_truth": [
+        {
+          "cls": 0,
+          "label": "open",
+          "box": [
+            80,
+            284,
+            114,
+            317
+          ]
+        },
+        {
+          "cls": 1,
+          "label": "short",
+          "box": [
+            291,
+            273,
+            336,
+            304
+          ]
+        },
+        {
+          "cls": 3,
+          "label": "spur",
+          "box": [
+            218,
+            185,
+            257,
+            215
+          ]
+        },
+        {
+          "cls": 5,
+          "label": "pin-hole",
+          "box": [
+            248,
+            143,
+            274,
+            170
+          ]
+        },
+        {
+          "cls": 4,
+          "label": "copper",
+          "box": [
+            29,
+            218,
+            62,
+            251
+          ]
+        },
+        {
+          "cls": 2,
+          "label": "mousebite",
+          "box": [
+            210,
+            66,
+            236,
+            99
+          ]
+        },
+        {
+          "cls": 2,
+          "label": "mousebite",
+          "box": [
+            391,
+            71,
+            419,
+            99
+          ]
+        },
+        {
+          "cls": 1,
+          "label": "short",
+          "box": [
+            574,
+            402,
+            607,
+            440
+          ]
+        },
+        {
+          "cls": 0,
+          "label": "open",
+          "box": [
+            466,
+            324,
+            495,
+            366
+          ]
+        }
+      ]
+    },
+    "board-B_good.jpg": {
+      "deeppcb_id": "12000001",
+      "deeppcb_file": "group12000/12000/12000001_temp.jpg",
+      "ground_truth": [],
+      "note": "defect-free template"
+    }
+  }
+}

@@ -1,0 +1,49 @@
+{
+ "board-A_good": {
+  "gt": 0,
+  "det": 4,
+  "tp": 0,
+  "fp": 4,
+  "missed": []
+ },
+ "board-A_defect": {
+  "gt": 6,
+  "det": 7,
+  "tp": 6,
+  "fp": 1,
+  "missed": []
+ },
+ "board-B_good": {
+  "gt": 0,
+  "det": 10,
+  "tp": 0,
+  "fp": 10,
+  "missed": []
+ },
+ "board-B_defect": {
+  "gt": 9,
+  "det": 17,
+  "tp": 7,
+  "fp": 10,
+  "missed": [
+   [
+    "open",
+    [
+     80,
+     284,
+     114,
+     317
+    ]
+   ],
+   [
+    "short",
+    [
+     291,
+     273,
+     336,
+     304
+    ]
+   ]
+  ]
+ }
+}

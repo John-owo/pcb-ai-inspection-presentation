@@ -66,6 +66,15 @@ Verdict scale: **Verified** (source says the same thing) · **Partly supported**
 | C | "It can identify different types of defects, such as missing components, incorrect component positions, and soldering defects." | Unverified for our demo — depends on training data | Common public datasets (DeepPCB; Huang & Wei 2019) contain **bare-board copper defects** (open, short, mousebite, spur, pin hole, spurious copper), not missing components, placement or solder joints. A model trained on them cannot show those defect types. Visible-light cameras cannot see hidden joints such as BGA solder balls; those need X-ray (AXI). | Make the list match the demo model's real classes (speaker approval needed). Add if useful: "Hidden joints like BGAs still need X-ray inspection." | S16, S17, S13 |
 | C | "Our AI model automatically detects defects and marks their locations on the image." | Depends on demo | Must match real inference; if the demo is simulated it must be labelled as such (handoff §7). DeepPCB's 98.6% mAP is a lab benchmark, not factory performance. | Keep only if real inference runs; otherwise "Illustrative demo — simulated results". | S16 |
 
+**Resolved 2026-12-16 (C's own decision, Part C rewritten):** the talk no longer claims anything about our
+trained model. The AI is presented as a double-check of AOI alarms; the three defect types (missing part,
+shifted part, solder bridge) are shown on our own rendered board in a concept inspection screen that is
+labelled "Concept demo · simulated results" and "No AI model is running here". The DeepPCB model is kept
+outside the talk (demo/model, presentation/yolo_demo_legacy.html). The "Unlike traditional AOI" sentence was
+dropped: the new script says the AI double-checks the AOI's alarms, which also matches how the Siemens
+Rastatt system works (S1). Not shown on slides: hidden joints such as BGAs still need X-ray (S13), a fair
+answer if asked.
+
 ---
 
 ## Claim 7 — Background (Speaker A)
@@ -95,10 +104,10 @@ Verdict scale: **Verified** (source says the same thing) · **Partly supported**
    - 中文：「AOI 誤判率超過 30%」無業界通用數據，僅 Siemens 單一工廠約 39%，請 B 同意改寫。
 4. **B — minimum wage (optional).** 196 NTD is correct for 2026; consider adding that it rises to 205 NTD on 2027-01-01 and that it is a legal minimum, not total labour cost.
    - 中文：196 元正確；可補充 2027 年起 205 元，且只是法定最低工資、非雇主總成本。
-5. **C — defect types listed.** Must match the classes the demo model really detects (public datasets cover bare-board copper defects, not missing parts or solder joints). Also consider adding that hidden joints (BGA) need X-ray.
-   - 中文：C 所列缺陷種類須與 demo 模型實際類別一致；BGA 等隱藏焊點需 X 光。
-6. **C — "Unlike traditional AOI".** Suggest "Unlike rule-based AOI programs", because many modern AOI machines already include AI features.
-   - 中文：建議改為「不同於規則式 AOI」，因新型 AOI 已內建 AI 功能。
+5. **C — defect types listed.** ✔ Resolved 2026-12-16: Part C now shows them in a labelled concept demo on our rendered board, not as model results.
+   - 中文：已解決（2026-12-16）：C 改用標明「概念展示、模擬結果」的檢測畫面呈現，不再宣稱是模型結果。
+6. **C — "Unlike traditional AOI".** ✔ Resolved 2026-12-16: sentence removed; the AI is presented as a double-check of AOI alarms.
+   - 中文：已解決：刪除此句，改為 AI 複核 AOI 警報。
 7. **D — Siemens figures.** All four numbers are correct as reported by Siemens; say "Siemens reported…" and avoid implying our factory will get the same. Optionally say the AI checks AOI alarms rather than replacing AOI.
    - 中文：Siemens 數字皆正確但屬廠商自述，請加「Siemens 表示」並勿套用到我們工廠。
 8. **D / deck owner — Siemens photo (PDF p.3).** Photo is from the Siemens case-study page with no licence; keep a visible credit for class use and do not share the deck publicly with it without permission.
@@ -118,4 +127,4 @@ Verdict scale: **Verified** (source says the same thing) · **Partly supported**
 - **False calls (B):** "One Siemens plant: ~39% of boards flagged by AOI were actually good (Siemens case study)" — or qualitative only: "Many AOI alarms are false calls"
 - **AI (C):** "Learns from labelled PCB images — unlike rule-based AOI programs"
 - **Limits (C/D):** "Hidden joints (e.g. BGA) still need X-ray" · "AI models drift — keep human review during the pilot"
-- **Demo (C):** if simulated: "Illustrative demo — simulated results"
+- **Demo (C):** used on slide 11: "Concept demo · simulated results" and "No AI model is running here"

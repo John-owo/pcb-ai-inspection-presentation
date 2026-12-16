@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Legacy YOLO demo (not part of the talk)</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="css/deck.css">
+<link rel="stylesheet" href="css/slides.css">
+<style>
+  #s-demo .legacy { position: absolute; left: var(--pad-x); right: var(--pad-x); top: 40px; font: 600 20px var(--f); color: #FFB238; }
+</style>
+</head>
+<body>
+<!-- Kept for questions only. This is the earlier real-model demo: a YOLO detector our group trained on
+     DeepPCB (bare-board copper defects). It is NOT in the talk: the talk uses the concept inspection
+     screen (slide 11) on the same 3D board as the walkthrough. Live inference needs http://localhost
+     (start_presentation.bat); from file:// it shows the model's recorded outputs. -->
+<div id="viewport"><div id="stage"><div id="world">
+<section class="slide night active" id="s-demo" data-section="solution" data-speaker="C" data-title="Live demonstration" data-label="Solution" data-time="55">
+  <p class="legacy">Backup for questions, not part of the talk: our YOLO model trained on DeepPCB (bare boards)</p>
+  <h2 class="dhead">Live demo: AI defect detection</h2>
+  <p class="mode idle" id="demo-mode">Starting the AI engine</p>
+  <div class="picker" id="demo-picker"></div>
+  <div class="btns"><button class="act" id="demo-run">Run inspection</button><button class="act ghost" id="demo-clear">Clear</button></div>
+  <p class="keys">Keys: <kbd>1</kbd>–<kbd>4</kbd> choose a board, <kbd>Enter</kbd> runs, <kbd>C</kbd> clears, <kbd>T</kbd> shows the dataset’s labels</p>
+  <div class="view" id="demo-view"><div class="empty" id="demo-empty">Choose a board, then press Enter</div><img id="demo-img" alt="" style="display:none"><canvas id="demo-canvas" width="1280" height="1280"></canvas><div class="scan"></div></div>
+  <div class="result">
+    <div class="status" id="demo-status"></div>
+    <div class="dets" id="demo-dets"></div>
+    <div class="meta" id="demo-meta"></div>
+  </div>
+  <p class="fine" id="demo-fine"></p>
+</section>
+</div></div></div>
+<div id="toast"></div>
+<script src="vendor/ort/ort.wasm.min.js"></script>
+<script src="js/demo-data.js"></script>
+<script>window.DeckHooks = {};</script>
+<script src="js/demo.js"></script>
+<script>
+(function () {
+  const stage = document.getElementById('stage');
+  function fit() { const k = Math.min(innerWidth / 1920, innerHeight / 1080); stage.style.transform = `translate(${(innerWidth - 1920 * k) / 2}px, ${(innerHeight - 1080 * k) / 2}px) scale(${k})`; }
+  addEventListener('resize', fit); fit();
+  const h = window.DeckHooks['s-demo'];
+  h.enter();
+  document.addEventListener('keydown', e => { if (h.key(e)) e.preventDefault(); });
+})();
+</script>
+</body>
+</html>

@@ -30,7 +30,7 @@ All 24 slides were rendered (`output/stills/`, `output/contact_sheet.jpg`) and i
 ## Known content limits (need the speakers' decisions)
 See `docs/claim_review.md`. Most important:
 1. B: "two hours", "80% accuracy", "false-call rates exceeding 30%" have no matching source; not shown on slides.
-2. C: script says the model finds missing/misplaced components and solder defects; the real demo model finds bare-board copper defects only, and gives false alarms on defect-free boards (MODEL_CARD §4c, §8).
+2. C: resolved 2026-12-16. Part C no longer presents model results; the defect types appear in a concept screen labelled as simulated (see the section below).
 3. D: Siemens figures are vendor-reported; slide 15 photo is © Siemens (class use only). Slides 13, 14 and 19 now use our own renders instead of D's photos; D should approve. Origins of D's remaining images (slides 17, 18, 20) are unknown.
 4. Timing: 8:42 estimated at 125 wpm (7:53–9:45 range) — fits 10:00 without cutting any script.
 
@@ -56,3 +56,12 @@ See `docs/claim_review.md`. Most important:
 - **Double flash on page change (owner report):** within a station the old sheet faded out, then the new sheet replayed the whole out-and-in animation from the start, so content vanished twice. Now one slide-out (160 ms) and one slide-in (260 ms). Measured in Edge by sampling the visible opacity every frame: 1 dip per same-station change and 1 per station change.
 - **Cards restyled as blueprint drawing sheets** (owner: "有點醜"); all 24 pages re-captured and checked; empty right halves on slides 4 and 21 now carry the station / defect renders; the Overkill box and the closing question no longer touch the sheet edge.
 - **3D model** improved with the owner's `blender-3d` skill: see `animation/README.md` (model changes 2026-12-16).
+
+## Part C redesign (2026-12-16)
+Owner's brief: a business proposal, not an ML project. Show the solution (AI assists the existing AOI: fewer false alarms, less manual re-checking, inspectors and QA gate stay), let the speaker control the 3D pace, replace the DeepPCB demo with a concept inspection screen on the same PCB as the 3D line, rewrite C's script (~2:30).
+- **Automated suite:** `tools/test_deck.py output/deck` → **31 / 31 passed** (`docs/test_results.json`). New checks: walkthrough loads; → plays a clip and holds at the next stop; → during a clip skips to the stop; ← jumps back; with the video removed the stops still advance on stills; the screen is labelled as a simulated concept; AI review gives 2 false alarms / 3 defects / 1 not sure; 4 evidence close-ups; board routed to an inspector; keys 4 / 0 zoom; routing view plays on entry and ends with 3 labels; → continues to D; walkthrough over localhost; the legacy YOLO page still matches the Python outputs on all 4 boards.
+- **Stress:** back from D into slide 12 shows the final stop without replaying; back through 11 → 10 lands on the last stop; 14 fast → presses through Part C and on into D, and → / ← jitter on slide 10: no stuck clip, no JS errors.
+- **Visual review:** every state of slides 9–12 captured in line mode, classic mode and the PDF (`output/stills/slide_09–12.png`). Fixed during review: headline missing a space, labels clipped at the left edge (board 02, review tray), station dots over the screen's status bar, close-ups too wide to see the defect, a nested `<section>` that hid slide 11's notes from `tools/timing.py`.
+- **Timing:** C 2:34 at 125 wpm (2:20–2:52); whole talk 9:03.
+- **Re-render:** all 1,051 frames re-rendered for the new board 02 and monitor screens (9.7 min). `walk.mp4` 21 MB.
+- **Not tested:** classroom projector legibility of the screen's smaller text (17–19 px list details); Chrome/Firefox.

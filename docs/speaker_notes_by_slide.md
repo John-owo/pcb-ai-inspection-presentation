@@ -1,6 +1,7 @@
 # Speaker notes by slide
 
-Script text is copied verbatim from the group drafts (Appendix A of the handoff) and split by slide; nothing rewritten.
+Script text of A, B and D is copied verbatim from the group drafts (Appendix A of the handoff) and split by slide; nothing rewritten.
+Part C (slides 9–12) was rewritten on 2026-12-16 at the request of its speaker, C (John), for the staged 3D walkthrough and the concept inspection screen.
 `[cue]` lines are operator cues, `FLAG` lines point to items needing the speaker's approval (see claim_review.md).
 In the deck these notes are visible only in the presenter window (press **P**).
 
@@ -68,66 +69,68 @@ In the deck these notes are visible only in the presenter window (press **P**).
 - *[hand over to C · John]*
 
 
-## 9. Our solution — Speaker C (~0:18)
-> To solve these problems, we propose an AI-powered visual inspection system.
+## 9. Our solution — keep the AOI, add an AI double-check — Speaker C (~0:31)
+- *[C · John] [slide appears]*
 
-> Our system combines industrial cameras, artificial intelligence, and automation to automatically detect defects on PCBs.
+> To solve these problems, we don’t replace our AOI. We add an AI double-check right after it.
 
-> Now, let me show you how our system works.
+> The AI learns from pictures of our own boards.
 
-- *[→ next slide: animation]*
+- *[click → the two routes appear]*
 
+> When the AOI flags a board, the AI looks at the same picture again. False alarms go back to the line. Real defects, or anything the AI isn’t sure about, go to a person.
 
-## 10. How it works — 3D workflow animation — Speaker C (~0:41)
-- *[demo cue] Press ENTER (or click) to start the animation. Enter again = pause/resume · R = restart · → after it ends = next slide.*
-
-- *[animation 0–7 s · board enters on conveyor]*
-
-> First, the PCB enters the inspection system through a conveyor belt.
-
-- *[7–15 s · camera + ring light capture]*
-
-> Next, an industrial camera takes a picture of the PCB.
-
-- *[15–24 s · AI analysis on the interface]*
-
-> Then, our AI model analyzes the image and checks for defects.
-
-- *[24–35 s · pass vs. manual review]*
-
-> Finally, if no defects are detected, the PCB moves to the next stage. Otherwise, it is sent to a separate area for further inspection.
-
-- Concept animation of the proposed pilot — not real machine footage. Fallback: animation/output/storyboard.jpg or the MP4 in media/video.
+- *[→ the line walkthrough]*
 
 
-## 11. AI defect detection — Speaker C (~0:20)
-> The key part of our system is artificial intelligence.
+## 10. How it works on the line — 3D walkthrough — Speaker C (~0:38)
+- *[3D walkthrough · → plays to the next stop (press → again to skip ahead) · ← jumps back one stop]*
 
-> Unlike traditional AOI, our AI model learns from a large number of PCB images.
+> Let me show you how it works on the line.
 
-> It can identify different types of defects, such as missing components, incorrect component positions, and soldering defects.
+- *[→ boards move into the AOI station]*
 
-- **FLAG for C (John): our classroom model is trained on bare-board defects (DeepPCB), not on these assembly defects — see docs/claim_review.md for suggested wording.**
+> Every board goes through the AOI station, and the camera takes a picture.
+
+- *[→ the station screen, board 01]*
+
+> Then the AI checks every AOI alarm. This board had two alarms, and both are false alarms. So it goes straight back to the line.
+
+- *[→ board 02]*
+
+> The next board is different. Let’s look at the screen.
+
+- Concept animation of the proposed pilot, rendered in Blender (animation/). Offline fallback: each stop is also a still image, so the slide works even if the video cannot play.
 
 
-## 12. Live demonstration — Speaker C (~0:55)
-- *[demo cue] Keys: 1–4 choose a board · ENTER run · C clear · → next slide (when results are shown).*
+## 11. Inspection screen — concept demo — Speaker C (~0:51)
+- *[inspection screen · → next step · keys 1–6 zoom to an alarm, 0 fits the board · click Board 01 in the queue to show it]*
 
-- *Suggested run: 2 (defective board) → Enter; then 1 (its defect-free template) → Enter.*
+> This is a concept of the review screen. The results are simulated, not a live AI. The AOI flagged six areas on this board.
 
-> Now, let's take a look at a real demonstration.
+- *[→ the AI checks each alarm]*
 
-> Here, we have an image of a PCB.
+> The AI checks them one by one. Two are false alarms, like this reflection on a metal part, so they’re cleared.
 
-> Our AI model automatically detects defects and marks their locations on the image.
+- *[→ evidence pictures]*
 
-> As you can see, we can easily identify where the problems are.
+> Three are real defects: a missing part, a shifted part, and a solder bridge. And for one area, the AI isn’t sure.
 
-- **Mode badge shows LIVE (real in-browser inference) or RECORDED (real outputs of the same model, saved earlier). Say which one if asked.**
+- *[→ route the board]*
+
+> So the inspector checks four areas instead of six, with the pictures ready. Every decision is saved, so we can measure the pilot.
+
+- Scripted concept demo (animation/demo_flags.py); board images rendered in Blender from the same 3D board as the walkthrough. Not model output. If asked: our group also trained a YOLO model on DeepPCB (bare-board defects); it is kept in demo/model and presentation/yolo_demo_legacy.html, outside the talk.
+
+
+## 12. Where each board goes — Speaker C (~0:34)
+- *[slide opens → the camera pulls back on its own (→ skips ahead)]*
+
+> Back on the line, the first board moves on. The second board goes to the review area, where a person makes the final call. And our QA gate at the end of the line stays on during the pilot.
 
 - *[transition to D]*
 
-> Now that we know how the system works, let's move on to the benefits it can bring to our company.
+> Now that we know how the system works, let’s move on to the benefits it can bring to our company.
 
 
 ## 13. Imagine you’re checking a board (PDF p1) — Speaker D (~0:15)

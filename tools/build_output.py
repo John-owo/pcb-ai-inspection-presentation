@@ -2,9 +2,9 @@
 
   tools/.venv/Scripts/python.exe tools/build_output.py
 
-1. syncs generated media into presentation/media (renders, video, demo model + samples)
+1. syncs generated media into presentation/media (renders, legacy demo model + samples)
 2. writes presentation/js/demo-data.js from demo/model (recorded real outputs + ground truth)
-3. copies presentation/ -> output/deck/ (clean copy; partials excluded)
+3. copies presentation/ -> output/deck/ (clean copy; partials and the retired one-piece video excluded)
 4. copies the animation MP4s/stills and docs into output/
 Rendering stills/PDF is a separate step: tools/shoot.py output/deck output/stills
 """
@@ -26,10 +26,9 @@ for f in sorted((root / 'assets' / 'renders').glob('*')):
     if max(im.size) > 2400: im.thumbnail((2400, 2400), Image.LANCZOS)
     im.save(M / 'renders' / (f.stem + '.jpg'), quality=88, optimize=True, progressive=True)
 # ---- video ----
+# The talk no longer plays the one-piece animation (pcb_workflow.mp4); Part C uses the staged
+# walkthrough in presentation/media/walk/, written directly by animation/encode_walk.py.
 ao = root / 'animation' / 'output'
-for name in ('pcb_workflow.mp4', 'pcb_workflow_720p.mp4', 'poster.jpg', 'storyboard.jpg', 'final_frame.jpg'):
-    if (ao / name).exists(): cp(ao / name, M / 'video' / name)
-    else: print('missing animation file:', name)
 
 # ---- journey frames (only used by the retired scroll-film mode; kept out of the deck) ----
 jf = root / 'animation' / 'journey_frames_unused'
@@ -80,11 +79,12 @@ data = {'base': 'media/demo/', 'model': 'media/demo/pcb_defect_yolo.onnx', 'mode
 deck = O / 'deck'
 if deck.exists():
     assert deck.resolve().is_relative_to(O.resolve()); shutil.rmtree(deck)
-shutil.copytree(P, deck, ignore=shutil.ignore_patterns('partials', '*.map', 'Thumbs.db'))
+shutil.copytree(P, deck, ignore=shutil.ignore_patterns('partials', '*.map', 'Thumbs.db', 'video'))
 
 # ---- 4. animation + docs ----
 for name in ('pcb_workflow.mp4', 'pcb_workflow_720p.mp4', 'poster.jpg', 'final_frame.jpg', 'storyboard.jpg'):
     if (ao / name).exists(): cp(ao / name, O / 'animation' / name)
+if (M / 'walk' / 'walk.mp4').exists(): cp(M / 'walk' / 'walk.mp4', O / 'animation' / 'line_walkthrough.mp4')
 for f in (root / 'docs').glob('*.md'): cp(f, O / 'docs' / f.name)
 size = sum(f.stat().st_size for f in deck.rglob('*') if f.is_file())
 print(f'deck copied: {deck}  ({size/1e6:.1f} MB)')

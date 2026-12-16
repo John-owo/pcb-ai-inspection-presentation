@@ -48,7 +48,7 @@ The deck should read like the engineering proposal a quality team would actually
 Declared as one CSS family with three widths: normal (100 %), Semi Condensed (87.5 %), Condensed (75 %).
 Headlines: Semi Condensed SemiBold/Bold, sentence case. Key figures: Condensed Bold. Body: Barlow Regular/Medium.
 Scale on the 1920 × 1080 stage: H1 112–150, H2 74–92, H3 32–44, lead 34–44, body ≥ 24. Footer/captions 17–18 px only.
-JetBrains Mono appears only in machine output (demo scores) and inside the animation's simulated machine UI.
+JetBrains Mono appears only in machine readouts: the inspection screen (slide 11: clock, counters, recipe line) and the 3D station monitor.
 
 ## Layout
 Left-aligned on a 120 px margin; headline at a fixed top (104 px) so slides line up when advancing.
@@ -65,3 +65,10 @@ Same eight beats, order, images and headline wording as D's PDF. D's own body te
 ## Projector checks
 Text on night ≥ 12:1 contrast (snow), haze ≈ 7:1; steel on paper ≈ 5.6:1. Colour is always paired with a word.
 Reduced motion disables the crossfade.
+
+## Part C (slides 9–12, 2026-12-16)
+- **Slide 9** is a drawing sheet like the others: the flow diagram reuses slide 5's grammar (boxes, arrows, the yellow "alarm" chip) and inserts one new yellow box, *AI double-check*, between the AOI and the inspector. Mint = back to the line, coral = to a person.
+- **Slides 10–12 are full-screen views that zoom out of station 3** (`#world.full`): the card frame, title block and station dots are hidden so the 3D render and the screen get the whole stage.
+- **3D labels:** navy plate, 1.5 px light keyline, 2.5 px leader with a ring dot on the 3D point; result labels carry a solid status bar (mint "Back to the line", coral "To an inspector"). A four-step strip at the bottom shows where the story is.
+- **Inspection screen:** a plausible industrial HMI (title bar, tabs, board queue, image viewer, alarm list, route buttons, status bar) on slate #0B131B. Status colours: AOI alarm waiting = yellow #FFE27A (same yellow as the AOI alarm chip), false alarm = mint #4FD6A0, defect = coral #FF6B57, not sure = amber #FFB238. Colour is always paired with a word.
+- **Honesty markers are part of the design:** amber outlined "Concept demo · simulated results" in the title bar, "No AI model is running here" in the status bar, "(simulated)" on the counters.

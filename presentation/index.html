@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="css/slides.css">
 <link rel="stylesheet" href="css/dark.css">
 <link rel="stylesheet" href="css/line.css">
+<link rel="stylesheet" href="css/partc.css">
 </head>
 <body>
 <div id="viewport">
@@ -200,93 +201,142 @@
   </aside>
 </section>
 
-<!-- ============ C · SOLUTION (Speaker C — John) ============ -->
-<section class="slide paper" id="s-solution" data-section="solution" data-speaker="C" data-title="Our solution" data-label="Solution" data-time="18">
-  <div class="sol-img"><img src="media/renders/closing_wide.jpg" alt="Render of the proposed inspection line"></div>
-  <p class="tag" style="position:absolute;left:120px;top:84px">Our proposal</p>
-  <h2 class="solhead">Camera, AI and automation on the line</h2>
-  <ol class="film-only sol-parts"><li><b>Industrial camera</b>takes a picture of every board</li><li><b>AI model</b>checks each image for defects</li><li><b>Automation</b>sends a board on, or holds it for review</li><li><b>Existing quality gate</b>stays on during the pilot</li></ol>
-  <svg class="leaders" viewBox="0 0 1920 1080" aria-hidden="true">
-    <g stroke="#FFC400" stroke-width="3" fill="none">
-      <path d="M922 505 V332 H1050"/><path d="M650 470 V420 H330"/><path d="M1390 650 V820 H1460"/><path d="M1612 430 V340"/>
+<!-- ============ C · SOLUTION (Speaker C — John) ============
+     Rewritten 2026-12-16 with the owner: the solution is an AI double-check that ASSISTS the
+     existing AOI (fewer false alarms, less manual re-checking); inspectors and the QA gate stay.
+     3D walkthrough = staged clips (js/walk.js), inspection screen = scripted concept (js/hmi.js). -->
+<section class="slide paper" id="s-solution" data-section="solution" data-speaker="C" data-title="Our solution — keep the AOI, add an AI double-check" data-label="Solution" data-time="31">
+  <p class="tag sol-tag">Our proposal</p>
+  <h2 class="solhead">Keep the AOI. Add an AI <span class="nw">double-check.</span></h2>
+  <svg class="solflow" viewBox="0 0 1680 520" aria-label="Proposed flow: AOI, then an AI double-check, then back to the line or to an inspector">
+    <defs>
+      <marker id="sf-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" class="sf-mk"/></marker>
+      <marker id="sf-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" class="sf-mk-go"/></marker>
+      <marker id="sf-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" class="sf-mk-stop"/></marker>
+    </defs>
+    <text x="0" y="258" class="sf-t">Boards</text>
+    <path d="M118 250 H250" class="sf-l" marker-end="url(#sf-a)"/>
+    <rect x="262" y="180" width="300" height="140" class="sf-box"/>
+    <text x="412" y="244" text-anchor="middle" class="sf-t">AOI</text>
+    <text x="412" y="284" text-anchor="middle" class="sf-s">already on our line</text>
+    <path d="M412 180 V96 Q412 70 438 70 H1420" class="sf-l thin" marker-end="url(#sf-a)"/>
+    <text x="440" y="52" class="sf-s">no alarm</text>
+    <text x="1432" y="80" class="sf-t">Next stage</text>
+    <path d="M562 250 H696" class="sf-l" marker-end="url(#sf-a)"/>
+    <rect x="584" y="200" width="98" height="32" class="sf-chip"/><text x="633" y="224" text-anchor="middle" class="sf-chip-t">alarm</text>
+    <rect x="708" y="170" width="350" height="160" class="sf-ai"/>
+    <text x="883" y="242" text-anchor="middle" class="sf-ai-t">AI double-check</text>
+    <text x="883" y="284" text-anchor="middle" class="sf-ai-s">looks at the same picture again</text>
+    <text x="883" y="378" text-anchor="middle" class="sf-s">learns from pictures of our own boards</text>
+    <g data-step="1" class="sf-routes">
+      <path d="M1058 214 H1150 Q1180 214 1180 184 V100 Q1180 70 1210 70" class="sf-l go" marker-end="url(#sf-g)"/>
+      <text x="1200" y="158" class="sf-t go">False alarm</text>
+      <text x="1200" y="194" class="sf-s">back to the line</text>
+      <path d="M1058 290 H1150 Q1180 290 1180 320 V410 Q1180 440 1210 440 H1290" class="sf-l stop" marker-end="url(#sf-s)"/>
+      <rect x="1302" y="378" width="340" height="124" class="sf-box stop"/>
+      <text x="1472" y="432" text-anchor="middle" class="sf-t">Inspector</text>
+      <text x="1472" y="472" text-anchor="middle" class="sf-s">real defect, or AI not sure</text>
     </g>
-    <g fill="#FFC400"><circle cx="922" cy="505" r="8"/><circle cx="650" cy="470" r="8"/><circle cx="1390" cy="650" r="8"/><circle cx="1612" cy="430" r="8"/></g>
   </svg>
-  <div class="callout" style="left:1062px;top:296px"><h3>Industrial camera</h3><p>takes a picture of every board</p></div>
-  <div class="callout r" style="left:120px;top:388px;width:200px"><h3>AI model</h3><p>checks each image for defects</p></div>
-  <div class="callout" style="left:1472px;top:788px;width:330px"><h3>Automation</h3><p>sends a board on, or holds it for review</p></div>
-  <div class="callout" style="left:1540px;top:268px;width:330px"><h3 class="small-h">Existing quality gate</h3><p>stays on during the pilot</p></div>
-  <p class="caption bl on-img">Concept render of the proposed pilot line</p>
+  <div class="keeps" data-step="1">
+    <div><p class="k">Stays the same</p><p>The AOI machine, our inspectors and the final QA gate</p></div>
+    <div><p class="k">New</p><p>AI software that reviews each AOI alarm</p></div>
+  </div>
   <aside class="notes">
-    <p>To solve these problems, we propose an AI-powered visual inspection system.</p>
-    <p>Our system combines industrial cameras, artificial intelligence, and automation to automatically detect defects on PCBs.</p>
-    <p>Now, let me show you how our system works.</p>
-    <p class="cue">[→ next slide: animation]</p>
+    <p class="cue">[C · John] [slide appears]</p>
+    <p>To solve these problems, we don’t replace our AOI. We add an AI double-check right after it.</p>
+    <p>The AI learns from pictures of our own boards.</p>
+    <p class="cue">[click → the two routes appear]</p>
+    <p>When the AOI flags a board, the AI looks at the same picture again. False alarms go back to the line. Real defects, or anything the AI isn’t sure about, go to a person.</p>
+    <p class="cue">[→ the line walkthrough]</p>
   </aside>
 </section>
 
-<section class="slide night" id="s-video" data-section="solution" data-speaker="C" data-title="How it works — 3D workflow animation" data-foot="none" data-time="41">
-  <video id="wf-video" src="media/video/pcb_workflow.mp4" poster="media/video/poster.jpg" preload="auto" playsinline muted></video>
-  <img class="fallback" src="media/video/storyboard.jpg" alt="Storyboard of the workflow animation">
-  <div class="play" id="wf-play"><div class="btn"></div><div class="hint">Play the workflow (Enter)</div></div>
-  <div class="vstate" id="wf-state"></div>
+<section class="slide night walk" id="s-walk" data-section="solution" data-speaker="C" data-title="How it works on the line — 3D walkthrough" data-foot="none" data-time="38" data-holds="0,1,2,3">
+  <div class="wv"><video muted playsinline preload="auto"></video><img class="hold" alt="3D render of the inspection line"></div>
+  <svg class="wlines" viewBox="0 0 1920 1080" aria-hidden="true"></svg>
+  <div class="wc" data-hold="0" data-at="station" data-off="-560,-120"><b>AOI station</b><span>already on our line</span></div>
+  <div class="wc" data-hold="0" data-at="boardA" data-off="170,150"><b>Board 01</b></div>
+  <div class="wc" data-hold="0" data-at="boardB" data-off="150,150"><b>Board 02</b></div>
+  <div class="wc" data-hold="1" data-at="anc_camera" data-off="260,-60"><b>Camera and ring light</b><span>take a picture of every board</span></div>
+  <div class="wc" data-hold="1" data-at="boardA" data-off="420,130"><b>The AOI checks the picture</b><span>and raises an alarm for anything unusual</span></div>
+  <div class="wc res go" data-hold="2" data-at="screen" data-off="560,-10"><b>Board 01</b><span>AOI alarms: 2</span><span>AI: both are false alarms</span><em>Back to the line</em></div>
+  <div class="wc res stop" data-hold="3" data-at="screen" data-off="560,-10"><b>Board 02</b><span>AOI alarms: 6</span><span>AI: 4 areas need a person</span><em>To an inspector</em></div>
+  <i data-step="1"></i><i data-step="2"></i><i data-step="3"></i>
+  <ol class="wsteps"><li>Board arrives</li><li>AOI takes a picture</li><li>AI double-checks</li><li>Board moves on, or goes to a person</li></ol>
+  <p class="wcap">Concept animation made in Blender for this talk, not real machine footage</p>
+  <div class="wprint"></div>
   <aside class="notes">
-    <p class="cue">[demo cue] Press ENTER (or click) to start the animation. Enter again = pause/resume · R = restart · → after it ends = next slide.</p>
-    <p class="cue">[animation 0–7 s · board enters on conveyor]</p>
-    <p>First, the PCB enters the inspection system through a conveyor belt.</p>
-    <p class="cue">[7–15 s · camera + ring light capture]</p>
-    <p>Next, an industrial camera takes a picture of the PCB.</p>
-    <p class="cue">[15–24 s · AI analysis on the interface]</p>
-    <p>Then, our AI model analyzes the image and checks for defects.</p>
-    <p class="cue">[24–35 s · pass vs. manual review]</p>
-    <p>Finally, if no defects are detected, the PCB moves to the next stage. Otherwise, it is sent to a separate area for further inspection.</p>
-    <p class="src">Concept animation of the proposed pilot — not real machine footage. Fallback: animation/output/storyboard.jpg or the MP4 in media/video.</p>
+    <p class="cue">[3D walkthrough · → plays to the next stop (press → again to skip ahead) · ← jumps back one stop]</p>
+    <p>Let me show you how it works on the line.</p>
+    <p class="cue">[→ boards move into the AOI station]</p>
+    <p>Every board goes through the AOI station, and the camera takes a picture.</p>
+    <p class="cue">[→ the station screen, board 01]</p>
+    <p>Then the AI checks every AOI alarm. This board had two alarms, and both are false alarms. So it goes straight back to the line.</p>
+    <p class="cue">[→ board 02]</p>
+    <p>The next board is different. Let’s look at the screen.</p>
+    <p class="src">Concept animation of the proposed pilot, rendered in Blender (animation/). Offline fallback: each stop is also a still image, so the slide works even if the video cannot play.</p>
   </aside>
 </section>
 
-<section class="slide paper" id="s-ai" data-section="solution" data-speaker="C" data-title="AI defect detection" data-label="Solution" data-time="20">
-  <h2 class="head">The AI model learns what defects look like from labelled images.</h2>
-  <div class="vs">
-    <div class="row"><p class="k">Traditional AOI</p><p>Hand-written rules and fixed thresholds. Small, harmless variations trigger alarms.</p></div>
-    <div class="row ai"><p class="k">AI model</p><p>Trained on many images of good and defective boards, labelled by people.</p></div>
+<section class="slide night" id="s-hmi" data-section="solution" data-speaker="C" data-title="Inspection screen — concept demo" data-foot="none" data-time="51">
+  <img class="hmi-bg" src="media/walk/hold_3.jpg" alt="">
+  <div class="hmi">
+    <header class="h-top">
+      <span class="h-logo"></span><b class="h-app">AOI Review Station</b><span class="h-mod">AI double-check</span>
+      <span class="h-line">Line 1 · pilot</span>
+      <span class="h-concept">Concept demo · simulated results</span>
+      <span class="h-clock" id="hmi-clock">--:--</span>
+    </header>
+    <nav class="h-tabs"><span class="on">Review</span><span>History</span><span>Settings</span>
+      <span class="h-meta">Recipe CTRL-BRD rev C · Lot 1216 · Top camera</span></nav>
+    <aside class="h-left">
+      <p class="h-lab">Board queue</p>
+      <ul class="h-queue" id="hmi-queue"></ul>
+      <p class="h-lab">This shift <small>(simulated)</small></p>
+      <dl class="h-count" id="hmi-count"></dl>
+    </aside>
+    <main class="h-view">
+      <div class="h-vbar"><b id="hmi-title">Board 02 · top camera</b>
+        <span class="h-layers"><span class="lay aoi">AOI alarms</span><span class="lay ai">AI results</span><button type="button" class="h-fit" id="hmi-fit">Fit</button></span></div>
+      <div class="h-stage" id="hmi-stage"><div class="h-pan" id="hmi-pan"><img id="hmi-img" alt="Top-camera image of board 02"><div class="h-boxes" id="hmi-boxes"></div><div class="h-scan" id="hmi-scan"></div></div></div>
+      <div class="h-strip" id="hmi-strip"></div>
+    </main>
+    <div class="h-right">
+      <p class="h-lab">AOI alarms <span id="hmi-n"></span></p>
+      <ol class="h-list" id="hmi-list"></ol>
+      <div class="h-route" id="hmi-route"><p class="h-lab">Route board</p><span class="r go">Back to the line</span><span class="r stop">To an inspector</span></div>
+    </div>
+    <footer class="h-status"><span class="h-msg" id="hmi-msg"></span><span class="h-links"><i></i>AOI link <i></i>AI service</span>
+      <span class="h-fine">Scripted concept on our 3D-rendered board. No AI model is running here.</span></footer>
   </div>
-  <div class="types">
-    <figure><div class="img"><img src="media/renders/defect_missing_component.jpg" alt="Missing component"><div class="mark" style="left:36%;top:37%;width:28%;height:28%"><i></i></div></div><figcaption><b>Missing component</b>empty pads where a part should be</figcaption></figure>
-    <figure><div class="img"><img src="media/renders/defect_shifted_component.jpg" alt="Shifted component"><div class="mark" style="left:30%;top:33%;width:42%;height:32%"><i></i></div></div><figcaption><b>Incorrect position</b>a part rotated or shifted off its pads</figcaption></figure>
-    <figure><div class="img"><img src="media/renders/defect_solder_bridge.jpg" alt="Solder bridge"><div class="mark" style="left:36%;top:38%;width:26%;height:26%"><i></i></div></div><figcaption><b>Soldering defect</b>here, a bridge between two leads</figcaption></figure>
-  </div>
-  <p class="caption" style="left:760px;bottom:64px">Illustrative renders of the defect types, not model output.</p>
+  <i data-step="1"></i><i data-step="2"></i><i data-step="3"></i>
   <aside class="notes">
-    <p>The key part of our system is artificial intelligence.</p>
-    <p>Unlike traditional AOI, our AI model learns from a large number of PCB images.</p>
-    <p>It can identify different types of defects, such as missing components, incorrect component positions, and soldering defects.</p>
-    <p class="flag" id="flag-ai">FLAG for C (John): our classroom model is trained on bare-board defects (DeepPCB), not on these assembly defects — see docs/claim_review.md for suggested wording.</p>
+    <p class="cue">[inspection screen · → next step · keys 1–6 zoom to an alarm, 0 fits the board · click Board 01 in the queue to show it]</p>
+    <p>This is a concept of the review screen. The results are simulated, not a live AI. The AOI flagged six areas on this board.</p>
+    <p class="cue">[→ the AI checks each alarm]</p>
+    <p>The AI checks them one by one. Two are false alarms, like this reflection on a metal part, so they’re cleared.</p>
+    <p class="cue">[→ evidence pictures]</p>
+    <p>Three are real defects: a missing part, a shifted part, and a solder bridge. And for one area, the AI isn’t sure.</p>
+    <p class="cue">[→ route the board]</p>
+    <p>So the inspector checks four areas instead of six, with the pictures ready. Every decision is saved, so we can measure the pilot.</p>
+    <p class="src">Scripted concept demo (animation/demo_flags.py); board images rendered in Blender from the same 3D board as the walkthrough. Not model output. If asked: our group also trained a YOLO model on DeepPCB (bare-board defects); it is kept in demo/model and presentation/yolo_demo_legacy.html, outside the talk.</p>
   </aside>
 </section>
 
-<section class="slide night" id="s-demo" data-section="solution" data-speaker="C" data-title="Live demonstration" data-label="Solution" data-time="55">
-  <h2 class="dhead">Live demo: AI defect detection</h2>
-  <p class="mode idle" id="demo-mode">Starting the AI engine</p>
-  <div class="picker" id="demo-picker"></div>
-  <div class="btns"><button class="act" id="demo-run">Run inspection</button><button class="act ghost" id="demo-clear">Clear</button></div>
-  <p class="keys">Keys: <kbd>1</kbd>–<kbd>4</kbd> choose a board, <kbd>Enter</kbd> runs, <kbd>C</kbd> clears, <kbd>T</kbd> shows the dataset’s labels</p>
-  <div class="view" id="demo-view"><div class="empty" id="demo-empty">Choose a board, then press Enter</div><img id="demo-img" alt="" style="display:none"><canvas id="demo-canvas" width="1280" height="1280"></canvas><div class="scan"></div></div>
-  <div class="result">
-    <div class="status" id="demo-status"></div>
-    <div class="dets" id="demo-dets"></div>
-    <div class="meta" id="demo-meta"></div>
-  </div>
-  <p class="fine" id="demo-fine"></p>
+<section class="slide night walk" id="s-route" data-section="solution" data-speaker="C" data-title="Where each board goes" data-foot="none" data-time="34" data-holds="3,4" data-auto="1">
+  <div class="wv"><video muted playsinline preload="auto"></video><img class="hold" alt="3D render: one board passes the QA gate, the other waits in the review tray"></div>
+  <svg class="wlines" viewBox="0 0 1920 1080" aria-hidden="true"></svg>
+  <div class="wc go" data-hold="4" data-at="anc_next" data-off="40,-215"><b>Board 01</b><span>moves on to the next stage</span></div>
+  <div class="wc stop" data-hold="4" data-at="anc_review" data-off="-300,190"><b>Board 02</b><span>review area: a person makes the final call</span></div>
+  <div class="wc" data-hold="4" data-at="anc_qagate" data-off="-430,-150"><b>Existing QA gate</b><span>stays on during the pilot</span></div>
+  <ol class="wsteps"><li>Board arrives</li><li>AOI takes a picture</li><li>AI double-checks</li><li>Board moves on, or goes to a person</li></ol>
+  <p class="wcap">Concept animation made in Blender for this talk, not real machine footage</p>
   <aside class="notes">
-    <p class="cue">[demo cue] Keys: 1–4 choose a board · ENTER run · C clear · → next slide (when results are shown).</p>
-    <p class="cue">Suggested run: 2 (defective board) → Enter; then 1 (its defect-free template) → Enter.</p>
-    <p>Now, let's take a look at a real demonstration.</p>
-    <p>Here, we have an image of a PCB.</p>
-    <p>Our AI model automatically detects defects and marks their locations on the image.</p>
-    <p>As you can see, we can easily identify where the problems are.</p>
-    <p class="flag" id="flag-demo">Mode badge shows LIVE (real in-browser inference) or RECORDED (real outputs of the same model, saved earlier). Say which one if asked.</p>
+    <p class="cue">[slide opens → the camera pulls back on its own (→ skips ahead)]</p>
+    <p>Back on the line, the first board moves on. The second board goes to the review area, where a person makes the final call. And our QA gate at the end of the line stays on during the pilot.</p>
     <p class="cue">[transition to D]</p>
-    <p>Now that we know how the system works, let's move on to the benefits it can bring to our company.</p>
+    <p>Now that we know how the system works, let’s move on to the benefits it can bring to our company.</p>
   </aside>
 </section>
 
@@ -494,11 +544,11 @@
 <p><b>S16</b>Tang, S., He, F., Huang, X., &amp; Yang, J. (2019). <i>Online PCB defect detector on a new PCB defect dataset</i> (DeepPCB). arXiv:1902.06197</p>
 <p><b>S19</b>Wikipedia. <i>List of electronic component packaging types</i> — rectangular passive components (accessed 15 Dec 2026).</p>
 <p class="h">Images, demo &amp; tools</p>
-<p><b>IMG</b>3D renders and the workflow animation: made for this presentation in Blender 4.0 — illustrative concept, not real equipment.</p>
+<p><b>IMG</b>3D renders, the line walkthrough and the inspection-screen board images: made for this presentation in Blender 4.0 — illustrative concept, not real equipment.</p>
 <p><b>IMG</b>Slides 16–18 and 20: images from D’s reference deck; origin to be confirmed by D. Slide 16 illustration is AI-generated. Slides 13, 14 and 19 use our own renders.</p>
 <p><b>IMG</b>Slide 15 photo: © Siemens Digital Industries Software (S1) — classroom use only, not for public sharing.</p>
-<p><b>DEMO</b>Model: YOLO detector trained by our group on DeepPCB (bare-board copper defects; research use). Demo images from the held-out test split. Ultralytics YOLO (AGPL-3.0); ONNX Runtime Web (MIT).</p>
-<p><b>FONT</b>Barlow (slides; github.com/google/fonts); Inter and JetBrains Mono (animation overlays, demo readouts). SIL Open Font License 1.1.</p>
+<p><b>DEMO</b>Slide 11 is a scripted concept of an inspection screen: alarms and AI results are simulated on our rendered board, and no AI model runs in the talk. Kept outside the talk: a YOLO model our group trained on DeepPCB [S16] (bare-board copper defects; Ultralytics YOLO, AGPL-3.0; ONNX Runtime Web, MIT), in demo/model and yolo_demo_legacy.html.</p>
+<p><b>FONT</b>Barlow (slides; github.com/google/fonts); JetBrains Mono (inspection-screen readouts, station monitor in the 3D scene). SIL Open Font License 1.1.</p>
 <p class="h">Speaker review</p>
 <p>Figures without a confirmed source are not shown on slides; the spoken drafts are unchanged. See docs/claim_review.md.</p>
 </div>
@@ -519,14 +569,14 @@
   <kbd>F</kbd> fullscreen · <kbd>P</kbd> presenter notes<br>
   <kbd>O</kbd> overview · <kbd>B</kbd> black screen<br>
   <kbd>12</kbd> then <kbd>G</kbd> go to slide 12<br>
-  Video slide: <kbd>Enter</kbd> play or pause, <kbd>R</kbd> restart<br>
-  Demo slide: <kbd>1</kbd>–<kbd>4</kbd> board, <kbd>Enter</kbd> run, <kbd>C</kbd> clear, <kbd>T</kbd> dataset labels
+  3D walkthrough: <kbd>→</kbd> plays to the next stop (again = skip), <kbd>←</kbd> back one stop<br>
+  Inspection screen: <kbd>→</kbd> next step, <kbd>1</kbd>–<kbd>6</kbd> zoom to an alarm, <kbd>0</kbd> fit
 </div>
 <div id="toast"></div>
-<script src="vendor/ort/ort.wasm.min.js"></script>
-<script src="js/demo-data.js"></script>
-<script src="js/media.js"></script>
-<script src="js/demo.js"></script>
+<script src="js/walk-data.js"></script>
+<script src="js/hmi-data.js"></script>
+<script src="js/walk.js"></script>
+<script src="js/hmi.js"></script>
 <script src="js/line.js"></script>
 <script src="js/deck.js"></script>
 </body>

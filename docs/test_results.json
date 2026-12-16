@@ -1,6 +1,6 @@
 {
  "deck": "C:\\Users\\John\\AppData\\Local\\Claude-Data\\claude_pzs8sxrjxfjjc\\scratch-workspaces\\2c26a659-14e8-45c2-a9cb-52957e71b248\\390b7074-1e32-4da3-8f64-823cacc2f653\\scratch-2026-12-15-ca485a\\output\\deck",
- "date": "2026-12-16 02:29",
+ "date": "2026-12-16 13:44",
  "results": [
   {
    "check": "A1 deck loads from file://",
@@ -53,79 +53,104 @@
    "detail": ""
   },
   {
-   "check": "A11 video loads",
+   "check": "A11 walkthrough loads (video + first stop still)",
    "ok": true,
-   "detail": "{'rs': 4, 'd': 38, 'w': 1920, 'h': 1080, 'err': None}"
+   "detail": "{'rs': 4, 'd': 35.033333, 'w': 1920, 'err': None, 'img': 'hold_0.jpg'}"
   },
   {
-   "check": "A12 Enter plays video",
+   "check": "A12 \u2192 plays the clip and holds at the next stop",
    "ok": true,
-   "detail": "t=2.51s"
+   "detail": "{'played': True, 't': 0.66, 'at': 1, 'step': 1, 'img': 'hold_1.jpg', 'calls': 2}"
   },
   {
-   "check": "A13 Enter pauses",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "check": "A14 R restarts from start",
-   "ok": true,
-   "detail": "t=0.81s"
-  },
-  {
-   "check": "A15 video reaches end state",
+   "check": "A13 \u2192 during a clip skips to its stop",
    "ok": true,
    "detail": ""
   },
   {
-   "check": "A16 \u2192 after end goes to next slide",
+   "check": "A14 \u2190 jumps back one stop at once",
    "ok": true,
    "detail": ""
   },
   {
-   "check": "A17 demo works from file:// in RECORDED mode (labelled)",
+   "check": "A15 without video the stops still advance (stills)",
    "ok": true,
-   "detail": "Recorded output of the real model \u00b7 7 dets"
+   "detail": ""
   },
   {
-   "check": "A18 no JS errors on file://",
+   "check": "A16 \u2192 from the last stop opens the inspection screen, labelled as a simulated concept",
+   "ok": true,
+   "detail": "{'id': 's-hmi', 'top': 'Concept demo \u00b7 simulated results', 'fine': 'Scripted concept on our 3D-rendered board. No AI model is running here.'}"
+  },
+  {
+   "check": "A17 AI review: 2 false alarms, 3 defects, 1 not sure",
+   "ok": true,
+   "detail": "[2, 3, 1]"
+  },
+  {
+   "check": "A18 evidence for the inspector: 4 close-ups",
+   "ok": true,
+   "detail": "['Not sure', 'Solder bridge', 'Missing part', 'Shifted part']"
+  },
+  {
+   "check": "A19 route: board 02 to an inspector",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "A20 keys 4 / 0 zoom to an alarm and back",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "A21 routing view plays on entry and ends with 3 labels",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "A22 \u2192 then goes on to D (benefits)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "A23 no JS errors on file://",
    "ok": true,
    "detail": "[]"
   },
   {
-   "check": "A19 no missing files on file://",
+   "check": "A24 no missing files on file://",
    "ok": true,
    "detail": "[]"
   },
   {
-   "check": "B1 live engine starts on localhost",
+   "check": "B1 walkthrough clip plays and seeks over localhost",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "B2 legacy YOLO page: live engine starts on localhost",
    "ok": true,
    "detail": "live"
   },
   {
-   "check": "B2 live inference board-A_good.jpg: parity with Python recorded output",
+   "check": "B3 legacy live inference board-A_good.jpg: parity with Python recorded output",
    "ok": true,
-   "detail": "live 4 dets in 207 ms, recorded 4, matched 4"
+   "detail": "live 4 dets in 202 ms, recorded 4, matched 4"
   },
   {
-   "check": "B3 live inference board-A_defect.jpg: parity with Python recorded output",
+   "check": "B4 legacy live inference board-A_defect.jpg: parity with Python recorded output",
    "ok": true,
-   "detail": "live 7 dets in 204 ms, recorded 7, matched 7"
+   "detail": "live 7 dets in 193 ms, recorded 7, matched 7"
   },
   {
-   "check": "B4 live inference board-B_good.jpg: parity with Python recorded output",
+   "check": "B5 legacy live inference board-B_good.jpg: parity with Python recorded output",
    "ok": true,
-   "detail": "live 10 dets in 205 ms, recorded 10, matched 10"
+   "detail": "live 10 dets in 196 ms, recorded 10, matched 10"
   },
   {
-   "check": "B5 live inference board-B_defect.jpg: parity with Python recorded output",
+   "check": "B6 legacy live inference board-B_defect.jpg: parity with Python recorded output",
    "ok": true,
    "detail": "live 17 dets in 201 ms, recorded 17, matched 17"
-  },
-  {
-   "check": "B6 video plays & seeks over localhost (range requests)",
-   "ok": true,
-   "detail": "[1.5014, 0.3988]"
   },
   {
    "check": "B7 no JS errors on localhost",

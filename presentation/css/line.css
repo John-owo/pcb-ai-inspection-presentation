@@ -87,17 +87,15 @@ body.line #world.free.out { animation: free-out .3s ease forwards; }
 body.line #world > .slide.paper { --tint: rgba(234,244,255,.05); --line: rgba(234,244,255,.3); --y: #FFE27A; --grey: #B5CFEA; --body: #DCEAF8; --stop: #FF8A70; --go: #7CF2C4; }
 body.line #world > .slide.night { background: transparent; }
 body.line #world > .slide .foot { display: none; }
-body.line .panel, body.line #s-chain .costs, body.line #s-ai .vs .row:not(.ai) { backdrop-filter: none; -webkit-backdrop-filter: none; border: 0; box-shadow: inset 0 0 0 2px rgba(234,244,255,.32); }
+body.line .panel, body.line #s-chain .costs { backdrop-filter: none; -webkit-backdrop-filter: none; border: 0; box-shadow: inset 0 0 0 2px rgba(234,244,255,.32); }
 body.line #world .half-r { top: 80px; height: 920px; right: 80px; }
 body.line #world .half-l { top: 80px; height: 920px; left: 80px; }
-body.line #world .half-r:has(img), body.line #world .half-l:has(img), body.line #s-solution .sol-img, body.line #s-d7 .lightpair figure {
+body.line #world .half-r:has(img), body.line #world .half-l:has(img), body.line #s-d7 .lightpair figure {
   outline: 2px solid rgba(234,244,255,.85); outline-offset: 10px; box-shadow: none; }
 body.line #s-goal .half-r, body.line #s-conclude .half-r { display: block; }
-body.line #s-solution .sol-img { left: 1010px; right: 80px; top: 80px; bottom: 80px; }
 body.line #s-overkill .def { right: 80px; }
 body.line #s-escape .q { left: 80px; right: 80px; bottom: 70px; height: 170px; }
 body.line #s-chain .costs { left: 80px; right: 80px; padding-left: calc(var(--pad-x) - 80px); }
-body.line #s-video video, body.line #s-video .fallback { background: transparent; }
 body.line #progress { display: none; }
 /* cost bars: drawn as outlined blocks, only the customer-side cost is filled */
 body.line #s-escape .bar { background: transparent !important; color: #EAF4FF; box-shadow: inset 0 0 0 2.5px var(--stop); }

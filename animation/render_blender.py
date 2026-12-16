@@ -6,6 +6,7 @@
   blender -b pcb_inspection.blend -P render_blender.py -- test OUTDIR F1 F2 ...
   blender -b pcb_inspection.blend -P render_blender.py -- stills [NAME ...]
   blender -b pcb_inspection.blend -P render_blender.py -- closeups
+  blender -b pcb_inspection.blend -P render_blender.py -- demo      (HMI demo boards + flag close-ups)
 """
 import bpy
 import json
@@ -60,6 +61,34 @@ if mode == "tops":
     for name, y in (("good", 0.0), ("defect", 3.0)):
         cam.location = (0, y, 5)
         render_to(sc, os.path.join(RENDERS, f"board_{name}_top.png"))
+
+elif mode == "demo":
+    # Top-down "AOI camera" images for the concept HMI demo: both boards at 2x, plus an
+    # orthographic close-up of every scripted flag (demo_flags.py). RGBA PNG; the
+    # system-Python step build_demo_assets.py composites and exports JPEGs.
+    import demo_flags as DF
+    out = os.path.join(HERE, "demo_raw")
+    os.makedirs(out, exist_ok=True)
+    sc = bpy.data.scenes["Tops"]
+    set_png(sc, rgba=True)
+    cam = sc.camera
+    rx0, ry0, os0 = sc.render.resolution_x, sc.render.resolution_y, cam.data.ortho_scale
+    sc.render.resolution_x, sc.render.resolution_y = 3328, 2080
+    sc.eevee.taa_render_samples = 128
+    for key, y in DF.TOP_Y.items():
+        cam.location = (0, y, 5)
+        cam.data.ortho_scale = os0
+        render_to(sc, os.path.join(out, f"top_{key}.png"))
+    sc.render.resolution_x, sc.render.resolution_y = 720, 720
+    for bid, b in DF.BOARDS.items():
+        y0 = DF.TOP_Y[b["top"]]
+        for f in b["flags"]:
+            cam.location = (f["x"], y0 + f["y"], 5)
+            cam.data.ortho_scale = max(f["w"], f["h"]) * 1.4
+            render_to(sc, os.path.join(out, f"b{bid}_f{f['id']}.png"))
+    sc.render.resolution_x, sc.render.resolution_y = rx0, ry0
+    cam.data.ortho_scale = os0
+    cam.location = (0, 0, 5)
 
 elif mode == "anchors":
     sc = MAIN

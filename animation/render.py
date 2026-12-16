@@ -6,6 +6,10 @@
   python render.py --no-stills     skip hero stills / close-ups
   python render.py --stills-only   only rebuild scene + stills / close-ups
   python render.py --encode-only   only composite + encode (frames must exist)
+  python render.py --no-composite  skip the legacy overlay video (pcb_workflow.mp4)
+
+Every full run also renders the HMI demo images (render_blender.py demo ->
+build_demo_assets.py) and the clean staged walkthrough for the deck (encode_walk.py).
 
 Env: BLENDER=path to blender.exe (default: Blender 4.0 install path).
 Measured on i5-12600K + RX 9070 XT (EEVEE, 48 samples, 2 jobs): ~10 min for the 1051 3D
@@ -54,6 +58,8 @@ def main():
         blender("-P", "scene_build.py", log=os.path.join(LOGS, "build.log"), blend=False)
         blender("-P", "render_blender.py", "--", "tops", log=os.path.join(LOGS, "tops.log"))
         run([PY, "gen_textures.py", "screens"])
+        blender("-P", "render_blender.py", "--", "demo", log=os.path.join(LOGS, "demo.log"))
+        run([PY, "build_demo_assets.py"])
         stamps["scene+tops"] = time.time() - t0
     if "--stills-only" in argv:
         blender("-P", "render_blender.py", "--", "stills", log=os.path.join(LOGS, "stills.log"))
@@ -82,8 +88,10 @@ def main():
             sys.exit("frame render failed (see logs/frames_*.log)")
         stamps["3d frames"] = time.time() - t1
     t2 = time.time()
-    run([PY, "composite.py"])
-    stamps["composite+encode"] = time.time() - t2
+    run([PY, "encode_walk.py"])
+    if "--no-composite" not in argv:
+        run([PY, "composite.py"])
+    stamps["encode"] = time.time() - t2
     if "--no-stills" not in argv and "--encode-only" not in argv:
         t3 = time.time()
         blender("-P", "render_blender.py", "--", "stills", log=os.path.join(LOGS, "stills.log"))

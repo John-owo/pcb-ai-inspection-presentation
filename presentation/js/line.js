@@ -75,7 +75,7 @@
   L = front; mbox(ST[3] - 2.8, BY - 1, 4.2, 5.6, BW + 2, 1.0); acc(ST[3] - .35, BY + .85, 3.1, .7, .7, 1.1, 'chip'); acc(ST[3] - .8, BY + .4, 2.9, 1.6, 1.6, .2, 'a3');
   const beam = el('polygon', { points: pts([[ST[3] - .8, BY + .4, 2.9], [ST[3] + .8, BY + .4, 2.9], [ST[3] + 1.4, BY + 2.2, BZ + .45], [ST[3] - 1.4, BY + 2.2, BZ + .45]]), class: 'beam' });
   mbox(ST[3] - 2.8, BY + BW + .4, 0, 5.6, .6, 4.2); L = back;
-  plate(ST[3] - 2.8, BY - 1, 6.1, 'Station 3 · AI inspection');
+  plate(ST[3] - 2.8, BY - 1, 6.1, 'Station 3 · AI double-check');
   // 4 diverter + manual review tray
   mbox(ST[4] - 1.5, -5.4, 0, 3.6, 3.0, 1.5); acc(ST[4] - 1.7, -5.6, 1.5, 4, 3.4, .25, 'a3'); mbox(ST[4] - 1, -5.0, 1.75, 2.6, 1.8, .12, PCB);
   acc(ST[4] - .3, BY - 1.6, BZ + .45, .4, 1.2, .6, 'a1');

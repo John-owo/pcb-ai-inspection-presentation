@@ -141,45 +141,64 @@ def gen_pcb():
 
 
 def gen_screens():
-    """Monitor-screen textures (low-detail UI, no readable numbers)."""
+    """Monitor-screen textures: a simplified view of the concept HMI demo (same board
+    images, same scripted flags and verdicts as presentation/js/hmi-data.js)."""
+    import demo_flags as DF
     os.makedirs(TEX, exist_ok=True)
     SW, SH = 1600, 900
+    C = dict(bg="#0D1620", bar="#152331", line="#26394B", fog="#E6EEF5", mut="#8FA3B5",
+             false="#4FD6A0", defect="#FF6B57", unsure="#FFB238", aoi="#FFE27A")
     tops = {k: Image.open(os.path.join(RENDERS, f"board_{k}_top.png")).convert("RGBA")
             for k in ("good", "defect")}
 
     def base():
-        im = Image.new("RGB", (SW, SH), U.hexrgb("#0B1A2A"))
+        im = Image.new("RGB", (SW, SH), U.hexrgb(C["bg"]))
         d = ImageDraw.Draw(im)
-        for x in range(0, SW, 40):
-            d.line([(x, 0), (x, SH)], fill=U.hexrgb("#10233A"), width=1)
-        for y in range(0, SH, 40):
-            d.line([(0, y), (SW, y)], fill=U.hexrgb("#10233A"), width=1)
-        d.rectangle([0, 0, SW, 70], fill=U.hexrgb("#12263A"))
-        d.rectangle([40, 28, 54, 42], fill=U.hexrgb("#2DD4BF"))
-        f = U.font("mono", 30, 500)
-        U.draw_tracked(d, (74, 18), "INSPECTION INTERFACE", f, U.hexrgb("#93A6B6"), 0.1)
+        d.rectangle([0, 0, SW, 74], fill=U.hexrgb(C["bar"]))
+        d.rectangle([36, 28, 54, 46], fill=U.hexrgb(C["aoi"]))
+        U.draw_tracked(d, (74, 20), "AOI REVIEW  /  AI DOUBLE-CHECK", U.font("mono", 32, 600),
+                       U.hexrgb(C["fog"]), 0.06)
+        U.draw_tracked(d, (1236, 22), "LINE 1  PILOT", U.font("mono", 28, 500), U.hexrgb(C["mut"]), 0.08)
         return im, d
 
     im, d = base()
-    f = U.font("mono", 44, 500)
-    U.draw_tracked(d, (560, 420), "AWAITING IMAGE", f, U.hexrgb("#93A6B6"), 0.12)
+    U.draw_tracked(d, (520, 420), "WAITING FOR NEXT BOARD", U.font("mono", 44, 500), U.hexrgb(C["mut"]), 0.08)
     im.save(os.path.join(TEX, "screen_idle.png"))
 
-    for key, top in (("a", tops["good"]), ("b", tops["defect"])):
+    for key, bid in (("a", "01"), ("b", "02")):
+        b = DF.BOARDS[bid]
+        top = tops[b["top"]]
         im, d = base()
-        iw = 1180
+        iw = 1060
         ih = int(top.height * iw / top.width)
-        t = top.resize((iw, ih), Image.LANCZOS)
-        ox, oy = 60, 110
-        bg = Image.new("RGB", (iw, ih), U.hexrgb("#07111C"))
-        bg.paste(t, (0, 0), t)
+        ox, oy = 40, 112
+        bg = Image.new("RGB", (iw, ih), U.hexrgb("#070D13"))
+        bg.paste(top.resize((iw, ih), Image.LANCZOS), (0, 0), top.resize((iw, ih), Image.LANCZOS))
         im.paste(bg, (ox, oy))
-        d.rectangle([ox - 1, oy - 1, ox + iw, oy + ih], outline=U.hexrgb("#21405A"), width=2)
-        # result-neutral: the 2D overlay panel carries the assessment result
-        f = U.font("mono", 30, 600)
-        U.draw_tracked(d, (1290, 140), "BOARD 0" + ("1" if key == "a" else "2"), f, U.hexrgb("#E8EEF2"), 0.1)
-        for i in range(5):
-            d.rectangle([1290, 250 + i * 50, 1290 + 200 - i * 22, 262 + i * 50], fill=U.hexrgb("#21405A"))
+        d.rectangle([ox - 2, oy - 2, ox + iw + 1, oy + ih + 1], outline=U.hexrgb(C["line"]), width=2)
+        fnum = U.font("mono", 24, 700)
+        for f in b["flags"]:
+            u0, v0 = DF.uv(f["x"] - f["w"] / 2, f["y"] + f["h"] / 2)
+            u1, v1 = DF.uv(f["x"] + f["w"] / 2, f["y"] - f["h"] / 2)
+            box = [ox + u0 * iw, oy + v0 * ih, ox + u1 * iw, oy + v1 * ih]
+            col = U.hexrgb(C[f["verdict"]])
+            d.rectangle(box, outline=col, width=5)
+            d.rectangle([box[0], box[1] - 30, box[0] + 30, box[1]], fill=col)
+            d.text((box[0] + 7, box[1] - 30), str(f["id"]), font=fnum, fill=U.hexrgb(C["bg"]))
+        x0 = 1136
+        U.draw_tracked(d, (x0, 112), "BOARD " + bid, U.font("mono", 40, 700), U.hexrgb(C["fog"]), 0.06)
+        U.draw_tracked(d, (x0, 170), f"AOI FLAGS  {len(b['flags'])}", U.font("mono", 26, 500), U.hexrgb(C["mut"]), 0.06)
+        frow = U.font("mono", 26, 600)
+        for i, f in enumerate(b["flags"]):
+            y = 226 + i * 56
+            col = U.hexrgb(C[f["verdict"]])
+            d.rectangle([x0, y, x0 + 26, y + 26], fill=col)
+            d.text((x0 + 40, y - 3), f"{f['id']}  {f['cls'].upper()}", font=frow, fill=U.hexrgb(C["fog"]))
+        to_review = sum(1 for f in b["flags"] if f["verdict"] != "false")
+        col = U.hexrgb(C["defect"] if to_review else C["false"])
+        d.rectangle([x0, 700, SW - 40, 800], fill=col)
+        label = "TO INSPECTOR" if to_review else "BACK TO LINE"
+        U.draw_tracked(d, (x0 + 26, 728), label, U.font("mono", 40, 700), U.hexrgb(C["bg"]), 0.06)
         im.save(os.path.join(TEX, f"screen_{key}.png"))
     print("screen textures written")
 

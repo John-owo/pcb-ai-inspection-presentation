@@ -88,45 +88,9 @@
 #s-escape .q { position: absolute; left: 0; right: 0; bottom: 0; height: 210px; background: var(--y); display: flex; align-items: center; padding: 0 var(--pad-x) 30px; }
 #s-escape .q p { font: 700 76px var(--f); font-stretch: 87.5%; letter-spacing: -.01em; }
 
-/* ---------- 9 solution (annotated render) ---------- */
-#s-solution .sol-img { position: absolute; left: 0; right: 0; top: 250px; bottom: 0; overflow: hidden; }
-#s-solution .sol-img img { width: 1920px; height: 1080px; object-fit: cover; position: absolute; left: 0; top: -250px; }
-#s-solution .solhead { position: absolute; left: var(--pad-x); top: 128px; font-size: 84px; }
-#s-solution svg.leaders { position: absolute; inset: 0; width: 1920px; height: 1080px; z-index: 3; }
-#s-solution .callout { position: absolute; z-index: 4; color: #fff; text-shadow: 0 1px 6px rgba(0,0,0,.9); }
-#s-solution .callout.r { text-align: right; }
-#s-solution .callout h3 { font-size: 36px; }
-#s-solution .callout .small-h { font-size: 28px; }
-#s-solution .callout p { font-size: 24px; color: #E4E7E8; margin-top: 4px; font-weight: 500; }
+/* ---------- 9–12 Part C (solution, 3D walkthrough, inspection screen, routing): css/partc.css ---------- */
 
-/* ---------- 10 video ---------- */
-#s-video video, #s-video .fallback { position: absolute; inset: 0; width: 1920px; height: 1080px; object-fit: contain; background: var(--night); }
-#s-video .fallback { display: none; }
-#s-video.failed .fallback { display: block; } #s-video.failed video { display: none; }
-#s-video .play { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 6; display: flex; flex-direction: column; align-items: center; gap: 22px; cursor: pointer; transition: opacity .3s; }
-#s-video .play .btn { width: 140px; height: 140px; border-radius: 50%; background: var(--y); display: grid; place-items: center; }
-#s-video .play .btn::after { content: ""; margin-left: 10px; border-left: 44px solid var(--ink); border-top: 27px solid transparent; border-bottom: 27px solid transparent; }
-#s-video .play .hint { font: 600 24px var(--f); color: var(--snow); background: rgba(14,17,20,.8); padding: 8px 16px; }
-#s-video.playing .play, #s-video.ended .play { opacity: 0; pointer-events: none; }
-#s-video .vstate { position: absolute; right: 40px; top: 40px; z-index: 6; font-size: 18px; color: var(--haze); background: rgba(14,17,20,.7); padding: 6px 12px; opacity: 0; transition: opacity .3s; }
-#s-video.show-state .vstate { opacity: 1; }
-body.print #s-video .play { display: none; }
-
-/* ---------- 11 AI ---------- */
-#s-ai .vs { position: absolute; left: var(--pad-x); top: 320px; width: 560px; }
-#s-ai .vs .row { padding: 30px 32px; background: var(--tint); margin-bottom: 20px; }
-#s-ai .vs .row.ai { background: var(--y); }
-#s-ai .vs .k { font: 700 34px var(--f); font-stretch: 87.5%; margin-bottom: 10px; }
-#s-ai .vs .row p:last-child { font-size: 26px; line-height: 1.4; color: var(--body); }
-#s-ai .vs .row.ai p:last-child { color: var(--ink); }
-#s-ai .types { position: absolute; left: 760px; right: var(--pad-x); top: 320px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
-#s-ai figure { margin: 0; }
-#s-ai .img { position: relative; aspect-ratio: 1; overflow: hidden; background: #0E1E2E; }
-#s-ai .img img { width: 100%; height: 100%; object-fit: cover; display: block; }
-#s-ai figcaption { margin-top: 20px; font-size: 24px; color: var(--grey); line-height: 1.35; }
-#s-ai figcaption b { display: block; font: 700 34px var(--f); font-stretch: 87.5%; color: var(--ink); margin-bottom: 4px; }
-
-/* ---------- 12 demo (dark machine screen) ---------- */
+/* ---------- legacy YOLO demo (yolo_demo_legacy.html only, not in the talk) ---------- */
 #s-demo .dhead { position: absolute; left: var(--pad-x); top: 96px; font-size: 68px; }
 #s-demo .mode { position: absolute; right: var(--pad-x); top: 116px; font: 600 22px var(--f); display: inline-flex; align-items: center; gap: 12px; }
 #s-demo .mode::before { content: ""; width: 14px; height: 14px; border-radius: 50%; background: currentColor; }

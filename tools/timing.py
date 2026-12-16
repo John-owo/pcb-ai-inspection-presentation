@@ -13,8 +13,10 @@ s = p.read_text(encoding='utf-8')
 WPM, LO, HI = 125, 110, 140
 MEDIA = {  # extra seconds beyond speaking (pauses, media, operation)
     's-title': (4, 'pause for the image'),
-    's-video': (14, 'animation is ~37 s; lines are spoken over it — extra = waiting for the routing + final hold'),
-    's-demo': (25, 'choose board, run twice (defect + good), point at results'),
+    's-solution': (2, 'click to show the two routes'),
+    's-walk': (10, 'three short clips on clicks (~15 s of motion, mostly spoken over)'),
+    's-hmi': (8, 'AI review animation (~3 s) + clicks'),
+    's-route': (6, 'camera pulls back on entry (~9 s, spoken over)'),
     's-chain': (2, 'click to reveal consequences'),
     's-escape': (2, 'click to reveal question'),
 }
@@ -55,7 +57,7 @@ for i, r in enumerate(core, 1):
     cum += r['t']
     out.append(f"| {i} | {r['sp']} | {r['title']} | {r['words']} | {r['extra']} | {fmt(r['t'])} | {fmt(cum)} | {fmt(r['lo'])}–{fmt(r['hi'])} | {r['why']} |")
 out += ['', '## Per speaker', '', '| Speaker part | Words | Estimate | Range | Target (handoff) |', '|---|---|---|---|---|']
-parts = [('A opening', 'A', 'opening', '1:15'), ('B problem', 'B', 'problem', '2:20'), ('C solution (incl. animation + demo)', 'C', 'solution', '2:35'),
+parts = [('A opening', 'A', 'opening', '1:15'), ('B problem', 'B', 'problem', '2:20'), ('C solution (incl. 3D walkthrough + screen demo)', 'C', 'solution', '2:30'),
          ('D benefits', 'D', 'benefits', '2:30'), ('A closing + thanks', 'A', 'close', '1:00')]
 tot = lo = hi = 0
 for name, sp, sect, tgt in parts:
@@ -65,13 +67,14 @@ for name, sp, sect, tgt in parts:
     out.append(f'| {name} | {w} | {fmt(t)} | {fmt(a)}–{fmt(b)} | {tgt} |')
 out.append(f'| **Total** | {sum(r["words"] for r in core)} | **{fmt(tot)}** | {fmt(lo)}–{fmt(hi)} | 10:00 (incl. 0:20 buffer) |')
 out += ['', f'Estimated total {fmt(tot)} vs. 10:00 target → buffer {fmt(600 - tot) if tot < 600 else "-" + fmt(tot - 600)}.',
-        'No script text was cut or rewritten to fit the time. Time real rehearsals with the presenter view timer (P) and update this sheet.', '']
+        'Scripts of A, B and D are the group drafts, unchanged. Part C was rewritten by its speaker (John) on 2026-12-16 for the staged demo. Time real rehearsals with the presenter view timer (P) and update this sheet.', '']
 (root / 'docs' / 'rehearsal_run_sheet.md').write_text('\n'.join(out), encoding='utf-8')
 print('\n'.join(out[-12:]))
 
 # ---- full slide-mapped speaker notes (script text verbatim + cues/flags) ----
 notes_md = ['# Speaker notes by slide', '',
-            'Script text is copied verbatim from the group drafts (Appendix A of the handoff) and split by slide; nothing rewritten.',
+            'Script text of A, B and D is copied verbatim from the group drafts (Appendix A of the handoff) and split by slide; nothing rewritten.',
+            'Part C (slides 9–12) was rewritten on 2026-12-16 at the request of its speaker, C (John), for the staged 3D walkthrough and the concept inspection screen.',
             '`[cue]` lines are operator cues, `FLAG` lines point to items needing the speaker\'s approval (see claim_review.md).',
             'In the deck these notes are visible only in the presenter window (press **P**).', '']
 k = 0

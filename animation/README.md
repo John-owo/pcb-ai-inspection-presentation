@@ -148,3 +148,23 @@ The skill (github.com/John-owo/blender-3d-skill) says box-and-cylinder machines 
 - Added side ventilation louvres, four levelling feet and an emergency-stop button on the cabinet front.
 - Timings, camera keys, overlays and board motion are unchanged, so the speaker cues still match.
 - Before/after still: `hero_station.jpg` (previous version kept outside the repo).
+
+## Part C staged walkthrough and inspection screen (2026-12-16)
+The deck no longer plays `pcb_workflow.mp4` from start to end. Part C (slides 10–12) uses the same
+3D scene in two new ways:
+- **Staged walkthrough.** `encode_walk.py` encodes the raw Blender frames (`frames/`, no 2D overlays)
+  into `presentation/media/walk/walk.mp4` and saves one still per stop (`HOLDS`: 0.0, 10.6, 17.6,
+  22.6, 35.0 s) plus the projected anchor points of each stop (`presentation/js/walk-data.js`). The
+  deck plays one segment per click and holds; labels are HTML drawn on top, positioned from the anchors.
+- **Board 02 carries the assembly defects the talk names:** missing R4, shifted and turned C22, and the
+  solder bridge on U1 pins 9–11 (`BOARD02_DEFECTS` in `scene_build.py`, also on the `TopDefect` board).
+- **One shared list of AOI alarms and AI results:** `demo_flags.py` (scripted, not model output). It
+  drives the station monitor textures (`gen_textures.py screens`, which now look like the inspection
+  screen), the orthographic close-ups (`render_blender.py demo` → `demo_raw/`) and the deck's screen data
+  (`build_demo_assets.py` → `presentation/media/hmi/`, `presentation/js/hmi-data.js`).
+
+Full run for the deck: `python render.py --clean --no-stills --no-composite --jobs 2` (measured
+9.7 min: scene + tops 0.6, 3D frames 8.7, encode 0.3). Changing only `demo_flags.py` text: run
+`python build_demo_assets.py`; box sizes also need `render_blender.py demo` (about 20 s) and, for the
+monitor, the frames 16–35 s.
+`--no-composite` skips the legacy overlay video; the files in `output/` are from the earlier version.

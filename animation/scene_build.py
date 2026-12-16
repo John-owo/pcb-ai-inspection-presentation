@@ -1014,7 +1014,11 @@ SLIDER = diverter()
 # boards
 # =====================================================================================
 BOARD_A = build_board("BoardA", C_BOARDS, defect=False, loc=(-4.2, 0, BT))
-BOARD_B = build_board("BoardB", C_BOARDS, defect=True, loc=(-6.6, 0, BT))
+# Board 02 carries the three assembly defects the deck talks about (missing part R4,
+# shifted part C22, solder bridge on U1) so the 3D line, the monitor and the HMI demo
+# all show one and the same board.
+BOARD02_DEFECTS = dict(missing=("R4",), shifted={"C22": (0.011, 0.009, 24)})
+BOARD_B = build_board("BoardB", C_BOARDS, defect=True, loc=(-6.6, 0, BT), **BOARD02_DEFECTS)
 
 # anchors for 2D labels
 empty("anc_next", (T.X_NEXT_END + 1.25, 0.0, BT + 0.06), C_ANCH)
@@ -1174,7 +1178,7 @@ tops.world = tw
 CT = bpy.data.collections.new("TopBoards")
 tops.collection.children.link(CT)
 TOP_GOOD = build_board("TopGood", CT, defect=False, loc=(0, 0, 0))
-TOP_DEF = build_board("TopDefect", CT, defect=True, loc=(0, 3.0, 0))
+TOP_DEF = build_board("TopDefect", CT, defect=True, loc=(0, 3.0, 0), **BOARD02_DEFECTS)
 # defect-variant board for the deck's square close-ups (render_stills_cfg.py)
 VARIANT = dict(missing=("R4",), shifted={"C22": (0.011, 0.009, 24)}, bridge2=("S", 4))
 TOP_VAR = build_board("TopVariant", CT, defect=False, loc=(0, 6.0, 0), **VARIANT)

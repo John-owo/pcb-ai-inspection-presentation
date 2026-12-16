@@ -20,7 +20,7 @@ body.dark .caption { color: rgba(255,255,255,.66); }
 body.dark .tag { color: #fff; }
 
 /* surfaces that stay yellow keep dark text */
-body.dark #s-overkill .def, body.dark #s-overkill .def *, body.dark #s-ai .vs .row.ai, body.dark #s-ai .vs .row.ai *,
+body.dark #s-overkill .def, body.dark #s-overkill .def *,
 body.dark #s-d2 li.hot, body.dark #s-d2 li.hot *, body.dark #s-escape .q, body.dark #s-escape .q *,
 body.dark #s-goal .agenda li::before, body.dark .mark > b { color: #111315 !important; }
 body.dark .mark.stop > b { color: #fff !important; }
@@ -50,22 +50,7 @@ body.dark #s-flow svg text[fill="#6B7176"], body.dark #s-recheck svg [fill="#6B7
 body.dark #s-flow svg rect[fill="#FFC400"] + text, body.dark #s-flow svg rect[x="1010"] ~ text[x="1190"] { fill: #111315; }
 body.dark #s-recheck svg path[stroke="#111315"] { stroke: #fff; }
 body.dark #s-recheck svg line { stroke: rgba(255,255,255,.35); }
-body.dark #s-solution .sol-img { display: block; left: 1000px; right: 0; top: 0; bottom: 0; }
-body.dark #s-solution .sol-img img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 55%; }
-body.dark #s-solution svg.leaders, body.dark #s-solution .callout { display: none; }
 body.dark .appx .refs a { color: #9FD4FF; }
-body.dark #s-demo, body.dark #s-video { background: rgba(6,9,12,.72); }
-body.dark #s-video video { background: transparent; }
 
 /* print / classic keep the plain white deck */
-.film-only { display: none; }
-body.dark .film-only { display: block; }
-body.dark #s-solution .solhead { top: 230px; }
-body.dark #s-solution .tag { top: 180px !important; }
-body.dark #s-solution .sol-parts { position: absolute; left: var(--pad-x); top: 420px; width: 760px; margin: 0; padding: 0; list-style: none; counter-reset: sp; }
-body.dark #s-solution .sol-parts li { counter-increment: sp; display: grid; grid-template-columns: 60px 1fr; column-gap: 8px; padding: 20px 0; border-top: 1px solid rgba(255,255,255,.22); font-size: 26px; color: #E3E7EA; }
-body.dark #s-solution .sol-parts li::before { content: counter(sp); grid-row: span 2; width: 40px; height: 40px; background: var(--y); color: #111315; display: grid; place-items: center; font: 700 22px var(--f); }
-body.dark #s-solution .sol-parts b { font: 700 36px var(--f); font-stretch: 87.5%; color: #fff; }
 body.dark #s-bg .chipc { background: linear-gradient(90deg, #E6E9EB 0 17%, #6E767E 17% 83%, #E6E9EB 83%); }
-body.dark #s-solution .solhead { width: 820px; }
-body.dark #s-solution .sol-parts { top: 500px; }

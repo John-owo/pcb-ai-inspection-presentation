@@ -65,11 +65,13 @@
 
   /* ---------- production line: travel to a station, pop its slide out as a card ---------- */
   const STATION_OF = { 's-title': 0, 's-chain': 1, 's-bg': 1, 's-goal': 1, 's-flow': 2, 's-overkill': 2, 's-recheck': 2, 's-escape': 2,
-    's-solution': 3, 's-video': 3, 's-ai': 3, 's-demo': 3, 's-d1': 4, 's-d2': 4, 's-d3': 4, 's-d4': 4, 's-d5': 4, 's-d6': 4, 's-d7': 4, 's-d8': 4,
+    's-solution': 3, 's-walk': 3, 's-hmi': 3, 's-route': 3, 's-d1': 4, 's-d2': 4, 's-d3': 4, 's-d4': 4, 's-d5': 4, 's-d6': 4, 's-d7': 4, 's-d8': 4,
     's-conclude': 5, 's-action': 5, 's-thanks': 6, 's-refs': 6 };
   const FREE = new Set(['s-title', 's-thanks']);           // shown on the scene itself, no card
+  const FULL = new Set(['s-walk', 's-hmi', 's-route']);    // full-screen views that zoom out of the station (3D, screen)
+  const kind = i => FREE.has(slides[i].id) ? 'free' : FULL.has(slides[i].id) ? 'full' : 'card';
   const CARD = { x: 328, y: 66 };
-  const STATION_NAME = ['Start of the line', 'Station 1 · Incoming boards', 'Station 2 · AOI check', 'Station 3 · AI inspection',
+  const STATION_NAME = ['Start of the line', 'Station 1 · Incoming boards', 'Station 2 · AOI check', 'Station 3 · AI double-check',
     'Station 4 · Manual review', 'Station 5 · QA gate', 'End of the line'];
   let tblock = null;
   if (LINE) {   // drawing-sheet title block under each card
@@ -91,6 +93,8 @@
   function show(i) {
     slides.forEach((el, k) => el.classList.toggle('active', k === i));
     world.classList.toggle('free', FREE.has(slides[i].id));
+    world.classList.toggle('full', FULL.has(slides[i].id));
+    document.body.classList.toggle('fullview', FULL.has(slides[i].id));
     document.body.classList.toggle('carded', !FREE.has(slides[i].id));
     fillBlock(i);
   }
@@ -98,9 +102,9 @@
     show(i);
     const st = STATION_OF[slides[i].id] ?? 0;
     if (window.Line && !FREE.has(slides[i].id)) {
-      const [sx, sy] = Line.screenPoint(st);
-      world.style.setProperty('--ox', (sx - CARD.x) + 'px'); world.style.setProperty('--oy', (sy - CARD.y) + 'px');
-      if (tpath) { tpath.setAttribute('d', `M${sx.toFixed(0)},${sy.toFixed(0)} C${(sx + 120).toFixed(0)},${(sy - 80).toFixed(0)} ${CARD.x - 60},${CARD.y + 120} ${CARD.x},${CARD.y + 160}`); later(() => tether.classList.add('on'), 380); }
+      const [sx, sy] = Line.screenPoint(st), full = FULL.has(slides[i].id);
+      world.style.setProperty('--ox', (sx - (full ? 0 : CARD.x)) + 'px'); world.style.setProperty('--oy', (sy - (full ? 0 : CARD.y)) + 'px');
+      if (tpath && !full) { tpath.setAttribute('d', `M${sx.toFixed(0)},${sy.toFixed(0)} C${(sx + 120).toFixed(0)},${(sy - 80).toFixed(0)} ${CARD.x - 60},${CARD.y + 120} ${CARD.x},${CARD.y + 160}`); later(() => tether.classList.add('on'), 380); }
     }
     world.classList.remove('out', 'sheet-out', 'sheet-in'); void world.offsetWidth; world.classList.add('in');
   }
@@ -116,7 +120,11 @@
     const st = STATION_OF[slides[i].id] ?? 0;
     document.querySelectorAll('#line-hud i').forEach((d, k) => d.classList.toggle('on', k <= st));
     if (!window.Line || instant) { window.Line && Line.jump(st); world.classList.remove('out', 'sheet-out', 'sheet-in'); if (FREE.has(slides[i].id)) { show(i); world.classList.add('in'); } else cardIn(i); return; }
-    if (st === Line.station && !Line.moving && world.classList.contains('in') && !FREE.has(slides[i].id) && !FREE.has(slides[prev].id)) {
+    if (st === Line.station && !Line.moving && world.classList.contains('in') && kind(i) === 'full' && kind(prev) === 'full') {
+      show(i);   // one full-screen view to the next: the slides animate it themselves (walk.js, hmi.js)
+      return;
+    }
+    if (st === Line.station && !Line.moving && world.classList.contains('in') && kind(i) === 'card' && kind(prev) === 'card') {
       // same station: the current sheet slides out once, the next one slides in once
       const dir = i > prev ? 1 : -1;
       world.style.setProperty('--dir', dir);
@@ -135,7 +143,7 @@
       if (i !== prev) call(prev, 'leave');
       if (LINE) lineGo(i, prev, opts.force); else slides.forEach((el, k) => el.classList.toggle('active', k === i));
       cur = i;
-      call(i, 'enter');
+      call(i, 'enter', i !== prev ? prev : -1);
       slideStart = Date.now();
     }
     step = s === 'max' ? steps[i].max : Math.max(0, Math.min(steps[i].max, s));

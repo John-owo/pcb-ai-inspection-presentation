@@ -52,5 +52,5 @@ It cannot detect missing parts, shifted parts or solder bridges, which is why th
 
 ## Fallbacks
 1. A clip does not play → the slide shows the still of each stop instead; keep pressing `→`.
-2. Browser or laptop problem → `output/AI_Powered_PCB_Visual_Inspection_backup.pdf`: slide 10 is a
-   storyboard of the four stops, slide 11 shows the screen's final state.
+2. Browser or laptop problem → `output/AI_Powered_PCB_Visual_Inspection_backup.pdf`: it shows each slide
+   in the presented blueprint-line look; slide 10 stops at "AI double-checks", slide 11 shows the screen's final state.

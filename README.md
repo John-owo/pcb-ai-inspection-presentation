@@ -9,7 +9,7 @@
 |---|---|
 | **正式報告（建議）** | 雙擊 `output/deck/start_presentation.bat` → 自動開啟 `http://localhost:8765/index.html`。保持那個黑色 PowerShell 視窗開著。按 `F` 全螢幕。 |
 | 沒辦法跑 .bat | 直接雙擊 `output/deck/index.html`（file://）。全部投影片、3D 展示與檢測畫面 Demo 都能用（Part C 完全不需要伺服器或網路）。 |
-| 筆電／瀏覽器出問題 | 開 `output/AI_Powered_PCB_Visual_Inspection_backup.pdf`（每頁靜態圖；第 10 頁是 3D 展示四個停點的分鏡，第 11 頁是檢測畫面的最終狀態）。 |
+| 筆電／瀏覽器出問題 | 開 `output/AI_Powered_PCB_Visual_Inspection_backup.pdf`（跟現場一樣的產線藍圖樣式，每頁都是動畫跑完的靜態圖；第 10 頁停在「AI double-checks」這一站，第 11 頁是檢測畫面的最終狀態）。 |
 | 只要看 3D 影片 | `output/animation/line_walkthrough.mp4`（無字幕的乾淨版）；舊版一鏡到底動畫 `pcb_workflow.mp4` 也還在，但簡報已不用。 |
 
 伺服器不需要安裝任何東西（Windows 內建 PowerShell 的 HttpListener），也不需要網路。`-ExecutionPolicy Bypass` 只套用在那一個 PowerShell 程序，不會改系統設定。

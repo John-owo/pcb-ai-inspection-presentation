@@ -6,7 +6,8 @@
 2. writes presentation/js/demo-data.js from demo/model (recorded real outputs + ground truth)
 3. copies presentation/ -> output/deck/ (clean copy; partials and the retired one-piece video excluded)
 4. copies the animation MP4s/stills and docs into output/
-Rendering stills/PDF is a separate step: tools/shoot.py output/deck output/stills
+Rendering stills/PDF is a separate step: tools/shoot.py output/deck --line  (PDF backup, presented look);
+tools/shoot.py output/deck output/stills  (white print stills)
 """
 import sys, json, shutil, pathlib
 sys.stdout.reconfigure(encoding='utf-8')

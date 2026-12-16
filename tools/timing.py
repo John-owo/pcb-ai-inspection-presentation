@@ -20,6 +20,8 @@ MEDIA = {  # extra seconds beyond speaking (pauses, media, operation)
     's-chain': (2, 'click to reveal consequences'),
     's-escape': (2, 'click to reveal question'),
 }
+# Sections whose speaker set the per-slide times by hand (pauses and reveals included): keep their data-time.
+SPEAKER_TIMED = {'benefits': 'timed by D (PR #1), pauses included'}
 sec_re = re.compile(r'<section class="slide[^"]*" id="([^"]+)"([^>]*)>(.*?)</section>', re.S)
 rows = []
 for m in sec_re.finditer(s):
@@ -36,6 +38,8 @@ for m in sec_re.finditer(s):
     extra, why = MEDIA.get(sid, (1, 'click / breath'))
     if sect == 'appendix': extra, why = 0, 'not presented'
     t = words / WPM * 60 + extra
+    if sect in SPEAKER_TIMED:
+        t = int(re.search(r'data-time="(\d+)"', attrs).group(1)); extra, why = round(t - words / WPM * 60), SPEAKER_TIMED[sect]
     rows.append(dict(id=sid, sp=sp, title=title, sect=sect, words=words, extra=extra, why=why, t=t,
                      lo=words / HI * 60 + extra, hi=words / LO * 60 + extra))
 
@@ -67,13 +71,14 @@ for name, sp, sect, tgt in parts:
     out.append(f'| {name} | {w} | {fmt(t)} | {fmt(a)}–{fmt(b)} | {tgt} |')
 out.append(f'| **Total** | {sum(r["words"] for r in core)} | **{fmt(tot)}** | {fmt(lo)}–{fmt(hi)} | 10:00 (incl. 0:20 buffer) |')
 out += ['', f'Estimated total {fmt(tot)} vs. 10:00 target → buffer {fmt(600 - tot) if tot < 600 else "-" + fmt(tot - 600)}.',
-        'Scripts of A, B and D are the group drafts, unchanged. Part C was rewritten by its speaker (John) on 2026-12-16 for the staged demo. Time real rehearsals with the presenter view timer (P) and update this sheet.', '']
+        'Scripts of A and B are the group drafts, unchanged. Part C was rewritten by its speaker (John) on 2026-12-16 for the staged demo. Part D was rewritten by its speaker, D, on 2026-12-16 (PR #1); D\'s own per-slide times are kept, so its estimate is the planned time, with the word-count range beside it. Time real rehearsals with the presenter view timer (P) and update this sheet.', '']
 (root / 'docs' / 'rehearsal_run_sheet.md').write_text('\n'.join(out), encoding='utf-8')
 print('\n'.join(out[-12:]))
 
 # ---- full slide-mapped speaker notes (script text verbatim + cues/flags) ----
 notes_md = ['# Speaker notes by slide', '',
-            'Script text of A, B and D is copied verbatim from the group drafts (Appendix A of the handoff) and split by slide; nothing rewritten.',
+            'Script text of A and B is copied verbatim from the group drafts (Appendix A of the handoff) and split by slide; nothing rewritten.',
+            'Part D (slides 13–20) was rewritten by its speaker, D, on 2026-12-16 (PR #1, with a 150-second script in docs/PCB-D-Benefits-150s.txt).',
             'Part C (slides 9–12) was rewritten on 2026-12-16 at the request of its speaker, C (John), for the staged 3D walkthrough and the concept inspection screen.',
             '`[cue]` lines are operator cues, `FLAG` lines point to items needing the speaker\'s approval (see claim_review.md).',
             'In the deck these notes are visible only in the presenter window (press **P**).', '']

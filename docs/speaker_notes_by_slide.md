@@ -1,6 +1,7 @@
 # Speaker notes by slide
 
-Script text of A, B and D is copied verbatim from the group drafts (Appendix A of the handoff) and split by slide; nothing rewritten.
+Script text of A and B is copied verbatim from the group drafts (Appendix A of the handoff) and split by slide; nothing rewritten.
+Part D (slides 13–20) was rewritten by its speaker, D, on 2026-12-16 (PR #1, with a 150-second script in docs/PCB-D-Benefits-150s.txt).
 Part C (slides 9–12) was rewritten on 2026-12-16 at the request of its speaker, C (John), for the staged 3D walkthrough and the concept inspection screen.
 `[cue]` lines are operator cues, `FLAG` lines point to items needing the speaker's approval (see claim_review.md).
 In the deck these notes are visible only in the presenter window (press **P**).
@@ -133,66 +134,100 @@ In the deck these notes are visible only in the presenter window (press **P**).
 > Now that we know how the system works, let’s move on to the benefits it can bring to our company.
 
 
-## 13. Imagine you’re checking a board (PDF p1) — Speaker D (~0:15)
-> So, can AI help us save time and improve quality?
+## 13. Four checks instead of six — Speaker D (~0:17)
+- *0:00–0:17   Let the two false alarms fade out. Point to the four remaining checks.*
 
-> People can make mistakes when they are tired.
+> Remember the board in John’s demo?
 
-> Traditional AOI is fast and consistent, but sometimes it gives false alarms.
+> The machine flagged six spots. Two were false alarms. So our inspector only had to check four.
 
+> That’s two fewer checks on one board.
 
-## 14. AI can double-check those alerts (PDF p2) — Speaker D (~0:12)
-> AI can help reduce these false alarms.
-
-> This means workers can spend less time checking good boards and focus more on real problems.
+- Board 02 in the group’s simulated AOI screen, slide 11. Alerts 3 and 6 are false alarms.
 
 
-## 15. How much time can AI save? (PDF p3) — Speaker D (~0:14)
-> Let’s look at a real example.
+## 14. Time for the harder calls — Speaker D (~0:15)
+- *0:17–0:32   Point to the uncertain joint from the demo.*
 
-> Siemens, a company in Germany, added AI to four PCB assembly lines.
+> What would you do with that extra time?
 
-> The team spent 60 percent less time reviewing inspection results.
+> I’d take a closer look at that solder joint. Even the AI wasn’t sure about it.
 
-
-## 16. What did Siemens save in the first year? (PDF p4) — Speaker D (~0:11)
-> The factory also saved about 160,000 euros in the first year.
-
-> It took only eight months to earn back the investment.
+- Simulated alert R22 from slide 11. The inspector image is an AI illustration supplied by D.
 
 
-## 17. Would it pay off for us? (PDF p5) — Speaker D (~0:15)
-> Of course, AI is not free.
+## 15. Manual review time at Siemens — Speaker D (~0:20)
+- *0:32–0:52   Stress “sixty percent.” This is manual review time only.*
 
-> We need to pay for equipment and system setup.
+> So, does this work in a real factory?
 
-> We also need to collect and label images and keep the AI system updated.
+> At its plant in Germany, Siemens added AI to four PCB assembly lines.
 
+> The team spent sixty percent less time checking alerts by hand.
 
-## 18. Where could we save? (PDF p6) — Speaker D (~0:12)
-> However, AI may help reduce labor costs, rework, waste, and customer returns.
-
-> We need to compare these savings with the total cost.
+- Siemens [S1], Rastatt plant, four lines. Manual review time fell by 60%. https://resources.sw.siemens.com/en-US/case-study-siemens-rastatt/
 
 
-## 19. AI can make mistakes (PDF p7) — Speaker D (~0:13)
-> AI can still make mistakes.
+## 16. Savings and payback — Speaker D (~0:17)
+- *0:52–1:09   Round the amount when speaking. Pause before “eight months.”*
 
-> For example, changes in lighting or product design can affect its performance.
+> And how much did they save?
 
-> That’s why we still need human inspectors.
+> About a hundred and sixty thousand euros in the first year.
+
+> It took just eight months for the system to pay for itself.
+
+- Siemens [S1], €160,287 saved in year one and payback in eight months. https://resources.sw.siemens.com/en-US/case-study-siemens-rastatt/
 
 
-## 20. Start with one line (PDF p8) — Speaker D (~0:25)
-> We suggest starting with one production line first.
+## 17. What would it cost us? — Speaker D (~0:21)
+- *1:09–1:30   Point to the camera. Then explain setup and upkeep.*
 
-> We can check if AI reduces false alarms and saves time and money without missing more defects.
+> Would we save that much? It depends.
 
-> If the results are good, we can use it on more production lines.
+> Can we use the cameras we already have?
 
-- *[hand back to A · Monkey]*
+> We’d still need to connect the software, collect and label pictures, and keep the system up to date.
 
-> Now, I’ll hand it back to Monkey to wrap up our presentation.
+- Proposed cost categories for our pilot. D supplied the AI camera illustration.
+
+
+## 18. Which savings can we count? — Speaker D (~0:18)
+- *1:30–1:48   Pause after the question. Only count changes we can verify.*
+
+> Let’s start with the hours we save on checks.
+
+> What about repairs, scrap, and returns?
+
+> We should only count those savings if our records show the costs actually went down.
+
+- Proposed measurements. D supplied the AI repair illustration.
+
+
+## 19. When the light changes — Speaker D (~0:20)
+- *1:48–2:08   Let the glare move across the right-hand image.*
+
+> Look at these two pictures. Same board, different light.
+
+> That small change can fool the AI.
+
+> Inspectors can take the tricky cases. They can also check a few boards the AI passed.
+
+- Lighting comparison using the same group render as slide 6. This illustrates a risk. We have no measured error rate for this image.
+
+
+## 20. A trial on one line — Speaker D (~0:22)
+- *2:08–2:30   Pause between the two questions. Hand back to Monkey.*
+
+> That’s why I’d start with one line.
+
+> Will the savings cover the cost? And can we do this without missing more defects?
+
+> If the answer is yes to both, we can try more lines.
+
+> Now, back to you, Monkey.
+
+- Our recommendation for the pilot. D supplied the AI production line illustration.
 
 
 ## 21. To conclude — summary — Speaker A (~0:39)

@@ -1,132 +1,127 @@
-/* Part D. Keep the composition readable in line, classic, print and presenter views. */
-.slide.db,body.line #world > .slide.db{
-  --gold:#ffe27a;--mint:#7ce8c1;--sub:#c5d9ea;--rule:#416078;--base:#071d30;
-  color:#f6faff;background:var(--base);font-weight:500;
-}
-.db figure,.db dl,.db dd{margin:0}
-.db em{color:var(--gold);font-style:normal}
-.db h2{font-weight:700;font-size:105px;line-height:1;letter-spacing:-.024em;text-wrap:balance}
-.db .db-tag{display:flex;align-items:center;gap:17px;font-size:33px;line-height:1.2;color:var(--sub);font-weight:600;margin-bottom:32px}
-.db-tag::before{content:"";width:21px;height:21px;background:var(--gold);flex:none}
-.db-foot{position:absolute;left:106px;bottom:42px;color:#b4ccde;font-size:23px;line-height:1.25;z-index:3}
-.db-wrap{position:absolute;inset:0;padding:80px 106px}
-.db-story{position:absolute;left:106px;top:50%;width:900px;transform:translateY(-53%);z-index:2}
-.db-story h2{font-size:124px;line-height:.985}
-.db :is(.db-portrait,.db-lens,.db-repair,.db-line){position:absolute;inset:0;overflow:hidden;pointer-events:none}
-.db :is(.db-portrait,.db-lens,.db-repair,.db-line) img{width:100%;height:100%;display:block;object-fit:cover}
-.db :is(.db-portrait,.db-lens,.db-repair,.db-line)::after{content:"";position:absolute;inset:0}
-@keyframes dbLift{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
-@keyframes dbPhoto{from{transform:scale(1.065)}to{transform:scale(1)}}
-@keyframes dbIn{from{opacity:0}to{opacity:1}}
-@keyframes dbClear{from{filter:none}to{filter:brightness(.37) saturate(.35)}}
-@keyframes dbShine{0%{transform:translateX(-105%);opacity:0}35%{opacity:.95}100%{transform:translateX(0);opacity:.94}}
-@keyframes dbRule{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-#world .db.active .db-tag{animation:dbIn .45s both}
-#world .db.active h2{animation:dbLift .58s .1s both}
-#world .db.active :is(.db-portrait,.db-lens,.db-repair,.db-line) img{animation:dbPhoto 9s ease-out both}
-/* 13. All six crops are the actual simulated alerts on C's Board 02. */
-.db-1 .db-wrap,.db-4 .db-wrap,.db-7 .db-wrap{background:radial-gradient(ellipse at 85% 0,#114165 0,transparent 68%),linear-gradient(130deg,#09263c,#051827)}
-.db-1 h2{font-size:97px}
-.db-strip{display:grid;grid-template-columns:repeat(6,1fr);gap:15px;margin-top:80px}
-.db-spot{position:relative}
-.db-spot img{display:block;width:100%;aspect-ratio:1;object-fit:cover}
-.db-spot figcaption{font-size:32px;font-weight:600;margin-top:16px;text-align:center;color:#e6f1fb}
-.db-spot.db-cleared img{filter:brightness(.37) saturate(.35)}
-.db-spot.db-cleared span{position:absolute;left:0;right:0;top:116px;text-align:center;font-size:36px;line-height:1;font-weight:700;color:var(--mint);text-shadow:0 2px 9px #000}
-.db-counts{position:absolute;left:106px;right:106px;top:756px;display:flex;justify-content:space-between;align-items:center;border-top:2px solid var(--rule);padding-top:32px}
-.db-counts p{display:flex;align-items:center;gap:26px;font-size:44px;font-weight:600}
-.db-counts b{font-size:145px;font-stretch:75%;font-weight:700;line-height:1}
-.db-counts p:nth-child(2) b{color:var(--mint)}
-.db-counts p:last-child b{color:var(--gold)}
-#world .db-1.active .db-spot{animation:dbLift .42s calc(.4s + var(--seq)*.1s) both}
-#world .db-1.active .db-cleared img{animation:dbClear .58s 4.4s both}
-#world .db-1.active .db-cleared span{animation:dbIn .45s 4.7s both}
-#world .db-1.active .db-counts p{animation:dbLift .48s 1.6s both}
-#world .db-1.active .db-counts p:nth-child(2){animation-delay:4.6s}
-#world .db-1.active .db-counts p:last-child{animation-delay:7.2s}
-/* 14. Return the focus to the inspector and the remaining uncertain case. */
-.db-2 .db-portrait{left:844px}
-.db-2 .db-portrait::after{background:linear-gradient(90deg,var(--base) 1%,transparent 29%)}
-.db-2 .db-story h2{font-size:124px;line-height:.96}
-.db-joint{display:flex;align-items:center;gap:28px;margin-top:62px}
-.db-joint img{display:block;width:154px;height:154px;object-fit:cover}
-.db-joint p{font-size:35px;line-height:1.42;color:var(--sub)}
-.db-joint strong{font-weight:600;color:#fff}
-#world .db-2.active .db-joint{animation:dbLift .6s 2.3s both}
+/* Part D (slides 13-20). Content and timing by D (PR #1); restyled to the deck's blueprint card system:
+   paper slides that sit on the drawing sheet in line mode and print white in classic / PDF.
+   Colours come from the deck variables (--ink, --body, --grey, --line, --y, --go), so both modes work. */
+.slide.db { --acc: var(--y-ink); font-weight: 500; }
+body.line #world > .slide.db { --acc: var(--y); }
+.db figure, .db dl, .db dd { margin: 0; }
+.db em { font-style: normal; color: var(--acc); }
+/* white pages (classic / PDF): accents become the deck's yellow marker, as .hl does elsewhere */
+body:not(.line) .slide.db { --acc: var(--ink); }
+body:not(.line) .db :is(em, .db-stat strong, .db-money strong) { background: linear-gradient(var(--y), var(--y)) no-repeat 0 86% / 100% 30%; }
+.db h2 { font-size: 84px; line-height: 1; text-wrap: balance; }
+.db .db-tag { display: flex; gap: 14px; align-items: center; font: 600 28px/1 var(--f); color: var(--ink); margin-bottom: 40px; }
+.db-tag::before { content: ""; width: 26px; height: 26px; background: var(--y); flex: none; }
+.db-foot { position: absolute; left: var(--pad-x); bottom: 64px; font: 400 21px/1.4 var(--f); color: var(--grey); z-index: 5; }
+.db-wrap { position: absolute; inset: 0; padding: 110px var(--pad-x) 0; }
+.db-story { position: absolute; left: var(--pad-x); top: 110px; width: 860px; z-index: 2; }
+
+/* photos: a half-page panel on the right, framed like the other pasted-in photos on the sheet */
+.db :is(.db-portrait, .db-lens, .db-repair, .db-line) { position: absolute; right: 0; top: 0; width: 820px; height: 1080px; overflow: hidden; pointer-events: none; }
+.db :is(.db-portrait, .db-lens, .db-repair, .db-line) img { width: 100%; height: 100%; display: block; object-fit: cover; }
+body.line #world .db :is(.db-portrait, .db-lens, .db-repair, .db-line) { top: 80px; right: 80px; width: 740px; height: 920px; outline: 2px solid rgba(234,244,255,.85); outline-offset: 10px; }
+body.line #world .db :is(.db-spot img, .db-joint img, .db-monitor img, .db-pair figure > div) { outline: 2px solid rgba(234,244,255,.85); outline-offset: 6px; }
+
+@keyframes dbLift { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
+@keyframes dbPhoto { from { transform: scale(1.065); } to { transform: scale(1); } }
+@keyframes dbIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes dbClear { from { filter: none; } to { filter: brightness(.37) saturate(.35); } }
+@keyframes dbShine { 0% { transform: translateX(-105%); opacity: 0; } 35% { opacity: .95; } 100% { transform: translateX(0); opacity: .94; } }
+@keyframes dbRule { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+#world .db.active .db-tag { animation: dbIn .45s both; }
+#world .db.active h2 { animation: dbLift .58s .1s both; }
+#world .db.active :is(.db-portrait, .db-lens, .db-repair, .db-line) img { animation: dbPhoto 9s ease-out both; }
+
+/* 13. The six crops are the simulated alerts on Board 02 (slide 11). */
+.db-strip { display: grid; grid-template-columns: repeat(6, 1fr); gap: 28px; margin-top: 64px; }
+.db-spot { position: relative; }
+.db-spot img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; }
+.db-spot figcaption { font: 600 30px/1.2 var(--f); margin-top: 18px; text-align: center; color: var(--body); }
+.db-spot.db-cleared img { filter: brightness(.37) saturate(.35); }
+.db-spot.db-cleared span { position: absolute; left: 0; right: 0; top: 112px; text-align: center; font: 700 34px/1 var(--f); font-stretch: 87.5%; color: #7CF2C4; text-shadow: 0 2px 9px #000; }
+.db-counts { position: absolute; left: var(--pad-x); right: var(--pad-x); top: 740px; display: flex; justify-content: space-between; align-items: center; border-top: 2px solid var(--line); padding-top: 30px; }
+.db-counts p { display: flex; align-items: center; gap: 24px; font: 600 40px/1.1 var(--f); color: var(--ink); }
+.db-counts b { font-size: 140px; font-stretch: 75%; font-weight: 700; line-height: .85; }
+.db-counts p:nth-child(2) b { color: var(--go); }
+.db-counts p:last-child b { color: var(--acc); }
+#world .db-1.active .db-spot { animation: dbLift .42s calc(.4s + var(--seq) * .1s) both; }
+#world .db-1.active .db-cleared img { animation: dbClear .58s 4.4s both; }
+#world .db-1.active .db-cleared span { animation: dbIn .45s 4.7s both; }
+#world .db-1.active .db-counts p { animation: dbLift .48s 1.6s both; }
+#world .db-1.active .db-counts p:nth-child(2) { animation-delay: 4.6s; }
+#world .db-1.active .db-counts p:last-child { animation-delay: 7.2s; }
+
+/* 14. The inspector and the one joint the AI was unsure about. */
+.db-joint { display: flex; align-items: center; gap: 30px; margin-top: 64px; padding-top: 34px; border-top: 2px solid var(--line); }
+.db-joint img { display: block; width: 150px; height: 150px; object-fit: cover; flex: none; }
+.db-joint p { font: 500 32px/1.4 var(--f); color: var(--body); }
+.db-joint strong { font-weight: 600; color: var(--ink); }
+#world .db-2.active .db-joint { animation: dbLift .6s 2.3s both; }
+
 /* 15. Photograph and statistic are both from Siemens. */
-.db-3 .db-wrap{background:#eef4f7;color:#082239}
-.db-3 .db-tag{color:#245171}
-.db-3 .db-tag::before{background:#0e628a}
-.db-3 h2{font-size:99px}
-.db-monitor{position:absolute;left:106px;top:337px;width:908px}
-.db-monitor img{display:block;width:100%;height:auto}
-.db-monitor figcaption{font-size:33px;line-height:1.2;margin-top:22px;color:#234963}
-.db-stat{position:absolute;left:1100px;top:318px}
-.db-stat strong{display:block;font-size:355px;line-height:.97;font-stretch:75%;letter-spacing:-.045em;color:#005884}
-.db-stat strong span{font-size:.73em;letter-spacing:-.08em}
-.db-stat p{font-stretch:87.5%;font-weight:600;font-size:58px;line-height:1.09;letter-spacing:-.014em;margin-top:27px}
-.db-3 .db-foot{color:#37546b}
-#world .db-3.active .db-monitor{animation:dbIn .7s .3s both}
-#world .db-3.active .db-stat{animation:dbLift .8s 2s both}
-/* 16. Each segment represents one month, never an estimate of cash flow. */
-.db-4 h2{font-size:96px}
-.db-money,.db-pay{position:absolute;top:334px}
-.db-money{left:106px}
-.db-pay{left:1120px}
-.db-4 strong{font-stretch:75%;font-size:206px;font-weight:700;letter-spacing:-.03em;line-height:1;color:var(--gold)}
-.db-pay strong{color:var(--mint)}
-.db-4 .db-pay strong span{font-size:140px}
-.db-money p,.db-pay p{margin-top:13px;font-size:46px;color:#edf6fa}
-.db-year{position:absolute;left:106px;right:106px;top:726px;display:grid;grid-template-columns:repeat(12,1fr);gap:12px}
-.db-year span{font-size:37px;font-weight:600;color:var(--mint);padding-top:20px;text-align:center;position:relative}
-.db-year span::before{content:"";position:absolute;left:0;right:0;top:0;background:currentColor;height:12px;transform-origin:left}
-.db-year span:nth-child(8){color:var(--gold);font-weight:700}
-.db-year span:nth-child(8)::before{height:24px;top:-12px}
-.db-year span:nth-child(n+9){color:#8daabd}
-.db-year span:nth-child(n+9)::before{opacity:.35}
-.db-month{position:absolute;left:106px;top:834px;font-size:30px;color:var(--sub)}
-#world .db-4.active .db-money{animation:dbLift .65s .58s both}
-#world .db-4.active .db-pay{animation:dbLift .65s 5.3s both}
-#world .db-4.active .db-year span:nth-child(-n+8)::before{animation:dbRule .25s calc(4s + var(--i)*.2s) both}
-/* 17. The lens is on the right, away from the cost headings. */
-.db-5 .db-lens::after{background:linear-gradient(90deg,#021322ed 0,#031422d4 39%,transparent 73%)}
-.db-5 .db-story{width:1040px}
-.db-5 .db-story h2{font-size:116px}
-.db-5 .db-costs{margin-top:56px}
-.db-costs dt{font-size:36px;font-weight:600;color:var(--gold);margin:30px 0 8px}
-.db-costs dd{font-size:41px;line-height:1.25;color:#edf6ff}
-#world .db-5.active .db-costs :nth-child(-n+2){animation:dbLift .52s 2.1s both}
-#world .db-5.active .db-costs :nth-child(n+3){animation:dbLift .52s 5.7s both}
+.db-monitor { position: absolute; left: var(--pad-x); top: 300px; width: 700px; }
+.db-monitor img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }   /* the source JPEG has white side bars; 4:3 keeps only the photo */
+.db-monitor figcaption { font: 500 30px/1.3 var(--f); margin-top: 22px; color: var(--body); }
+.db-stat { position: absolute; left: 960px; top: 330px; }
+.db-stat strong { display: block; font-size: 250px; line-height: .85; font-stretch: 75%; font-weight: 700; letter-spacing: -.02em; color: var(--acc); }
+.db-stat strong span { font-size: .7em; }
+.db-stat p { font: 600 40px/1.25 var(--f); color: var(--ink); margin-top: 34px; max-width: 640px; padding-top: 24px; border-top: 2px solid var(--line); }
+#world .db-3.active .db-monitor { animation: dbIn .7s .3s both; }
+#world .db-3.active .db-stat { animation: dbLift .8s 2s both; }
+
+/* 16. One segment per month of the first year; month 8 is the payback month. */
+.db-money, .db-pay { position: absolute; top: 330px; }
+.db-money { left: var(--pad-x); }
+.db-pay { left: 1080px; }
+.db-4 strong { font-stretch: 75%; font-size: 170px; font-weight: 700; letter-spacing: -.01em; line-height: .85; color: var(--acc); }
+.db-pay strong { color: var(--go); }
+.db-4 .db-pay strong span { font-size: 110px; }
+.db-money p, .db-pay p { margin-top: 22px; font: 500 38px/1.2 var(--f); color: var(--body); }
+.db-year { position: absolute; left: var(--pad-x); right: var(--pad-x); top: 700px; display: grid; grid-template-columns: repeat(12, 1fr); gap: 12px; }
+.db-year span { font: 600 34px/1 var(--f); color: var(--go); padding-top: 24px; text-align: center; position: relative; }
+.db-year span::before { content: ""; position: absolute; left: 0; right: 0; top: 0; background: currentColor; height: 12px; transform-origin: left; }
+.db-year span:nth-child(8) { color: var(--acc); font-weight: 700; }
+.db-year span:nth-child(8)::before { height: 24px; top: -12px; }
+.db-year span:nth-child(n+9) { color: var(--grey); }
+.db-year span:nth-child(n+9)::before { opacity: .35; }
+.db-month { position: absolute; left: var(--pad-x); top: 800px; font: 500 28px/1.3 var(--f); color: var(--grey); }
+#world .db-4.active .db-money { animation: dbLift .65s .58s both; }
+#world .db-4.active .db-pay { animation: dbLift .65s 5.3s both; }
+#world .db-4.active .db-year span:nth-child(-n+8)::before { animation: dbRule .25s calc(4s + var(--i) * .2s) both; }
+
+/* 17. Pilot costs, set out like the recap rows on slide 21. */
+.db-5 .db-lens img { object-position: 100% 50%; }   /* keep the ring-lit lens in the narrow frame */
+.db-costs { margin-top: 56px; display: grid; grid-template-columns: 200px 1fr; }
+.db-costs dt, .db-costs dd { margin: 0; padding: 26px 0; border-top: 2px solid var(--line); }
+.db-costs dt { font: 700 34px/1.2 var(--f); font-stretch: 87.5%; color: var(--ink); }
+.db-costs dd { font: 500 32px/1.35 var(--f); color: var(--body); }
+#world .db-5.active .db-costs :nth-child(-n+2) { animation: dbLift .52s 2.1s both; }
+#world .db-5.active .db-costs :nth-child(n+3) { animation: dbLift .52s 5.7s both; }
+
 /* 18. A repair is a cost to verify, not an assumed saving. */
-.db-6 .db-repair{inset:0 0 0 1020px}
-.db-6 .db-repair img{object-position:50% 50%}
-.db-6 .db-story{width:870px}
-.db-6 .db-story h2{font-size:111px}
-.db-main,.db-faint{font-size:46px;line-height:1.2;max-width:775px;text-wrap:pretty}
-.db-main{color:#f6faff;font-weight:600;margin-top:56px}
-.db-faint{font-size:39px;margin-top:36px;line-height:1.33;color:var(--sub)}
-#world .db-6.active .db-main{animation:dbLift .5s 1s both}
-#world .db-6.active .db-faint{animation:dbLift .5s 4.7s both}
-/* 19. Compare the same crop with a light change on just one side. */
-.db-7 h2{font-size:99px}
-.db-pair{display:grid;grid-template-columns:1fr 1fr;gap:36px;margin-top:60px}
-.db-pair figure>div{height:398px;position:relative;overflow:hidden}
-.db-pair img{width:100%;height:100%;object-fit:cover;display:block}
-.db-pair figure:last-child img{filter:brightness(.83) saturate(.75)}
-.db-pair span{position:absolute;inset:0;background:linear-gradient(111deg,transparent 24%,rgba(250,253,255,.12) 36%,#fdfdffb5 49%,rgba(237,247,255,.28) 59%,transparent 72%);mix-blend-mode:screen}
-.db-pair figcaption{font-size:36px;color:var(--sub);margin-top:17px}
-.db-safety{font-size:51px;line-height:1.1;position:absolute;left:106px;top:855px;color:var(--gold);font-stretch:87.5%;font-weight:600}
-#world .db-7.active .db-pair span{animation:dbShine 1.45s 1.7s both}
-#world .db-7.active .db-safety{animation:dbLift .6s 5.1s both}
-/* 20. Close on one line and leave the formal decision to A. */
-.db-8 .db-line{left:838px}
-.db-8 .db-line::after{background:linear-gradient(90deg,#071d30 3%,rgba(7,29,48,.5) 15%,transparent 42%)}
-.db-8 .db-story{width:995px}
-.db-8 .db-story h2{font-size:165px;line-height:.94}
-.db-8 .db-questions{margin-top:63px}
-.db-questions p{font-size:48px;line-height:1.3;font-weight:500;letter-spacing:-.01em;margin:12px 0}
-#world .db-8.active .db-questions p{animation:dbLift .56s 2.3s both}
-#world .db-8.active .db-questions p+p{animation-delay:5.6s}
-#world .db-8.active .db-line img{animation:dbPhoto 16s ease-out both}
-body.print #world .db *, body.print #world .db *::before{animation:none!important}
-@media(prefers-reduced-motion: reduce){#world .db *,#world .db *::before{animation:none!important}}
+.db-main, .db-faint { max-width: 800px; text-wrap: pretty; }
+.db-main { font: 600 40px/1.25 var(--f); color: var(--ink); margin-top: 56px; padding-top: 30px; border-top: 2px solid var(--line); }
+.db-faint { font: 500 34px/1.35 var(--f); margin-top: 30px; color: var(--body); }
+#world .db-6.active .db-main { animation: dbLift .5s 1s both; }
+#world .db-6.active .db-faint { animation: dbLift .5s 4.7s both; }
+
+/* 19. The same render twice, with glare on the right-hand copy only. */
+.db-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; margin-top: 56px; }
+.db-pair figure > div { height: 380px; position: relative; overflow: hidden; }
+.db-pair img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.db-pair figure:last-child img { filter: brightness(.83) saturate(.75); }
+.db-pair span { position: absolute; inset: 0; background: linear-gradient(111deg, transparent 24%, rgba(250,253,255,.12) 36%, #fdfdffb5 49%, rgba(237,247,255,.28) 59%, transparent 72%); mix-blend-mode: screen; }
+.db-pair figcaption { font: 500 30px/1.3 var(--f); color: var(--body); margin-top: 20px; }
+.db-safety { position: absolute; left: var(--pad-x); right: var(--pad-x); top: 840px; font: 700 42px/1.15 var(--f); font-stretch: 87.5%; color: var(--ink); padding-top: 24px; border-top: 2px solid var(--line); }
+#world .db-7.active .db-pair span { animation: dbShine 1.45s 1.7s both; }
+#world .db-7.active .db-safety { animation: dbLift .6s 5.1s both; }
+
+/* 20. Close on one line; the formal decision goes back to A. */
+.db-8 .db-story h2 { font-size: 110px; line-height: .95; }
+.db-questions { margin-top: 56px; }
+.db-questions p { font: 500 38px/1.3 var(--f); color: var(--body); padding: 22px 0; border-top: 2px solid var(--line); }
+#world .db-8.active .db-questions p { animation: dbLift .56s 2.3s both; }
+#world .db-8.active .db-questions p + p { animation-delay: 5.6s; }
+#world .db-8.active .db-line img { animation: dbPhoto 16s ease-out both; }
+
+body.print #world .db *, body.print #world .db *::before { animation: none !important; }
+@media (prefers-reduced-motion: reduce) { #world .db *, #world .db *::before { animation: none !important; } }

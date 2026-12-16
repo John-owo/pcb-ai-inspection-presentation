@@ -18,17 +18,17 @@ Re-run after any script change: `tools/.venv/Scripts/python.exe tools/timing.py`
 | 10 | C | How it works on the line — 3D walkthrough | 58 | 10 | 0:38 | 4:30 | 0:35–0:42 | three short clips on clicks (~15 s of motion, mostly spoken over) |
 | 11 | C | Inspection screen — concept demo | 90 | 8 | 0:51 | 5:21 | 0:47–0:57 | AI review animation (~3 s) + clicks |
 | 12 | C | Where each board goes | 59 | 6 | 0:34 | 5:55 | 0:31–0:38 | camera pulls back on entry (~9 s, spoken over) |
-| 13 | D | Imagine you’re checking a board (PDF p1) | 30 | 1 | 0:15 | 6:11 | 0:14–0:17 | click / breath |
-| 14 | D | AI can double-check those alerts (PDF p2) | 23 | 1 | 0:12 | 6:23 | 0:11–0:14 | click / breath |
-| 15 | D | How much time can AI save? (PDF p3) | 28 | 1 | 0:14 | 6:37 | 0:13–0:16 | click / breath |
-| 16 | D | What did Siemens save in the first year? (PDF p4) | 21 | 1 | 0:11 | 6:48 | 0:10–0:12 | click / breath |
-| 17 | D | Would it pay off for us? (PDF p5) | 29 | 1 | 0:15 | 7:03 | 0:13–0:17 | click / breath |
-| 18 | D | Where could we save? (PDF p6) | 22 | 1 | 0:12 | 7:15 | 0:10–0:13 | click / breath |
-| 19 | D | AI can make mistakes (PDF p7) | 24 | 1 | 0:13 | 7:27 | 0:11–0:14 | click / breath |
-| 20 | D | Start with one line (PDF p8) | 50 | 1 | 0:25 | 7:52 | 0:22–0:28 | click / breath |
-| 21 | A | To conclude — summary | 80 | 1 | 0:39 | 8:32 | 0:35–0:45 | click / breath |
-| 22 | A | Action request — one-line trial | 47 | 1 | 0:24 | 8:55 | 0:21–0:27 | click / breath |
-| 23 | A | Thank you / Q&A | 14 | 1 | 0:08 | 9:03 | 0:07–0:09 | click / breath |
+| 13 | D | Four checks instead of six | 30 | 3 | 0:17 | 6:12 | 0:16–0:19 | timed by D (PR #1), pauses included |
+| 14 | D | Time for the harder calls | 24 | 3 | 0:15 | 6:27 | 0:13–0:16 | timed by D (PR #1), pauses included |
+| 15 | D | Manual review time at Siemens | 32 | 5 | 0:20 | 6:47 | 0:19–0:22 | timed by D (PR #1), pauses included |
+| 16 | D | Savings and payback | 29 | 3 | 0:17 | 7:04 | 0:15–0:19 | timed by D (PR #1), pauses included |
+| 17 | D | What would it cost us? | 33 | 5 | 0:21 | 7:25 | 0:19–0:23 | timed by D (PR #1), pauses included |
+| 18 | D | Which savings can we count? | 30 | 4 | 0:18 | 7:43 | 0:17–0:20 | timed by D (PR #1), pauses included |
+| 19 | D | When the light changes | 32 | 5 | 0:20 | 8:03 | 0:19–0:22 | timed by D (PR #1), pauses included |
+| 20 | D | A trial on one line | 39 | 3 | 0:22 | 8:25 | 0:20–0:24 | timed by D (PR #1), pauses included |
+| 21 | A | To conclude — summary | 80 | 1 | 0:39 | 9:05 | 0:35–0:45 | click / breath |
+| 22 | A | Action request — one-line trial | 47 | 1 | 0:24 | 9:28 | 0:21–0:27 | click / breath |
+| 23 | A | Thank you / Q&A | 14 | 1 | 0:08 | 9:36 | 0:07–0:09 | click / breath |
 
 ## Per speaker
 
@@ -37,9 +37,9 @@ Re-run after any script change: `tools/.venv/Scripts/python.exe tools/timing.py`
 | A opening | 172 | 1:31 | 1:22–1:42 | 1:15 |
 | B problem | 220 | 1:51 | 1:39–2:05 | 2:20 |
 | C solution (incl. 3D walkthrough + screen demo) | 267 | 2:34 | 2:20–2:52 | 2:30 |
-| D benefits | 227 | 1:57 | 1:45–2:12 | 2:30 |
+| D benefits | 249 | 2:30 | 2:18–2:47 | 2:30 |
 | A closing + thanks | 141 | 1:11 | 1:03–1:20 | 1:00 |
-| **Total** | 1027 | **9:03** | 8:10–10:10 | 10:00 (incl. 0:20 buffer) |
+| **Total** | 1049 | **9:36** | 8:43–10:45 | 10:00 (incl. 0:20 buffer) |
 
-Estimated total 9:03 vs. 10:00 target → buffer 0:57.
-Scripts of A, B and D are the group drafts, unchanged. Part C was rewritten by its speaker (John) on 2026-12-16 for the staged demo. Time real rehearsals with the presenter view timer (P) and update this sheet.
+Estimated total 9:36 vs. 10:00 target → buffer 0:24.
+Scripts of A and B are the group drafts, unchanged. Part C was rewritten by its speaker (John) on 2026-12-16 for the staged demo. Part D was rewritten by its speaker, D, on 2026-12-16 (PR #1); D's own per-slide times are kept, so its estimate is the planned time, with the word-count range beside it. Time real rehearsals with the presenter view timer (P) and update this sheet.

@@ -1,6 +1,6 @@
 {
- "deck": "C:\\Users\\John\\AppData\\Local\\Claude-Data\\claude_pzs8sxrjxfjjc\\scratch-workspaces\\2c26a659-14e8-45c2-a9cb-52957e71b248\\390b7074-1e32-4da3-8f64-823cacc2f653\\scratch-2026-12-15-ca485a\\output\\deck",
- "date": "2026-12-16 15:55",
+ "deck": "C:\\Users\\John\\AppData\\Local\\Claude-Data\\claude_pzs8sxrjxfjjc\\scratch-workspaces\\2c26a659-14e8-45c2-a9cb-52957e71b248\\390b7074-1e32-4da3-8f64-823cacc2f653\\scratch-2026-12-15-ca485a\\presentation",
+ "date": "2026-12-16 21:40",
  "results": [
   {
    "check": "A1 deck loads from file://",
@@ -135,22 +135,22 @@
   {
    "check": "B3 legacy live inference board-A_good.jpg: parity with Python recorded output",
    "ok": true,
-   "detail": "live 4 dets in 201 ms, recorded 4, matched 4"
+   "detail": "live 4 dets in 208 ms, recorded 4, matched 4"
   },
   {
    "check": "B4 legacy live inference board-A_defect.jpg: parity with Python recorded output",
    "ok": true,
-   "detail": "live 7 dets in 200 ms, recorded 7, matched 7"
+   "detail": "live 7 dets in 203 ms, recorded 7, matched 7"
   },
   {
    "check": "B5 legacy live inference board-B_good.jpg: parity with Python recorded output",
    "ok": true,
-   "detail": "live 10 dets in 196 ms, recorded 10, matched 10"
+   "detail": "live 10 dets in 202 ms, recorded 10, matched 10"
   },
   {
    "check": "B6 legacy live inference board-B_defect.jpg: parity with Python recorded output",
    "ok": true,
-   "detail": "live 17 dets in 200 ms, recorded 17, matched 17"
+   "detail": "live 17 dets in 204 ms, recorded 17, matched 17"
   },
   {
    "check": "B7 no JS errors on localhost",

@@ -72,3 +72,10 @@ Owner's brief: a business proposal, not an ML project. Show the solution (AI ass
 - **Slide 22 (A):** steps 2 and 3 merged into "Trial on one line, then decide"; headline is now "Our next step: a one-line trial". A's script is unchanged and still matches.
 - **Text too small:** the line-mode card grew from 80 % to 88 % of the slide (the dashed tether was dropped since the card now covers the station), and small text was raised deck-wide (captions 17→21 px, tags and lamps 24→28 px, slide 22 table and steps, the scale drawing labels, D's list labels, Part C callouts and the inspection screen's 16–19 px details by 2–3 px).
 - **Checks:** `tools/test_deck.py` 31/31; every changed slide captured in line mode and print mode. Two collisions found and fixed: the AI box subtitle on slide 9, and the walkthrough caption over the step bar on slide 10.
+
+## Part D from PR #1, restyled (2026-12-16)
+
+- **Source:** D's PR #1 (`fb19747`) rewrote slides 13–20 and D's script (150 s, `docs/PCB-D-Benefits-150s.txt`). The PR as submitted is kept unchanged on the branch `part-d-original-pr1`.
+- **Restyle only:** the PR showed slides 13–20 full screen in their own dark photo style, outside the blueprint line. They are now paper cards on the drawing sheet like the rest of the deck: deck tag, 84 px headline, framed photos on the right, rules between rows, deck colour variables (white pages with the yellow marker in classic and PDF mode). Text, images, notes, reveal timing and D's per-slide times are D's, unchanged. Two crops: the Siemens photo drops the white side bars in the source JPEG, and the camera photo keeps the lens in the narrower frame.
+- **Timing:** `tools/timing.py` now keeps D's own per-slide times instead of overwriting them with word-count estimates. D 2:30 (planned), whole talk 9:36.
+- **Checks:** `tools/test_deck.py` 31/31; slides 13–20 captured in line mode (after the reveals finish) and print mode; no overflow. Slide 13's six alerts match the Board 02 data in `js/hmi-data.js` (alerts 3 and 6 are the false alarms).

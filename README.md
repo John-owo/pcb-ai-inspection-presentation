@@ -55,7 +55,7 @@ tools/                       建置與檢查腳本（截圖/PDF、時間計算�
 output/                      最終交付：deck/（乾淨副本）、PDF、縮圖、動畫 MP4、docs
 ```
 
-## 2.5 在學校筆電上修改（GitHub 私人 repo）
+## 2.5 在學校筆電上修改（GitHub repo）
 1. 取得：`git clone` 這個 repo。
 2. 直接看簡報：雙擊 `presentation/index.html` 就能完整使用（含 3D 展示與檢測畫面）。
 3. 改內容與排版：

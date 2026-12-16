@@ -16,7 +16,7 @@ body.line #stage {
   background-size: 40px 40px, 40px 40px, auto;
 }
 body.line #line-svg { display: block; position: absolute; left: 0; top: 0; z-index: 0; overflow: visible; }
-body.line #tether { display: block; position: absolute; left: 0; top: 0; z-index: 3; pointer-events: none; }
+body.line #tether { display: none; }   /* the 88 % card now covers the station, so the dashed tether only showed as a stub at the card edge */
 
 /* line art */
 #line-svg .f { stroke: var(--bp-line); stroke-width: 1.6; stroke-linejoin: round; }
@@ -43,8 +43,8 @@ body.line #tether { display: block; position: absolute; left: 0; top: 0; z-index
 
 /* ---------- the card: a blueprint drawing sheet pulled out of the station ----------
    outer edge = sheet trim, inner hairline = drawing frame, strip at the bottom = title block.
-   The slide sits inside the frame at 80 %. */
-body.line #world { position: absolute; left: 328px; top: 66px; width: 1568px; height: 948px; z-index: 4; overflow: hidden;
+   The slide sits inside the frame at 88 % (was 80 %; raised so small text reads on a projector). */
+body.line #world { position: absolute; left: 178px; top: 23px; width: 1718px; height: 1034px; z-index: 4; overflow: hidden;
   background-color: #17518F;
   background-image: linear-gradient(rgba(234,244,255,.11) 1px, transparent 1px), linear-gradient(90deg, rgba(234,244,255,.11) 1px, transparent 1px),
     linear-gradient(rgba(234,244,255,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(234,244,255,.045) 1px, transparent 1px);
@@ -52,12 +52,12 @@ body.line #world { position: absolute; left: 328px; top: 66px; width: 1568px; he
   border: 2px solid rgba(234,244,255,.9); border-radius: 2px;
   box-shadow: 0 36px 80px rgba(2,14,34,.55);
   transform-origin: var(--ox, 0px) var(--oy, 400px); opacity: 0; transform: scale(.03); pointer-events: none; }
-body.line #world::before { content: ""; position: absolute; left: 14px; top: 14px; width: 1536px; height: 864px; border: 1.5px solid rgba(234,244,255,.55); z-index: 5; pointer-events: none; }
-body.line #world::after { content: ""; position: absolute; left: 14px; top: 0; width: 1538px; height: 14px; z-index: 5; pointer-events: none;
-  background: repeating-linear-gradient(90deg, rgba(234,244,255,.7) 0 1.5px, transparent 1.5px 192px) 0 4px / 100% 10px no-repeat; }
-body.line #world > .slide { left: 14px; top: 14px; transform: scale(.8); transform-origin: 0 0; }
+body.line #world::before { content: ""; position: absolute; left: 14px; top: 14px; width: 1690px; height: 950px; border: 1.5px solid rgba(234,244,255,.55); z-index: 5; pointer-events: none; }
+body.line #world::after { content: ""; position: absolute; left: 14px; top: 0; width: 1692px; height: 14px; z-index: 5; pointer-events: none;
+  background: repeating-linear-gradient(90deg, rgba(234,244,255,.7) 0 1.5px, transparent 1.5px 211px) 0 4px / 100% 10px no-repeat; }
+body.line #world > .slide { left: 14px; top: 14px; transform: scale(.88); transform-origin: 0 0; }
 #tblock { display: none; }
-body.line #tblock { display: grid; position: absolute; left: 14px; top: 886px; width: 1536px; height: 46px; z-index: 5;
+body.line #tblock { display: grid; position: absolute; left: 14px; top: 972px; width: 1690px; height: 46px; z-index: 5;
   grid-template-columns: 1.15fr 2fr .55fr .7fr; border: 1.5px solid rgba(234,244,255,.55); }
 #tblock .c { display: flex; align-items: baseline; gap: 12px; padding: 0 16px; border-left: 1.5px solid rgba(234,244,255,.55); line-height: 43px; white-space: nowrap; overflow: hidden; }
 #tblock .c:first-child { border-left: 0; }
@@ -114,7 +114,7 @@ body.line.carded #line-svg .stn-plate, body.line.carded #line-svg .stn-label { o
 
 /* where we are on the line (station dots) */
 #line-hud { display: none; }
-body.line #line-hud { display: flex; position: absolute; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 6; gap: 10px; align-items: center; }
+body.line #line-hud { display: flex; position: absolute; left: 50%; bottom: 8px; transform: translateX(-50%); z-index: 6; gap: 10px; align-items: center; }
 #line-hud i { width: 54px; height: 6px; border-radius: 3px; background: rgba(210,232,255,.22); }
 #line-hud i.on { background: var(--bp-yellow); }
 

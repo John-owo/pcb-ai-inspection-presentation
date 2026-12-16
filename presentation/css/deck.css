@@ -66,22 +66,22 @@ h3 { font-size: 38px; line-height: 1.12; font-weight: 700; font-stretch: 87.5%; 
 .lead { font-size: 36px; line-height: 1.32; font-weight: 500; color: var(--body); }
 .night .lead { color: #D6DADC; }
 .body { font-size: 28px; line-height: 1.42; color: var(--body); }
-.small { font-size: 22px; line-height: 1.42; color: var(--grey); }
+.small { font-size: 26px; line-height: 1.42; color: var(--grey); }
 .muted { color: var(--grey); } .night .muted { color: var(--haze); }
 .figure-num { font-stretch: 75%; font-weight: 700; letter-spacing: -.01em; font-variant-numeric: lining-nums; line-height: .85; }
 .hl { background: linear-gradient(var(--y), var(--y)) no-repeat 0 86% / 100% 30%; }
-.caption { position: absolute; font: 400 17px/1.4 var(--f); color: var(--grey); z-index: 5; }
+.caption { position: absolute; font: 400 21px/1.4 var(--f); color: var(--grey); z-index: 5; }
 .caption.br { right: var(--pad-x); bottom: 64px; text-align: right; } .caption.bl { left: var(--pad-x); bottom: 64px; }
 .caption.on-img { color: rgba(255,255,255,.85); text-shadow: 0 1px 4px rgba(0,0,0,.9); }
 
 /* tag: yellow square + plain words (sentence case) */
-.tag { display: flex; gap: 14px; align-items: center; font: 600 24px/1 var(--f); color: var(--ink); }
+.tag { display: flex; gap: 14px; align-items: center; font: 600 28px/1 var(--f); color: var(--ink); }
 .tag::before { content: ""; width: 26px; height: 26px; background: var(--y); flex: none; }
 .night .tag { color: var(--snow); }
 .ybar { width: 140px; height: 14px; background: var(--y); }
 
 /* status words */
-.lamp { display: inline-flex; align-items: center; gap: 12px; font-weight: 600; font-size: 24px; white-space: nowrap; }
+.lamp { display: inline-flex; align-items: center; gap: 12px; font-weight: 600; font-size: 28px; white-space: nowrap; }
 .lamp::before { content: ""; width: 14px; height: 14px; border-radius: 50%; background: currentColor; flex: none; }
 .lamp.go { color: var(--go); } .lamp.stop { color: var(--stop); }
 .lamp.wait { color: var(--ink); } .lamp.wait::before { background: var(--y); box-shadow: 0 0 0 2px var(--ink); }
@@ -95,7 +95,7 @@ h3 { font-size: 38px; line-height: 1.12; font-weight: 700; font-stretch: 87.5%; 
 .mark > i::before { left: 0; bottom: 0; border-right: 0; border-top: 0; }
 .mark > i::after { right: 0; bottom: 0; border-left: 0; border-top: 0; }
 .mark.go { --c: var(--go-n); } .mark.stop { --c: var(--stop-n); }
-.mark > b { position: absolute; left: 0; bottom: calc(100% + 10px); font: 700 22px/1 var(--f); color: var(--ink); background: var(--c); padding: 7px 10px; white-space: nowrap; }
+.mark > b { position: absolute; left: 0; bottom: calc(100% + 10px); font: 700 26px/1 var(--f); color: var(--ink); background: var(--c); padding: 7px 10px; white-space: nowrap; }
 .mark.stop > b { color: #fff; }
 
 /* ---------- builds (only where the speaker reveals) ---------- */

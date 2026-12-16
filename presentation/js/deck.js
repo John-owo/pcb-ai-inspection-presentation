@@ -70,7 +70,7 @@
   const FREE = new Set(['s-title', 's-thanks']);           // shown on the scene itself, no card
   const FULL = new Set(['s-walk', 's-hmi', 's-route']);    // full-screen views that zoom out of the station (3D, screen)
   const kind = i => FREE.has(slides[i].id) ? 'free' : FULL.has(slides[i].id) ? 'full' : 'card';
-  const CARD = { x: 328, y: 66 };
+  const CARD = { x: 178, y: 23 };   // keep in step with body.line #world in line.css
   const STATION_NAME = ['Start of the line', 'Station 1 · Incoming boards', 'Station 2 · AOI check', 'Station 3 · AI double-check',
     'Station 4 · Manual review', 'Station 5 · QA gate', 'End of the line'];
   let tblock = null;

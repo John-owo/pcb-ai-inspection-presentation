@@ -65,3 +65,10 @@ Owner's brief: a business proposal, not an ML project. Show the solution (AI ass
 - **Timing:** C 2:34 at 125 wpm (2:20–2:52); whole talk 9:03.
 - **Re-render:** all 1,051 frames re-rendered for the new board 02 and monitor screens (9.7 min). `walk.mp4` 21 MB.
 - **Not tested:** classroom projector legibility of the screen's smaller text (17–19 px list details); Chrome/Firefox.
+
+## Team feedback round (2026-12-16)
+
+- **Slide 3 (A):** the sentence about current methods became a small block, "Current methods in most factories", with Manual inspection and Traditional AOI side by side. No image: there is no manual-inspection picture, and the teammate asked not to force one. A's script is unchanged.
+- **Slide 22 (A):** steps 2 and 3 merged into "Trial on one line, then decide"; headline is now "Our next step: a one-line trial". A's script is unchanged and still matches.
+- **Text too small:** the line-mode card grew from 80 % to 88 % of the slide (the dashed tether was dropped since the card now covers the station), and small text was raised deck-wide (captions 17→21 px, tags and lamps 24→28 px, slide 22 table and steps, the scale drawing labels, D's list labels, Part C callouts and the inspection screen's 16–19 px details by 2–3 px).
+- **Checks:** `tools/test_deck.py` 31/31; every changed slide captured in line mode and print mode. Two collisions found and fixed: the AI box subtitle on slide 9, and the walkthrough caption over the step bar on slide 10.

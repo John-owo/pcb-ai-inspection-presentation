@@ -56,7 +56,7 @@ output/                      最終交付：deck/（乾淨副本）、PDF、縮�
 ```
 
 ## 2.5 在學校筆電上修改（GitHub 私人 repo）
-1. 取得：`git clone` 這個私人 repo（只有你的帳號看得到；第 15 頁 Siemens 照片限課堂使用，**不要把 repo 改成公開**）。
+1. 取得：`git clone` 這個 repo。
 2. 直接看簡報：雙擊 `presentation/index.html` 就能完整使用（含 3D 展示與檢測畫面）。
 3. 改內容與排版：
    - 文字與講稿：`presentation/index.html`（每頁一個 `<section>`，講稿在 `<aside class="notes">`；A、B、D 逐字保留組員原稿，不要改寫；C 的第 9–12 頁是你自己的講稿）。

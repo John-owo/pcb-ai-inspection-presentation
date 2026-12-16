@@ -1,0 +1,121 @@
+AI-Powered PCB Visual Inspection
+PART D     BENEFITS     /     Slides 13–20     /     2 min 30 sec
+
+時間從接過 John 的話開始算。每頁只按一次右方向鍵翻頁，動畫會自動播放。
+括號內是提醒，不用念。第 13、14 頁接著 C 的模擬畫面說，第 15 頁才開始講真實案例。
+
+SLIDE 13     0:00–0:17     (17 s)
+Four checks instead of six
+（指向六張特寫，等兩張誤報淡出。）
+
+Remember the board in John’s demo?
+
+The machine flagged six spots. Two were false alarms. So our inspector only had to check four.
+
+That’s two fewer checks on one board.
+
+──────────────────────────────────────
+
+SLIDE 14     0:17–0:32     (15 s)
+Time for the harder calls
+（指向右側的檢查員。語氣像在問同學。）
+
+What would you do with that extra time?
+
+I’d take a closer look at that solder joint. Even the AI wasn’t sure about it.
+
+──────────────────────────────────────
+
+SLIDE 15     0:32–0:52     (20 s)
+Manual review time at Siemens
+（先看螢幕，再強調 sixty percent。）
+
+So, does this work in a real factory?
+
+At its plant in Germany, Siemens added AI to four PCB assembly lines.
+
+The team spent sixty percent less time checking alerts by hand.
+
+──────────────────────────────────────
+
+SLIDE 16     0:52–1:09     (17 s)
+Savings and payback
+（金額說約十六萬歐元，稍停再說八個月。）
+
+And how much did they save?
+
+About a hundred and sixty thousand euros in the first year.
+
+It took just eight months for the system to pay for itself.
+
+──────────────────────────────────────
+
+SLIDE 17     1:09–1:30     (21 s)
+What would it cost us?
+（指出相機，接著講建置和維護。）
+
+Would we save that much? It depends.
+
+Can we use the cameras we already have?
+
+We’d still need to connect the software, collect and label pictures, and keep the system up to date.
+
+──────────────────────────────────────
+
+SLIDE 18     1:30–1:48     (18 s)
+Which savings can we count?
+（先講工時，再指向維修中的電路板。）
+
+Let’s start with the hours we save on checks.
+
+What about repairs, scrap, and returns?
+
+We should only count those savings if our records show the costs actually went down.
+
+──────────────────────────────────────
+
+SLIDE 19     1:48–2:08     (20 s)
+When the light changes
+（讓大家看同一塊板子的光線變化。）
+
+Look at these two pictures. Same board, different light.
+
+That small change can fool the AI.
+
+Inspectors can take the tricky cases. They can also check a few boards the AI passed.
+
+──────────────────────────────────────
+
+SLIDE 20     2:08–2:30     (22 s)
+A trial on one line
+（最後兩個問題放慢，說完交棒給 Monkey，再換頁。）
+
+That’s why I’d start with one line.
+
+Will the savings cover the cost? And can we do this without missing more defects?
+
+If the answer is yes to both, we can try more lines.
+
+Now, back to you, Monkey.
+
+──────────────────────────────────────
+
+Q&A  /  備用，不計入 2 分半鐘
+
+Q. Does sixty percent mean the whole line ran sixty percent faster?
+A. No. It means the team spent less time checking alerts by hand. We’d need to measure our own line.
+
+Q. What if the AI misses a real defect?
+A. We’ll keep our usual checks during the trial. If we miss more defects, we won’t expand.
+
+口說提示
+AOI 念 A-O-I，PCB 念 P-C-B。
+€160,287 口頭用 about a hundred and sixty thousand euros。畫面保留精確金額。
+若時間落後，省略第 13 頁最後一句與第 16 頁第一個問句，保留最後交棒。
+第 19 頁的重點是人員要複核疑難案例，也抽查 AI 放行的板子，避免漏檢。
+
+資料來源
+第 13–14 頁沿用第 11 頁 Board 02 的模擬。警報 3、6 為誤報，1 待確認，2、4、5 為瑕疵。
+第 15–16 頁為 Siemens Rastatt 工廠四條 PCB 組裝產線。公司公布的第一年節省額與回收期只適用於該案例。
+Siemens Digital Industries Software, Rastatt case study (S1, undated)
+https://resources.sw.siemens.com/en-US/case-study-siemens-rastatt/

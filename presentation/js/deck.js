@@ -68,7 +68,7 @@
     's-solution': 3, 's-walk': 3, 's-hmi': 3, 's-route': 3, 's-d1': 4, 's-d2': 4, 's-d3': 4, 's-d4': 4, 's-d5': 4, 's-d6': 4, 's-d7': 4, 's-d8': 4,
     's-conclude': 5, 's-action': 5, 's-thanks': 6, 's-refs': 6 };
   const FREE = new Set(['s-title', 's-thanks']);           // shown on the scene itself, no card
-  const FULL = new Set(['s-walk', 's-hmi', 's-route']);    // full-screen views that zoom out of the station (3D, screen)
+  const FULL = new Set(['s-walk', 's-hmi', 's-route', ...slides.filter(s => s.classList.contains('db')).map(s => s.id)]);
   const kind = i => FREE.has(slides[i].id) ? 'free' : FULL.has(slides[i].id) ? 'full' : 'card';
   const CARD = { x: 178, y: 23 };   // keep in step with body.line #world in line.css
   const STATION_NAME = ['Start of the line', 'Station 1 · Incoming boards', 'Station 2 · AOI check', 'Station 3 · AI double-check',
@@ -237,7 +237,7 @@
     const base = location.href.replace(/[#?].*$/, '');
     pw.document.open();
     pw.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>Presenter — AI-Powered PCB Visual Inspection</title><base href="${base}">
-      <link rel="stylesheet" href="css/deck.css"><link rel="stylesheet" href="css/slides.css"><link rel="stylesheet" href="css/presenter.css"></head>
+      <link rel="stylesheet" href="css/deck.css"><link rel="stylesheet" href="css/slides.css"><link rel="stylesheet" href="css/presenter.css"><link rel="stylesheet" href="css/benefits.css"></head>
       <body class="presenter"><div id="pv">
         <header><div id="pv-pos"></div><div id="pv-speaker"></div><div id="pv-timers"><span>Slide <b id="pv-slide">0:00</b></span><span>Talk <b id="pv-total">0:00</b></span><span>Plan <b id="pv-plan">0:00</b></span><button id="pv-reset">Reset timer</button></div></header>
         <main><section id="pv-cur-wrap"><div class="lbl">Current</div><div class="frame" id="pv-cur"></div></section>
@@ -275,6 +275,8 @@
       if (i >= slides.length) { box.innerHTML = '<div class="end">End of deck</div>'; return; }
       const inner = d.createElement('div'); inner.className = 'inner';
       const c = cloneFor(i);
+      // Keep the conclusion layout in D's handoff preview, which uses ID-scoped styles.
+      if (slides[cur].id === 's-d8' && slides[i].id === 's-conclude') c.id = slides[i].id;
       if (i === cur) c.querySelectorAll('[data-step]').forEach(e => e.classList.toggle('pending', (+e.dataset.step) > step));
       else c.querySelectorAll('[data-step]').forEach(e => e.classList.toggle('pending', (+e.dataset.step) > 0));
       inner.appendChild(d.importNode(c, true)); box.appendChild(inner);

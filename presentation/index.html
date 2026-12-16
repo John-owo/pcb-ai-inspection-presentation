@@ -10,6 +10,7 @@
 <link rel="stylesheet" href="css/dark.css">
 <link rel="stylesheet" href="css/line.css">
 <link rel="stylesheet" href="css/partc.css">
+<link rel="stylesheet" href="css/benefits.css">
 </head>
 <body>
 <div id="viewport">
@@ -345,139 +346,181 @@
   </aside>
 </section>
 
-<!-- ============ D · BENEFITS (D's 8 beats, same order) ============ -->
-<section class="slide paper d-board" id="s-d1" data-section="benefits" data-speaker="D" data-title="Imagine you’re checking a board (PDF p1)" data-label="Benefits" data-time="15">
-  <div class="copy">
-    <h2>Imagine you’re checking a board</h2>
-    <p class="lead">The machine flags a problem.<br>You look closer. Everything’s fine.</p>
-    <p class="punch"><span class="hl">That’s a false alarm.</span></p>
+<!-- ============ D · BENEFITS (150 seconds including handoff) ============ -->
+<section class="slide night db db-1" id="s-d1" data-section="benefits" data-speaker="D" data-title="Four checks instead of six" data-label="Benefits" data-time="17" data-foot="none">
+  <div class="db-wrap">
+    <p class="db-tag">Board 02 in the simulation</p>
+    <h2>How many spots need a closer look?</h2>
+    <div class="db-strip">
+      <figure class="db-spot" style="--seq:0">
+        <img src="media/hmi/b02_f1.jpg" alt="Unclear joint">
+        <figcaption>Unclear joint</figcaption>
+      </figure>
+      <figure class="db-spot" style="--seq:1">
+        <img src="media/hmi/b02_f2.jpg" alt="Solder bridge">
+        <figcaption>Solder bridge</figcaption>
+      </figure>
+      <figure class="db-spot db-cleared" style="--seq:2">
+        <img src="media/hmi/b02_f3.jpg" alt="Reflection">
+        <figcaption>Reflection</figcaption><span>False alarm</span>
+      </figure>
+      <figure class="db-spot" style="--seq:3">
+        <img src="media/hmi/b02_f4.jpg" alt="Missing part">
+        <figcaption>Missing part</figcaption>
+      </figure>
+      <figure class="db-spot" style="--seq:4">
+        <img src="media/hmi/b02_f5.jpg" alt="Shifted part">
+        <figcaption>Shifted part</figcaption>
+      </figure>
+      <figure class="db-spot db-cleared" style="--seq:5">
+        <img src="media/hmi/b02_f6.jpg" alt="Print variation">
+        <figcaption>Print variation</figcaption><span>False alarm</span>
+      </figure>
+    </div>
+    <div class="db-counts"><p><b>6</b> AOI alerts</p><p><b>2</b> false alarms</p><p><b>4</b> checks for the inspector</p></div>
   </div>
-  <div class="panel" style="left:820px;top:0;right:0;bottom:0"></div>
-  <figure class="board"><img src="media/renders/board_good_top_crop.jpg" alt="Top view of a rendered circuit board">
-    <div class="mark" style="left:673px;top:225px;width:100px;height:68px"><i></i><b>AOI: possible defect at Y1</b></div></figure>
-  <svg class="lead-line" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M1583 463 V640 H1690 V720" fill="none" stroke="#111315" stroke-width="3"/></svg>
-  <figure class="zoom"><img src="media/renders/queue_q3.jpg" alt="Close-up of crystal Y1"><figcaption><span class="lamp go">Closer look: nothing wrong</span></figcaption></figure>
-  <p class="caption bl">Illustration made from a rendered board</p>
+  <p class="db-foot">Simulated results from the inspection demo on slide 11</p>
   <aside class="notes">
-    <p>So, can AI help us save time and improve quality?</p>
-    <p>People can make mistakes when they are tired.</p>
-    <p>Traditional AOI is fast and consistent, but sometimes it gives false alarms.</p>
+    <p class="cue">0:00–0:17 &nbsp; Let the two false alarms fade out. Point to the four remaining checks.</p>
+    <p>Remember the board in John’s demo?</p>
+    <p>The machine flagged six spots. Two were false alarms. So our inspector only had to check four.</p>
+    <p>That’s two fewer checks on one board.</p>
+    <p class="src">Board 02 in the group’s simulated AOI screen, slide 11. Alerts 3 and 6 are false alarms.</p>
   </aside>
 </section>
 
-<section class="slide paper d-board" id="s-d2" data-section="benefits" data-speaker="D" data-title="AI can double-check those alerts (PDF p2)" data-label="Benefits" data-time="12">
-  <div class="copy">
-    <h2>AI can <span class="nw">double-check</span> those alerts</h2>
-    <p class="lead">Less time checking good boards.</p>
-    <p class="punch"><span class="hl">More time for real problems.</span></p>
+<section class="slide night db db-2" id="s-d2" data-section="benefits" data-speaker="D" data-title="Time for the harder calls" data-label="Benefits" data-time="15" data-foot="none">
+  <div class="db-portrait"><img src="media/pdf/p7_img1.jpg" alt="An inspector examining a circuit board by hand"></div>
+  <div class="db-story">
+    <p class="db-tag">Manual review</p>
+    <h2>How would<br>you use that<br><em>extra time?</em></h2>
+    <div class="db-joint"><img src="media/hmi/b02_f1.jpg" alt="The uncertain solder joint on Board 02"><p>The AI was unsure about this joint.<br><strong>An inspector makes the call.</strong></p></div>
   </div>
-  <div class="panel" style="left:820px;top:0;right:0;bottom:0"></div>
-  <div class="queue">
-    <p class="qhead"><span>AOI alarms on one board</span><span>AI double-check</span></p>
-    <ol>
-      <li class=""><img src="media/renders/queue_q1.jpg" alt=""><span class="where">Resistors R1–R5</span><span class="lamp go">Looks fine, back to the line</span></li>
-      <li class=""><img src="media/renders/queue_q2.jpg" alt=""><span class="where">U2, pins 1–8</span><span class="lamp go">Looks fine, back to the line</span></li>
-      <li class=""><img src="media/renders/queue_q3.jpg" alt=""><span class="where">Crystal Y1</span><span class="lamp go">Looks fine, back to the line</span></li>
-      <li class="hot"><img src="media/renders/queue_q4.jpg" alt=""><span class="where">U1, pins 18–20</span><span class="lamp wait">Possible solder bridge: to an inspector</span></li>
-      <li class=""><img src="media/renders/queue_q5.jpg" alt=""><span class="where">Capacitors C1, C2</span><span class="lamp go">Looks fine, back to the line</span></li>
-      <li class=""><img src="media/renders/queue_q6.jpg" alt=""><span class="where">Transistors Q1, Q2</span><span class="lamp go">Looks fine, back to the line</span></li>
-    </ol>
-  </div>
-  <p class="caption bl">Illustration of the idea on a rendered board, not real model output</p>
+  <p class="db-foot">Board 02, simulated alert 1 at R22. Inspector illustration.</p>
   <aside class="notes">
-    <p>AI can help reduce these false alarms.</p>
-    <p>This means workers can spend less time checking good boards and focus more on real problems.</p>
+    <p class="cue">0:17–0:32 &nbsp; Point to the uncertain joint from the demo.</p>
+    <p>What would you do with that extra time?</p>
+    <p>I’d take a closer look at that solder joint. Even the AI wasn’t sure about it.</p>
+    <p class="src">Simulated alert R22 from slide 11. The inspector image is an AI illustration supplied by D.</p>
   </aside>
 </section>
 
-<section class="slide paper d-case" id="s-d3" data-section="benefits" data-speaker="D" data-title="How much time can AI save? (PDF p3)" data-label="Benefits" data-time="14">
-  <h2 class="head">How much time can AI save?</h2>
-  <p class="sub">Siemens added AI to four PCB assembly lines in Rastatt, Germany</p>
-  <div class="pic"><img src="media/pdf/p3_img1.jpg" alt="Monitor showing AOI inspection results at Siemens Rastatt"></div>
-  <div class="stat" style="top:360px"><p class="v figure-num"><span class="hl" data-count>60%</span></p><p class="l">less time spent reviewing inspection results by hand</p></div>
-  <p class="scope">Reported by Siemens in a vendor case study. There, AI double-checks AOI alarms on four AOI-equipped lines. Not a forecast for our factory.</p>
-  <p class="caption bl">Figures and photograph: Siemens Digital Industries Software, Siemens Rastatt case study [S1]. Used for class only.</p>
+<section class="slide night db db-3" id="s-d3" data-section="benefits" data-speaker="D" data-title="Manual review time at Siemens" data-label="Benefits" data-time="20" data-foot="none">
+  <div class="db-wrap">
+    <p class="db-tag">Siemens in Rastatt, Germany</p>
+    <h2>How much time did the team save?</h2>
+    <figure class="db-monitor"><img src="media/pdf/p3_img1.jpg" alt="The actual inspection monitor at Siemens Rastatt"><figcaption>Four PCB assembly lines at the Rastatt plant</figcaption></figure>
+    <div class="db-stat">
+      <strong>60<span>%</span></strong><p>less time spent checking<br>alerts by hand</p>
+    </div>
+  </div>
+  <p class="db-foot">Source and photo: Siemens Digital Industries Software, Rastatt case study [S1]</p>
   <aside class="notes">
-    <p>Let’s look at a real example.</p>
-    <p>Siemens, a company in Germany, added AI to four PCB assembly lines.</p>
-    <p>The team spent 60 percent less time reviewing inspection results.</p>
+    <p class="cue">0:32–0:52 &nbsp; Stress “sixty percent.” This is manual review time only.</p>
+    <p>So, does this work in a real factory?</p>
+    <p>At its plant in Germany, Siemens added AI to four PCB assembly lines.</p>
+    <p>The team spent sixty percent less time checking alerts by hand.</p>
+    <p class="src">Siemens [S1], Rastatt plant, four lines. Manual review time fell by 60%. https://resources.sw.siemens.com/en-US/case-study-siemens-rastatt/</p>
   </aside>
 </section>
 
-<section class="slide paper d-case" id="s-d4" data-section="benefits" data-speaker="D" data-title="What did Siemens save in the first year? (PDF p4)" data-label="Benefits" data-time="11">
-  <h2 class="head">What did Siemens save in the first year?</h2>
-  <p class="sub">Siemens added AI to four PCB assembly lines in Rastatt, Germany</p>
-  <div class="pic"><img src="media/pdf/p4_img1.jpg" alt="Illustration: PCB, euro notes and a calculator"></div>
-  <div class="stat" style="top:330px"><p class="v mid figure-num"><span class="hl" data-count>€160,287</span></p><p class="l">in first-year savings</p></div>
-  <div class="stat" style="top:620px"><p class="v mid figure-num"><span class="hl" data-count data-count-delay="900">8 months</span></p><p class="l">to recover the investment</p></div>
-  <p class="caption bl">Figures reported by Siemens, Siemens Rastatt case study [S1]. AI-generated illustration from D’s deck.</p>
+<section class="slide night db db-4" id="s-d4" data-section="benefits" data-speaker="D" data-title="Savings and payback" data-label="Benefits" data-time="17" data-foot="none">
+  <div class="db-wrap">
+    <p class="db-tag">Siemens in Rastatt, Germany</p>
+    <h2>When did the system pay for itself?</h2>
+    <div class="db-money"><strong>€160,287</strong><p>in first-year savings</p></div>
+    <div class="db-pay"><strong>8 <span>months</span></strong><p>to recover the investment</p></div>
+    <div class="db-year" aria-label="Siemens recovered its investment in month eight of year one">
+      <span style="--i:0">1</span><span style="--i:1">2</span><span style="--i:2">3</span><span style="--i:3">4</span><span style="--i:4">5</span><span style="--i:5">6</span><span style="--i:6">7</span><span style="--i:7">8</span><span style="--i:8">9</span><span style="--i:9">10</span><span style="--i:10">11</span><span style="--i:11">12</span>
+    </div>
+    <p class="db-month">Months in the first year</p>
+  </div>
+  <p class="db-foot">Source: Siemens Digital Industries Software, Rastatt case study [S1]. Results apply to this plant.</p>
   <aside class="notes">
-    <p>The factory also saved about 160,000 euros in the first year.</p>
-    <p>It took only eight months to earn back the investment.</p>
+    <p class="cue">0:52–1:09 &nbsp; Round the amount when speaking. Pause before “eight months.”</p>
+    <p>And how much did they save?</p>
+    <p>About a hundred and sixty thousand euros in the first year.</p>
+    <p>It took just eight months for the system to pay for itself.</p>
+    <p class="src">Siemens [S1], €160,287 saved in year one and payback in eight months. https://resources.sw.siemens.com/en-US/case-study-siemens-rastatt/</p>
   </aside>
 </section>
 
-<section class="slide paper d-split" id="s-d5" data-section="benefits" data-speaker="D" data-title="Would it pay off for us? (PDF p5)" data-label="Benefits" data-footx="1000" data-time="15">
-  <div class="half-l" style="width:900px"><img src="media/pdf/p5_img2.jpg" alt="Industrial camera on a stand above a PCB fixture" style="object-position:42% 50%"></div>
-  <div class="copyR">
-    <h2>Would it pay off for us?</h2>
-    <p class="punch"><span class="hl">The camera is only part of the cost.</span></p>
-    <p class="lead">We also need to set it up, label images and update the software.</p>
+<section class="slide night db db-5" id="s-d5" data-section="benefits" data-speaker="D" data-title="What would it cost us?" data-label="Benefits" data-time="21" data-foot="none">
+  <div class="db-lens"><img src="media/pdf/p1_img1.jpg" alt="Inspection camera above a circuit board"></div>
+  <div class="db-story">
+    <p class="db-tag">Our factory</p>
+    <h2>What would<br><em>it cost us?</em></h2>
+    <dl class="db-costs">
+      <dt>Up front</dt><dd>Check which cameras we can reuse.<br>Connect the software and label images.</dd>
+      <dt>Over time</dt><dd>Update the model and check its results.</dd>
+    </dl>
   </div>
-  <div class="strip" style="left:1000px;top:730px;width:800px;height:240px"><img src="media/pdf/p5_img1.jpg" alt="Inspection image of a PCB with detection boxes"></div>
-  <p class="caption" style="left:1000px;bottom:64px">Images on slides 17, 18 and 20 come from D’s reference deck (sources to be confirmed by D)</p>
+  <p class="db-foot">Proposed pilot costs. Camera illustration.</p>
   <aside class="notes">
-    <p>Of course, AI is not free.</p>
-    <p>We need to pay for equipment and system setup.</p>
-    <p>We also need to collect and label images and keep the AI system updated.</p>
+    <p class="cue">1:09–1:30 &nbsp; Point to the camera. Then explain setup and upkeep.</p>
+    <p>Would we save that much? It depends.</p>
+    <p>Can we use the cameras we already have?</p>
+    <p>We’d still need to connect the software, collect and label pictures, and keep the system up to date.</p>
+    <p class="src">Proposed cost categories for our pilot. D supplied the AI camera illustration.</p>
   </aside>
 </section>
 
-<section class="slide paper d-split" id="s-d6" data-section="benefits" data-speaker="D" data-title="Where could we save? (PDF p6)" data-label="Benefits" data-time="12">
-  <div class="half-r" style="width:820px"><img src="media/pdf/p6_img1.jpg" alt="Rework of a PCB with soldering tools" style="object-position:40% 50%"></div>
-  <div class="copyL">
-    <h2>Where could we save?</h2>
-    <ul class="saves"><li>Fewer repairs</li><li>Less waste</li><li>Fewer customer returns</li></ul>
+<section class="slide night db db-6" id="s-d6" data-section="benefits" data-speaker="D" data-title="Which savings can we count?" data-label="Benefits" data-time="18" data-foot="none">
+  <div class="db-repair"><img src="media/pdf/p6_img1.jpg" alt="A technician repairing a solder joint"></div>
+  <div class="db-story">
+    <p class="db-tag">Measuring savings</p>
+    <h2>What can we<br>count as <em>savings?</em></h2>
+    <p class="db-main">Start with the time inspectors save.</p>
+    <p class="db-faint">Count lower repair, scrap or return costs only if the records show a drop.</p>
   </div>
-  <div class="strip" style="left:120px;top:640px;width:620px;height:210px"><img src="media/pdf/p6_img2.jpg" alt="Box of returned PCBs"></div>
-  <p class="weigh">Then weigh these savings against the <span class="hl">total cost</span>.</p>
+  <p class="db-foot">Proposed cost check for the pilot. Repair illustration.</p>
   <aside class="notes">
-    <p>However, AI may help reduce labor costs, rework, waste, and customer returns.</p>
-    <p>We need to compare these savings with the total cost.</p>
+    <p class="cue">1:30–1:48 &nbsp; Pause after the question. Only count changes we can verify.</p>
+    <p>Let’s start with the hours we save on checks.</p>
+    <p>What about repairs, scrap, and returns?</p>
+    <p>We should only count those savings if our records show the costs actually went down.</p>
+    <p class="src">Proposed measurements. D supplied the AI repair illustration.</p>
   </aside>
 </section>
 
-<section class="slide paper d-split" id="s-d7" data-section="benefits" data-speaker="D" data-title="AI can make mistakes (PDF p7)" data-label="Benefits" data-footx="980" data-time="13">
-  <div class="lightpair">
-    <figure><img src="media/renders/ok_reference_closeup.jpg" alt="Board close-up in usual lighting"><figcaption>Usual lighting</figcaption></figure>
-    <figure><img src="media/renders/ok_reference_closeup.jpg" alt="The same board close-up with changed lighting" style="filter:brightness(.62) contrast(1.45) saturate(.55) sepia(.35)"><div class="glare2"></div>
-      <div class="mark" style="left:300px;top:150px;width:300px;height:190px"><i></i><b>Looks unusual: an inspector checks</b></div><figcaption>Same board, lighting changed</figcaption></figure>
+<section class="slide night db db-7" id="s-d7" data-section="benefits" data-speaker="D" data-title="When the light changes" data-label="Benefits" data-time="20" data-foot="none">
+  <div class="db-wrap">
+    <p class="db-tag">Quality control</p>
+    <h2>Can a lighting change fool the AI?</h2>
+    <div class="db-pair">
+      <figure><div><img src="media/renders/ok_reference_closeup.jpg" alt="A row of parts under normal lighting"></div><figcaption>Usual lighting</figcaption></figure>
+      <figure><div><img src="media/renders/ok_reference_closeup.jpg" alt="The same parts under simulated glare"><span></span></div><figcaption>Same board under glare</figcaption></figure>
+    </div>
+    <p class="db-safety">Inspectors review uncertain cases and check for missed defects.</p>
   </div>
-  <div class="copyR" style="left:980px;top:290px">
-    <h2>AI can make mistakes</h2>
-    <p class="lead">Even a change in lighting<br>can affect the results.</p>
-    <p class="punch"><span class="hl">Inspectors still need to check anything that looks unusual.</span></p>
-  </div>
+  <p class="db-foot">Simulated lighting change on a 3D render of the same board</p>
   <aside class="notes">
-    <p>AI can still make mistakes.</p>
-    <p>For example, changes in lighting or product design can affect its performance.</p>
-    <p>That’s why we still need human inspectors.</p>
+    <p class="cue">1:48–2:08 &nbsp; Let the glare move across the right-hand image.</p>
+    <p>Look at these two pictures. Same board, different light.</p>
+    <p>That small change can fool the AI.</p>
+    <p>Inspectors can take the tricky cases. They can also check a few boards the AI passed.</p>
+    <p class="src">Lighting comparison using the same group render as slide 6. This illustrates a risk. We have no measured error rate for this image.</p>
   </aside>
 </section>
 
-<section class="slide paper d-split" id="s-d8" data-section="benefits" data-speaker="D" data-title="Start with one line (PDF p8)" data-label="Benefits" data-footx="980" data-time="25">
-  <div class="half-l" style="width:860px"><img src="media/pdf/p8_img1.jpg" alt="PCB production line with boards on a conveyor"></div>
-  <div class="copyR" style="left:980px;top:290px">
-    <h2>Start with one line</h2>
-    <p class="lead">Can we cut false alarms and save time and money without missing more defects?</p>
-    <p class="punch"><span class="hl">If we can, let’s expand to more lines.</span></p>
+<section class="slide night db db-8" id="s-d8" data-section="benefits" data-speaker="D" data-title="A trial on one line" data-label="Benefits" data-time="22" data-foot="none">
+  <div class="db-line"><img src="media/pdf/p8_img1.jpg" alt="A single PCB assembly line"></div>
+  <div class="db-story">
+    <p class="db-tag">Our recommendation</p>
+    <h2>Start with<br><em>one line</em></h2>
+    <div class="db-questions">
+      <p>Will the savings cover the cost?</p>
+      <p>Can we avoid missing more defects?</p>
+    </div>
   </div>
+  <p class="db-foot">Proposed pilot. Production line illustration.</p>
   <aside class="notes">
-    <p>We suggest starting with one production line first.</p>
-    <p>We can check if AI reduces false alarms and saves time and money without missing more defects.</p>
-    <p>If the results are good, we can use it on more production lines.</p>
-    <p class="cue">[hand back to A · Monkey]</p>
-    <p>Now, I’ll hand it back to Monkey to wrap up our presentation.</p>
+    <p class="cue">2:08–2:30 &nbsp; Pause between the two questions. Hand back to Monkey.</p>
+    <p>That’s why I’d start with one line.</p>
+    <p>Will the savings cover the cost? And can we do this without missing more defects?</p>
+    <p>If the answer is yes to both, we can try more lines.</p>
+    <p>Now, back to you, Monkey.</p>
+    <p class="src">Our recommendation for the pilot. D supplied the AI production line illustration.</p>
   </aside>
 </section>
 
@@ -549,7 +592,7 @@
 <p><b>S19</b>Wikipedia. <i>List of electronic component packaging types</i> — rectangular passive components (accessed 15 Dec 2026).</p>
 <p class="h">Images, demo &amp; tools</p>
 <p><b>IMG</b>3D renders, the line walkthrough and the inspection-screen board images: made for this presentation in Blender 4.0 — illustrative concept, not real equipment.</p>
-<p><b>IMG</b>Slides 16–18 and 20: images from D’s reference deck; origin to be confirmed by D. Slide 16 illustration is AI-generated. Slides 13, 14 and 19 use our own renders.</p>
+<p><b>IMG</b>Slides 13, 14 and 19 use our 3D renders. D supplied the AI illustrations of the inspector, camera, repair and factory line on slides 14, 17, 18 and 20.</p>
 <p><b>IMG</b>Slide 15 photo: © Siemens Digital Industries Software (S1) — classroom use only, not for public sharing.</p>
 <p><b>DEMO</b>Slide 11 is a scripted concept of an inspection screen: alarms and AI results are simulated on our rendered board, and no AI model runs in the talk. Kept outside the talk: a YOLO model our group trained on DeepPCB [S16] (bare-board copper defects; Ultralytics YOLO, AGPL-3.0; ONNX Runtime Web, MIT), in demo/model and yolo_demo_legacy.html.</p>
 <p><b>FONT</b>Barlow (slides; github.com/google/fonts); JetBrains Mono (inspection-screen readouts, station monitor in the 3D scene). SIL Open Font License 1.1.</p>

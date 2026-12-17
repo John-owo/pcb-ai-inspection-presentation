@@ -266,7 +266,7 @@
     <div data-state="4" class="res stop"><b>Board 02</b><p>AOI alarms: 6<br>AI: 4 areas need a person</p><em>To an inspector</em></div>
   </div>
   <div class="cx-frame"><div class="wstage">
-    <div class="wv"><img class="hold" alt="3D render of the inspection line"><img class="hold" alt=""></div>
+    <div class="wv"><video muted playsinline preload="auto"></video><img class="hold" alt="3D render of the inspection line"><img class="hold" alt=""></div>
     <svg class="wlines" viewBox="0 0 1920 1080" aria-hidden="true"></svg>
     <div class="wc" data-state="0" data-at="station" data-off="-420,-100"><b>AOI station</b></div>
     <div class="wc" data-state="0" data-at="boardA" data-off="170,150"><b>Board 01</b></div>
@@ -280,7 +280,7 @@
   <p class="cx-cap">Concept animation made in Blender for this talk, not real machine footage</p>
   <i data-step="1"></i><i data-step="2"></i><i data-step="3"></i><i data-step="4"></i>
   <aside class="notes">
-    <p class="cue">[3D walkthrough · each → changes the picture at once, no waiting · ← goes back one]</p>
+    <p class="cue">[3D walkthrough · each → moves the camera (about 3 s); the words change at once, so keep talking · → again skips the move · ← goes back one]</p>
     <p>Now, let me show you how our system works.</p>
     <p class="cue">[→ 1 · the camera]</p>
     <p>First, a camera takes a picture of the PCB.</p>
@@ -291,7 +291,7 @@
     <p class="cue">[→ 4 · board 02]</p>
     <p>Now, let’s take a closer look at the second PCB.</p>
     <p class="cue">[→ the inspection screen]</p>
-    <p class="src">Concept animation of the proposed pilot, rendered in Blender (animation/). Each step shows one still from that render.</p>
+    <p class="src">Concept animation of the proposed pilot, rendered in Blender (animation/). Each step plays a short, sped-up part of that render; every stop is also a still, used when the video cannot play.</p>
   </aside>
 </section>
 
@@ -314,7 +314,7 @@
   </aside>
 </section>
 
-<section class="slide paper cx walk" id="s-route" data-section="solution" data-speaker="C" data-title="Where each board goes" data-label="Solution" data-time="26" data-holds="4" data-stepmap="3">
+<section class="slide paper cx walk" id="s-route" data-section="solution" data-speaker="C" data-title="Where each board goes" data-label="Solution" data-time="26" data-holds="4" data-stepmap="3" data-auto="1">
   <p class="tag cx-tag">Back on the line</p>
   <h2 class="cx-h">Where each board goes</h2>
   <div class="cx-say all">
@@ -323,7 +323,7 @@
     <p class="cx-note">People still make the final decision.</p>
   </div>
   <div class="cx-frame"><div class="wstage">
-    <div class="wv"><img class="hold" alt="3D render: one board moves on, the other waits in the review tray"><img class="hold" alt=""></div>
+    <div class="wv"><video muted playsinline preload="auto"></video><img class="hold" alt="3D render: one board moves on, the other waits in the review tray"><img class="hold" alt=""></div>
     <svg class="wlines" viewBox="0 0 1920 1080" aria-hidden="true"></svg>
     <div class="wc go" data-state="0" data-at="anc_next" data-off="-60,-215"><b>Board 01</b></div>
     <div class="wc stop" data-state="0" data-at="anc_review" data-off="-300,190"><b>Board 02</b></div>
@@ -331,7 +331,7 @@
   <ol class="cx-steps"><li>Board arrives</li><li>Camera takes a picture</li><li>AI checks the alarms</li><li>Board moves on, or goes to a person</li></ol>
   <p class="cx-cap">Concept animation made in Blender for this talk, not real machine footage</p>
   <aside class="notes">
-    <p class="cue">[slide appears: both boards are already in place, no key needed]</p>
+    <p class="cue">[slide appears: the camera pulls back to both boards by itself, no key needed]</p>
     <p>The first PCB moves to the next stage.</p>
     <p>The second PCB is sent to a worker for further inspection.</p>
     <p>We still need workers to make the final decision.</p>

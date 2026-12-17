@@ -48,6 +48,8 @@ body.line #world .cx-frame, body.line #world .hx-board { outline: 2px solid rgba
 .wv img.hold { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; object-fit: cover; opacity: 0; transition: opacity .28s linear; }
 .wv img.hold.on { opacity: 1; }
 .wv img.hold:not([src]) { display: none; }   /* the second cross-fade layer, until first used */
+.wv video { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; object-fit: cover; opacity: 0; z-index: 1; background: #05080B; }
+.walk.playing .wv video { opacity: 1; }
 .wlines { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; z-index: 3; pointer-events: none; overflow: visible; }
 .wl { opacity: 0; transition: opacity .2s; }
 .wl.on { opacity: 1; }

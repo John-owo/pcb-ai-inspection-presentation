@@ -24,9 +24,9 @@
 | `O` | 全部投影片總覽（點選跳頁） |
 | `12` 再按 `G` | 跳到第 12 頁 |
 | `B` | 黑畫面 |
-| 3D 展示（10） | 按 4 次 `→`，每按一次立刻換下一張畫面（不用等動畫）；`←` 回上一張 |
+| 3D 展示（10） | 按 4 次 `→`，每按一次鏡頭在畫框裡移到下一站（約 3 秒），左邊文字立刻換，可以邊移邊講；移動中再按 `→` 直接到站；`←` 立刻回上一站 |
 | 檢測畫面（11） | 按 1 次 `→`，所有 AI 判斷結果一次出現 |
-| 板子去向（12） | 一進頁就是最後畫面，不用按 |
+| 板子去向（12） | 一進頁鏡頭自己拉遠（約 4 秒），不用按 |
 
 講者視窗需要允許彈出視窗；若被擋，瀏覽器網址列右側點「允許」。
 
@@ -41,7 +41,7 @@ presentation/                簡報原始碼（可直接開啟、可編輯）
   css/slides.css             各頁版面
   js/deck.js                 簡報引擎（換頁、builds、講者視窗、總覽、列印模式）
   css/partc.css              Part C（第 9–12 頁）：流程圖、3D 畫面卡片、檢測畫面卡片
-  js/walk.js                 3D 畫面卡片（第 10、12 頁；每按一次 → 淡入下一張靜態圖）
+  js/walk.js                 3D 畫面卡片（第 10、12 頁；每按一次 → 播一小段加速的運鏡，沒有影片時改用靜態圖）
   js/hmi.js                  檢測畫面概念 Demo（腳本化結果，明確標示為模擬）
   js/walk-data.js / hmi-data.js   由 animation/encode_walk.py、build_demo_assets.py 產生
   yolo_demo_legacy.html      舊的 YOLO 真模型 Demo（保留備詢，不在正式簡報內；js/demo.js、demo-data.js、vendor/ort/）
@@ -83,7 +83,7 @@ tools\.venv\Scripts\python.exe tools\timing.py
 ## 4. 技術決策（摘要）
 
 - **簡報框架：自建原生 HTML/CSS/JS，未採用 open-slide。** 已實測 open-slide v2.0.1：`npm run build` 產出的是 `/assets/…` 絕對路徑 + ES module 的 Vite 網站（1.4 MB bundle），無法用 file:// 直接開啟，且內建 Google Fonts 載入器；嵌入影片、互動 Demo 與 ONNX 推論也需額外驗證。原生實作可同時支援 file:// 與 localhost、完全離線、零建置步驟，並可完整控制影片與 Demo。
-- **3D：Blender 4.0.2 程序化建模 + EEVEE 算圖。** 簡報只用算圖的停點靜態圖，放在藍圖卡片的框裡：講者每按一次 → 立刻換下一張，標註用 HTML 疊在上面（可改字、不會糊）。2026-12-17 起不再播影片片段，講者不必等動畫。
+- **3D：Blender 4.0.2 程序化建模 + EEVEE 算圖。** 同一段乾淨算圖切成停點，放在藍圖卡片的畫框裡播：講者每按一次 → 播一小段加速的運鏡（約 3 秒）並停在下一站，旁邊的說明文字在按下時就換好，講者不必等鏡頭停下。標註用 HTML 疊在上面（可改字、不會糊）；每個停點也有靜態圖，影片放不了時照樣能講。
 - **Demo：檢測軟體概念展示（2026-12-16 改版）。** 這是英文課的商業提案，重點是方案本身：AI 輔助既有 AOI、複核每個 AOI 警報、減少誤報與人工複檢，人員與最終 QA 關卡不變。檢測畫面用的是 3D 產線上同一片板子（缺件 R4、偏移 C22、U1 錫橋），結果是腳本化的，畫面標題列與狀態列都明確標示「Concept demo · simulated results」「No AI model is running here」。
 - **舊的真模型保留備詢：** YOLO11n 以 DeepPCB 訓練（裸板銅箔瑕疵，與組裝瑕疵不同），mAP50 0.960；在 `presentation/yolo_demo_legacy.html` 仍可即時推論，但不在正式簡報內。詳見 `demo/model/MODEL_CARD.md`。
 - **Design system v2「QA report」：** 工程品質報告風格；顏色只來自工廠三色燈（綠＝通過、琥珀＝待複檢、紅＝缺陷）；字體 **Barlow**（工業標示風格 grotesk，OFL，自 google/fonts 官方 GitHub 下載，本機 TTF）。見 `docs/design-system.md`。

@@ -79,7 +79,7 @@ In the deck these notes are visible only in the presenter window (press **P**).
 
 
 ## 10. How it works on the line — 3D walkthrough — Speaker C (~0:36)
-- *[3D walkthrough · each → changes the picture at once, no waiting · ← goes back one]*
+- *[3D walkthrough · each → moves the camera (about 3 s); the words change at once, so keep talking · → again skips the move · ← goes back one]*
 
 > Now, let me show you how our system works.
 
@@ -101,7 +101,7 @@ In the deck these notes are visible only in the presenter window (press **P**).
 
 - *[→ the inspection screen]*
 
-- Concept animation of the proposed pilot, rendered in Blender (animation/). Each step shows one still from that render.
+- Concept animation of the proposed pilot, rendered in Blender (animation/). Each step plays a short, sped-up part of that render; every stop is also a still, used when the video cannot play.
 
 
 ## 11. Inspection screen — concept demo — Speaker C (~0:33)
@@ -121,7 +121,7 @@ In the deck these notes are visible only in the presenter window (press **P**).
 
 
 ## 12. Where each board goes — Speaker C (~0:26)
-- *[slide appears: both boards are already in place, no key needed]*
+- *[slide appears: the camera pulls back to both boards by itself, no key needed]*
 
 > The first PCB moves to the next stage.
 

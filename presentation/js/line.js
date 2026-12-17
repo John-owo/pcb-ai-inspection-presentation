@@ -121,7 +121,7 @@
   window.Line = {
     travel(s, onArrive) {
       target = s; from = camX; to = ST[s]; aFrom = anchor.slice(); aTo = FREE.has(s) ? ANCHOR_FREE : ANCHOR_CARD;
-      t0 = performance.now(); dur = Math.min(3000, 900 + Math.abs(to - from) * 85); cb = onArrive;
+      t0 = performance.now(); dur = Math.min(1600, 600 + Math.abs(to - from) * 45); cb = onArrive;
       if (Math.abs(to - from) < .01 && Math.abs(aTo[0] - anchor[0]) < 1) { dur = 0; cb = null; onArrive && onArrive(); }
     },
     jump(s) { target = s; camX = from = to = ST[s]; dur = 0; cb = null; anchor = (FREE.has(s) ? ANCHOR_FREE : ANCHOR_CARD).slice(); apply(); },

@@ -104,7 +104,7 @@
     if (window.Line && !FREE.has(slides[i].id)) {
       const [sx, sy] = Line.screenPoint(st), full = FULL.has(slides[i].id);
       world.style.setProperty('--ox', (sx - (full ? 0 : CARD.x)) + 'px'); world.style.setProperty('--oy', (sy - (full ? 0 : CARD.y)) + 'px');
-      if (tpath && !full) { tpath.setAttribute('d', `M${sx.toFixed(0)},${sy.toFixed(0)} C${(sx + 120).toFixed(0)},${(sy - 80).toFixed(0)} ${CARD.x - 60},${CARD.y + 120} ${CARD.x},${CARD.y + 160}`); later(() => tether.classList.add('on'), 380); }
+      if (tpath && !full) { tpath.setAttribute('d', `M${sx.toFixed(0)},${sy.toFixed(0)} C${(sx + 120).toFixed(0)},${(sy - 80).toFixed(0)} ${CARD.x - 60},${CARD.y + 120} ${CARD.x},${CARD.y + 160}`); later(() => tether.classList.add('on'), 280); }
     }
     world.classList.remove('out', 'sheet-out', 'sheet-in'); void world.offsetWidth; world.classList.add('in');
   }
@@ -113,7 +113,7 @@
     document.body.classList.remove('carded');
     if (!world.classList.contains('in')) { done(); return; }
     world.classList.remove('in', 'sheet-out', 'sheet-in'); world.classList.add('out');
-    later(() => { world.classList.remove('out'); slides.forEach(el => el.classList.remove('active')); done(); }, 330);
+    later(() => { world.classList.remove('out'); slides.forEach(el => el.classList.remove('active')); done(); }, 250);
   }
   function lineGo(i, prev, instant) {
     lt.forEach(clearTimeout); lt = [];

@@ -125,3 +125,6 @@ body.line #world .db :is(.db-spot img, .db-joint img, .db-monitor img, .db-pair 
 
 body.print #world .db *, body.print #world .db *::before { animation: none !important; }
 @media (prefers-reduced-motion: reduce) { #world .db *, #world .db *::before { animation: none !important; } }
+
+/* Show every item the moment the slide appears: no staggered reveals. */
+#world .db *, #world .db *::before { animation: none !important; }

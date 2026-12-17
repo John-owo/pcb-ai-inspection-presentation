@@ -9,37 +9,37 @@ Re-run after any script change: `tools/.venv/Scripts/python.exe tools/timing.py`
 | 1 | A | Opening — a tiny defect | 14 | 4 | 0:11 | 0:11 | 0:10–0:12 | pause for the image |
 | 2 | A | One tiny defect, real consequences | 41 | 2 | 0:22 | 0:32 | 0:20–0:24 | click to reveal consequences |
 | 3 | A | Background — smaller, more complex boards | 66 | 1 | 0:33 | 1:05 | 0:29–0:37 | click / breath |
-| 4 | A | Objective & overview | 51 | 1 | 0:25 | 1:31 | 0:23–0:29 | click / breath |
+| 4 | A | Objective & overview | 50 | 1 | 0:25 | 1:30 | 0:22–0:28 | click / breath |
 | 5 | B | Current inspection process | 39 | 1 | 0:20 | 1:50 | 0:18–0:22 | click / breath |
 | 6 | B | Why AOI gives false alarms | 40 | 1 | 0:20 | 2:10 | 0:18–0:23 | click / breath |
 | 7 | B | The cost of repeated checks | 68 | 1 | 0:34 | 2:44 | 0:30–0:38 | click / breath |
 | 8 | B | When defects escape | 73 | 2 | 0:37 | 3:21 | 0:33–0:42 | click to reveal question |
-| 9 | C | Our solution — keep the AOI, add an AI double-check | 60 | 2 | 0:31 | 3:52 | 0:28–0:35 | click to show the two routes |
-| 10 | C | How it works on the line — 3D walkthrough | 58 | 10 | 0:38 | 4:30 | 0:35–0:42 | three short clips on clicks (~15 s of motion, mostly spoken over) |
-| 11 | C | Inspection screen — concept demo | 90 | 8 | 0:51 | 5:21 | 0:47–0:57 | AI review animation (~3 s) + clicks |
-| 12 | C | Where each board goes | 59 | 6 | 0:34 | 5:55 | 0:31–0:38 | camera pulls back on entry (~9 s, spoken over) |
-| 13 | D | Four checks instead of six | 30 | 3 | 0:17 | 6:12 | 0:16–0:19 | timed by D (PR #1), pauses included |
-| 14 | D | Time for the harder calls | 24 | 3 | 0:15 | 6:27 | 0:13–0:16 | timed by D (PR #1), pauses included |
-| 15 | D | Manual review time at Siemens | 32 | 5 | 0:20 | 6:47 | 0:19–0:22 | timed by D (PR #1), pauses included |
-| 16 | D | Savings and payback | 29 | 3 | 0:17 | 7:04 | 0:15–0:19 | timed by D (PR #1), pauses included |
-| 17 | D | What would it cost us? | 33 | 5 | 0:21 | 7:25 | 0:19–0:23 | timed by D (PR #1), pauses included |
-| 18 | D | Which savings can we count? | 30 | 4 | 0:18 | 7:43 | 0:17–0:20 | timed by D (PR #1), pauses included |
-| 19 | D | When the light changes | 32 | 5 | 0:20 | 8:03 | 0:19–0:22 | timed by D (PR #1), pauses included |
-| 20 | D | A trial on one line | 39 | 3 | 0:22 | 8:25 | 0:20–0:24 | timed by D (PR #1), pauses included |
-| 21 | A | To conclude — summary | 80 | 1 | 0:39 | 9:05 | 0:35–0:45 | click / breath |
-| 22 | A | Action request — one-line trial | 47 | 1 | 0:24 | 9:28 | 0:21–0:27 | click / breath |
-| 23 | A | Thank you / Q&A | 14 | 1 | 0:08 | 9:36 | 0:07–0:09 | click / breath |
+| 9 | C | Our solution — keep the AOI, add an AI double-check | 32 | 2 | 0:17 | 3:38 | 0:16–0:19 | click to show the two routes |
+| 10 | C | How it works on the line — 3D walkthrough | 54 | 10 | 0:36 | 4:14 | 0:33–0:39 | three short clips on clicks (~15 s of motion, mostly spoken over) |
+| 11 | C | Inspection screen — concept demo | 53 | 8 | 0:33 | 4:47 | 0:31–0:37 | AI review animation (~3 s) + clicks |
+| 12 | C | Where each board goes | 42 | 6 | 0:26 | 5:14 | 0:24–0:29 | camera pulls back on entry (~9 s, spoken over) |
+| 13 | D | Four checks instead of six | 30 | 3 | 0:17 | 5:31 | 0:16–0:19 | timed by D (PR #1), pauses included |
+| 14 | D | Time for the harder calls | 24 | 3 | 0:15 | 5:46 | 0:13–0:16 | timed by D (PR #1), pauses included |
+| 15 | D | Manual review time at Siemens | 32 | 5 | 0:20 | 6:06 | 0:19–0:22 | timed by D (PR #1), pauses included |
+| 16 | D | Savings and payback | 29 | 3 | 0:17 | 6:23 | 0:15–0:19 | timed by D (PR #1), pauses included |
+| 17 | D | What would it cost us? | 33 | 5 | 0:21 | 6:44 | 0:19–0:23 | timed by D (PR #1), pauses included |
+| 18 | D | Which savings can we count? | 30 | 4 | 0:18 | 7:02 | 0:17–0:20 | timed by D (PR #1), pauses included |
+| 19 | D | When the light changes | 32 | 5 | 0:20 | 7:22 | 0:19–0:22 | timed by D (PR #1), pauses included |
+| 20 | D | A trial on one line | 39 | 3 | 0:22 | 7:44 | 0:20–0:24 | timed by D (PR #1), pauses included |
+| 21 | A | To conclude — summary | 80 | 1 | 0:39 | 8:23 | 0:35–0:45 | click / breath |
+| 22 | A | Action request — small-scale trial | 35 | 1 | 0:18 | 8:41 | 0:16–0:20 | click / breath |
+| 23 | A | Thank you / Q&A | 11 | 1 | 0:06 | 8:47 | 0:06–0:07 | click / breath |
 
 ## Per speaker
 
 | Speaker part | Words | Estimate | Range | Target (handoff) |
 |---|---|---|---|---|
-| A opening | 172 | 1:31 | 1:22–1:42 | 1:15 |
+| A opening | 171 | 1:30 | 1:21–1:41 | 1:15 |
 | B problem | 220 | 1:51 | 1:39–2:05 | 2:20 |
-| C solution (incl. 3D walkthrough + screen demo) | 267 | 2:34 | 2:20–2:52 | 2:30 |
+| C solution (incl. 3D walkthrough + screen demo) | 181 | 1:53 | 1:44–2:05 | 2:30 |
 | D benefits | 249 | 2:30 | 2:18–2:47 | 2:30 |
-| A closing + thanks | 141 | 1:11 | 1:03–1:20 | 1:00 |
-| **Total** | 1049 | **9:36** | 8:43–10:45 | 10:00 (incl. 0:20 buffer) |
+| A closing + thanks | 126 | 1:03 | 0:57–1:12 | 1:00 |
+| **Total** | 947 | **8:47** | 7:59–9:50 | 10:00 (incl. 0:20 buffer) |
 
-Estimated total 9:36 vs. 10:00 target → buffer 0:24.
-Scripts of A and B are the group drafts, unchanged. Part C was rewritten by its speaker (John) on 2026-12-16 for the staged demo. Part D was rewritten by its speaker, D, on 2026-12-16 (PR #1); D's own per-slide times are kept, so its estimate is the planned time, with the word-count range beside it. Time real rehearsals with the presenter view timer (P) and update this sheet.
+Estimated total 8:47 vs. 10:00 target → buffer 1:13.
+Scripts of A and B are the group drafts, unchanged. Part C was rewritten by its speaker (John) on 2026-12-16, and his own script was put in on 2026-12-17 with slides 10-12 as cards. Part D was rewritten by its speaker, D, on 2026-12-16 (PR #1); D's own per-slide times are kept, so its estimate is the planned time, with the word-count range beside it. Time real rehearsals with the presenter view timer (P) and update this sheet.

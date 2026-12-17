@@ -24,8 +24,9 @@
 | `O` | 全部投影片總覽（點選跳頁） |
 | `12` 再按 `G` | 跳到第 12 頁 |
 | `B` | 黑畫面 |
-| 3D 展示（10、12） | `→` 播到下一個停點並停住；播放中再按 `→` 直接跳到停點；`←` 立刻回上一個停點 |
-| 檢測畫面（11） | `→` 下一步；`1`–`6` 放大到該警報（或直接點），`0`／Fit 看整片板子；點佇列的 Board 01 可看直接放行的那片 |
+| 3D 展示（10） | 按 4 次 `→`，每按一次立刻換下一張畫面（不用等動畫）；`←` 回上一張 |
+| 檢測畫面（11） | 按 1 次 `→`，所有 AI 判斷結果一次出現 |
+| 板子去向（12） | 一進頁就是最後畫面，不用按 |
 
 講者視窗需要允許彈出視窗；若被擋，瀏覽器網址列右側點「允許」。
 
@@ -39,8 +40,8 @@ presentation/                簡報原始碼（可直接開啟、可編輯）
   css/deck.css               design system（tokens、字體、元件）
   css/slides.css             各頁版面
   js/deck.js                 簡報引擎（換頁、builds、講者視窗、總覽、列印模式）
-  css/partc.css              Part C（第 9–12 頁）：流程圖、3D 停點標註、檢測畫面
-  js/walk.js                 3D 分段展示（按一次播一段、停在停點，沒有影片時改用靜態圖）
+  css/partc.css              Part C（第 9–12 頁）：流程圖、3D 畫面卡片、檢測畫面卡片
+  js/walk.js                 3D 畫面卡片（第 10、12 頁；每按一次 → 淡入下一張靜態圖）
   js/hmi.js                  檢測畫面概念 Demo（腳本化結果，明確標示為模擬）
   js/walk-data.js / hmi-data.js   由 animation/encode_walk.py、build_demo_assets.py 產生
   yolo_demo_legacy.html      舊的 YOLO 真模型 Demo（保留備詢，不在正式簡報內；js/demo.js、demo-data.js、vendor/ort/）
@@ -82,7 +83,7 @@ tools\.venv\Scripts\python.exe tools\timing.py
 ## 4. 技術決策（摘要）
 
 - **簡報框架：自建原生 HTML/CSS/JS，未採用 open-slide。** 已實測 open-slide v2.0.1：`npm run build` 產出的是 `/assets/…` 絕對路徑 + ES module 的 Vite 網站（1.4 MB bundle），無法用 file:// 直接開啟，且內建 Google Fonts 載入器；嵌入影片、互動 Demo 與 ONNX 推論也需額外驗證。原生實作可同時支援 file:// 與 localhost、完全離線、零建置步驟，並可完整控制影片與 Demo。
-- **3D：Blender 4.0.2 程序化建模 + EEVEE 算圖。** 簡報不再播一整段影片，而是把同一段乾淨算圖切成停點：講者每按一次 → 播一小段、停在下一個停點，標註用 HTML 疊在上面（可改字、不會糊）。每個停點也有靜態圖，影片放不了時照樣能講。
+- **3D：Blender 4.0.2 程序化建模 + EEVEE 算圖。** 簡報只用算圖的停點靜態圖，放在藍圖卡片的框裡：講者每按一次 → 立刻換下一張，標註用 HTML 疊在上面（可改字、不會糊）。2026-12-17 起不再播影片片段，講者不必等動畫。
 - **Demo：檢測軟體概念展示（2026-12-16 改版）。** 這是英文課的商業提案，重點是方案本身：AI 輔助既有 AOI、複核每個 AOI 警報、減少誤報與人工複檢，人員與最終 QA 關卡不變。檢測畫面用的是 3D 產線上同一片板子（缺件 R4、偏移 C22、U1 錫橋），結果是腳本化的，畫面標題列與狀態列都明確標示「Concept demo · simulated results」「No AI model is running here」。
 - **舊的真模型保留備詢：** YOLO11n 以 DeepPCB 訓練（裸板銅箔瑕疵，與組裝瑕疵不同），mAP50 0.960；在 `presentation/yolo_demo_legacy.html` 仍可即時推論，但不在正式簡報內。詳見 `demo/model/MODEL_CARD.md`。
 - **Design system v2「QA report」：** 工程品質報告風格；顏色只來自工廠三色燈（綠＝通過、琥珀＝待複檢、紅＝缺陷）；字體 **Barlow**（工業標示風格 grotesk，OFL，自 google/fonts 官方 GitHub 下載，本機 TTF）。見 `docs/design-system.md`。
@@ -98,11 +99,11 @@ tools\.venv\Scripts\python.exe tools\timing.py
 整份簡報是一條以工程藍圖畫成的流水線（等角插畫、深藍格線底、白色線稿），輸送帶上的板子一直在流動：
 - 起點顯示標題；按 →，鏡頭沿線開到下一站停下，該站機台**彈出簡報卡**（黃色虛線連回機台）。
 - 同一站內再按 → 只換卡片內容；講完該站，卡片收回機台，鏡頭開往下一站。
-- 站點：起點（標題）→ 1 進料（A 開場 2–4）→ 2 AOI 檢查（B 問題 5–8）→ 3 AI 複核站（C 解決方案 9–12：第 9 頁是卡片，第 10–12 頁從站點放大成全螢幕的 3D 展示與檢測畫面）→ 4 人工複檢（D 效益 13–20）→ 5 品管關卡（A 結論 21–22）→ 終點出貨（Thank you）。
+- 站點：起點（標題）→ 1 進料（A 開場 2–4）→ 2 AOI 檢查（B 問題 5–8）→ 3 AI 複核站（C 解決方案 9–12，四頁都是卡片：流程圖、3D 畫面、檢測畫面、板子去向）→ 4 人工複檢（D 效益 13–20）→ 5 品管關卡（A 結論 21–22）→ 終點出貨（Thank you）。
 - 每張簡報卡畫成一張藍圖圖紙：格線底、雙線圖框、上緣刻度，底部是圖紙的「標題欄」（站名、頁名、講者、第幾張）；卡片打開時，場景裡的站名牌會淡出，改由標題欄顯示。
 - 換頁：同一站內是舊頁滑出、新頁滑入各一次（2026-12-16 修正原本會閃兩下的問題）。
-- 底部黃色進度點顯示目前在第幾站（全螢幕的第 10–12 頁會隱藏）。3D 展示與檢測畫面都只用 → 操作。
+- 底部黃色進度點顯示目前在第幾站。3D 畫面與檢測畫面都只用 → 操作。
 - 程式：`presentation/js/line.js`（藍圖場景與鏡頭）、`presentation/css/line.css`、`presentation/css/dark.css`（卡片內深色配色）、`presentation/js/deck.js`（站點對應 `STATION_OF`）。
-- 簡報卡是投影片的 80%，文字會比全螢幕小一點；若教室投影太小，網址加 `?classic` 回到一般全螢幕投影片。PDF 備份與講者視窗一律是一般白底投影片。
+- 簡報卡是投影片的 80%，文字會比全螢幕小一點；若教室投影太小，網址加 `?classic` 回到一般全螢幕投影片。PDF 備份是產線藍圖樣式（`tools/shoot.py output/deck --line`）；講者視窗是一般白底投影片。
 - 實際播放預覽：`output/line_preview.mp4`（1 分 04 秒）；各站截圖在 `output/line_stills/`。
 - 早先的方向 Demo 在 `output/prototype/`。

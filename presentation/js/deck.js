@@ -68,7 +68,7 @@
     's-solution': 3, 's-walk': 3, 's-hmi': 3, 's-route': 3, 's-d1': 4, 's-d2': 4, 's-d3': 4, 's-d4': 4, 's-d5': 4, 's-d6': 4, 's-d7': 4, 's-d8': 4,
     's-conclude': 5, 's-action': 5, 's-thanks': 6, 's-refs': 6 };
   const FREE = new Set(['s-title', 's-thanks']);           // shown on the scene itself, no card
-  const FULL = new Set(['s-walk', 's-hmi', 's-route']);    // full-screen views that zoom out of the station (3D, screen)
+  const FULL = new Set([]);    // full-screen views (none since Part C became cards; kept for the line engine)
   const kind = i => FREE.has(slides[i].id) ? 'free' : FULL.has(slides[i].id) ? 'full' : 'card';
   const CARD = { x: 178, y: 23 };   // keep in step with body.line #world in line.css
   const STATION_NAME = ['Start of the line', 'Station 1 · Incoming boards', 'Station 2 · AOI check', 'Station 3 · AI double-check',

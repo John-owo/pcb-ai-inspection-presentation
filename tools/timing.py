@@ -71,7 +71,7 @@ for name, sp, sect, tgt in parts:
     out.append(f'| {name} | {w} | {fmt(t)} | {fmt(a)}–{fmt(b)} | {tgt} |')
 out.append(f'| **Total** | {sum(r["words"] for r in core)} | **{fmt(tot)}** | {fmt(lo)}–{fmt(hi)} | 10:00 (incl. 0:20 buffer) |')
 out += ['', f'Estimated total {fmt(tot)} vs. 10:00 target → buffer {fmt(600 - tot) if tot < 600 else "-" + fmt(tot - 600)}.',
-        'Scripts of A and B are the group drafts, unchanged. Part C was rewritten by its speaker (John) on 2026-12-16 for the staged demo. Part D was rewritten by its speaker, D, on 2026-12-16 (PR #1); D\'s own per-slide times are kept, so its estimate is the planned time, with the word-count range beside it. Time real rehearsals with the presenter view timer (P) and update this sheet.', '']
+        'Scripts of A and B are the group drafts, unchanged. Part C was rewritten by its speaker (John) on 2026-12-16, and his own script was put in on 2026-12-17 with slides 10-12 as cards. Part D was rewritten by its speaker, D, on 2026-12-16 (PR #1); D\'s own per-slide times are kept, so its estimate is the planned time, with the word-count range beside it. Time real rehearsals with the presenter view timer (P) and update this sheet.', '']
 (root / 'docs' / 'rehearsal_run_sheet.md').write_text('\n'.join(out), encoding='utf-8')
 print('\n'.join(out[-12:]))
 

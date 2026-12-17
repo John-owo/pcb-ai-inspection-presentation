@@ -209,7 +209,7 @@
      Rewritten 2026-12-16 with the owner: the solution is an AI double-check that ASSISTS the
      existing AOI (fewer false alarms, less manual re-checking); inspectors and the QA gate stay.
      3D walkthrough = staged clips (js/walk.js), inspection screen = scripted concept (js/hmi.js). -->
-<section class="slide paper" id="s-solution" data-section="solution" data-speaker="C" data-title="Our solution — keep the AOI, add an AI double-check" data-label="Solution" data-time="31">
+<section class="slide paper" id="s-solution" data-section="solution" data-speaker="C" data-title="Our solution — keep the AOI, add an AI double-check" data-label="Solution" data-time="17">
   <p class="tag sol-tag">Our proposal</p>
   <h2 class="solhead">Keep the AOI. Add an AI <span class="nw">double-check.</span></h2>
   <svg class="solflow" viewBox="0 0 1680 520" aria-label="Proposed flow: AOI, then an AI double-check, then back to the line or to an inspector">
@@ -248,98 +248,95 @@
   </div>
   <aside class="notes">
     <p class="cue">[C · John] [slide appears]</p>
-    <p>To solve these problems, we don’t replace our AOI. We add an AI double-check right after it.</p>
-    <p>The AI learns from pictures of our own boards.</p>
-    <p>When the AOI flags a board, the AI looks at the same picture again. False alarms go back to the line. Real defects, or anything the AI isn’t sure about, go to a person.</p>
+    <p>To solve these problems, we propose adding AI to our existing AOI system.</p>
+    <p>When AOI finds a possible defect, AI checks it again.</p>
+    <p>This can help reduce false alarms and save time.</p>
     <p class="cue">[→ the line walkthrough]</p>
   </aside>
 </section>
 
-<section class="slide night walk" id="s-walk" data-section="solution" data-speaker="C" data-title="How it works on the line — 3D walkthrough" data-foot="none" data-time="38" data-holds="0,1,2,3">
-  <div class="wv"><video muted playsinline preload="auto"></video><img class="hold" alt="3D render of the inspection line"></div>
-  <svg class="wlines" viewBox="0 0 1920 1080" aria-hidden="true"></svg>
-  <div class="wc" data-hold="0" data-at="station" data-off="-560,-120"><b>AOI station</b><span>already on our line</span></div>
-  <div class="wc" data-hold="0" data-at="boardA" data-off="170,150"><b>Board 01</b></div>
-  <div class="wc" data-hold="0" data-at="boardB" data-off="150,150"><b>Board 02</b></div>
-  <div class="wc" data-hold="1" data-at="anc_camera" data-off="260,-60"><b>Camera and ring light</b><span>take a picture of every board</span></div>
-  <div class="wc" data-hold="1" data-at="boardA" data-off="420,130"><b>The AOI checks the picture</b><span>and raises an alarm for anything unusual</span></div>
-  <div class="wc res go" data-hold="2" data-at="screen" data-off="560,-10"><b>Board 01</b><span>AOI alarms: 2</span><span>AI: both are false alarms</span><em>Back to the line</em></div>
-  <div class="wc res stop" data-hold="3" data-at="screen" data-off="560,-10"><b>Board 02</b><span>AOI alarms: 6</span><span>AI: 4 areas need a person</span><em>To an inspector</em></div>
-  <i data-step="1"></i><i data-step="2"></i><i data-step="3"></i>
-  <ol class="wsteps"><li>Board arrives</li><li>AOI takes a picture</li><li>AI double-checks</li><li>Board moves on, or goes to a person</li></ol>
-  <p class="wcap">Concept animation made in Blender for this talk, not real machine footage</p>
-  <div class="wprint"></div>
+<section class="slide paper cx walk" id="s-walk" data-section="solution" data-speaker="C" data-title="How it works on the line — 3D walkthrough" data-label="Solution" data-time="36" data-holds="0,1,2,2,3" data-stepmap="0,1,2,3,3">
+  <p class="tag cx-tag">Concept animation</p>
+  <h2 class="cx-h">How it works on the line</h2>
+  <div class="cx-say">
+    <div data-state="0"><b>Boards arrive</b><p>Board 01 and Board 02 move toward the AOI station.</p></div>
+    <div data-state="1"><b>A camera takes a picture</b><p>The AOI camera photographs every board.</p></div>
+    <div data-state="2"><b>The AI checks the AOI alarms</b><p>Every alarm the AOI raised gets a second look.</p></div>
+    <div data-state="3" class="res go"><b>Board 01</b><p>AOI alarms: 2<br>AI: both are false alarms</p><em>Back to the line</em></div>
+    <div data-state="4" class="res stop"><b>Board 02</b><p>AOI alarms: 6<br>AI: 4 areas need a person</p><em>To an inspector</em></div>
+  </div>
+  <div class="cx-frame"><div class="wstage">
+    <div class="wv"><img class="hold" alt="3D render of the inspection line"><img class="hold" alt=""></div>
+    <svg class="wlines" viewBox="0 0 1920 1080" aria-hidden="true"></svg>
+    <div class="wc" data-state="0" data-at="station" data-off="-420,-100"><b>AOI station</b></div>
+    <div class="wc" data-state="0" data-at="boardA" data-off="170,150"><b>Board 01</b></div>
+    <div class="wc" data-state="0" data-at="boardB" data-off="150,150"><b>Board 02</b></div>
+    <div class="wc" data-state="1" data-at="anc_camera" data-off="260,-60"><b>Camera</b></div>
+    <div class="wc" data-state="2" data-at="screen" data-off="420,-10"><b>Station screen</b></div>
+    <div class="wc go" data-state="3" data-at="screen" data-off="420,-10"><b>Board 01</b></div>
+    <div class="wc stop" data-state="4" data-at="screen" data-off="420,-10"><b>Board 02</b></div>
+  </div></div>
+  <ol class="cx-steps"><li>Board arrives</li><li>Camera takes a picture</li><li>AI checks the alarms</li><li>Board moves on, or goes to a person</li></ol>
+  <p class="cx-cap">Concept animation made in Blender for this talk, not real machine footage</p>
+  <i data-step="1"></i><i data-step="2"></i><i data-step="3"></i><i data-step="4"></i>
   <aside class="notes">
-    <p class="cue">[3D walkthrough · → plays to the next stop (press → again to skip ahead) · ← jumps back one stop]</p>
-    <p>Let me show you how it works on the line.</p>
-    <p class="cue">[→ boards move into the AOI station]</p>
-    <p>Every board goes through the AOI station, and the camera takes a picture.</p>
-    <p class="cue">[→ the station screen, board 01]</p>
-    <p>Then the AI checks every AOI alarm. This board had two alarms, and both are false alarms. So it goes straight back to the line.</p>
-    <p class="cue">[→ board 02]</p>
-    <p>The next board is different. Let’s look at the screen.</p>
-    <p class="src">Concept animation of the proposed pilot, rendered in Blender (animation/). Offline fallback: each stop is also a still image, so the slide works even if the video cannot play.</p>
+    <p class="cue">[3D walkthrough · each → changes the picture at once, no waiting · ← goes back one]</p>
+    <p>Now, let me show you how our system works.</p>
+    <p class="cue">[→ 1 · the camera]</p>
+    <p>First, a camera takes a picture of the PCB.</p>
+    <p class="cue">[→ 2 · the AI checks the AOI alarms]</p>
+    <p>Then, AI checks the alarms from AOI.</p>
+    <p class="cue">[→ 3 · board 01 result]</p>
+    <p>The first PCB has two alarms, but both are false alarms. So, it can move to the next stage.</p>
+    <p class="cue">[→ 4 · board 02]</p>
+    <p>Now, let’s take a closer look at the second PCB.</p>
+    <p class="cue">[→ the inspection screen]</p>
+    <p class="src">Concept animation of the proposed pilot, rendered in Blender (animation/). Each step shows one still from that render.</p>
   </aside>
 </section>
 
-<section class="slide night" id="s-hmi" data-section="solution" data-speaker="C" data-title="Inspection screen — concept demo" data-foot="none" data-time="51">
-  <img class="hmi-bg" src="media/walk/hold_3.jpg" alt="">
-  <div class="hmi">
-    <header class="h-top">
-      <span class="h-logo"></span><b class="h-app">AOI Review Station</b><span class="h-mod">AI double-check</span>
-      <span class="h-line">Line 1 · pilot</span>
-      <span class="h-concept">Concept demo · simulated results</span>
-      <span class="h-clock" id="hmi-clock">--:--</span>
-    </header>
-    <nav class="h-tabs"><span class="on">Review</span><span>History</span><span>Settings</span>
-      <span class="h-meta">Recipe CTRL-BRD rev C · Lot 1216 · Top camera</span></nav>
-    <aside class="h-left">
-      <p class="h-lab">Board queue</p>
-      <ul class="h-queue" id="hmi-queue"></ul>
-      <p class="h-lab">This shift <small>(simulated)</small></p>
-      <dl class="h-count" id="hmi-count"></dl>
-    </aside>
-    <main class="h-view">
-      <div class="h-vbar"><b id="hmi-title">Board 02 · top camera</b>
-        <span class="h-layers"><span class="lay aoi">AOI alarms</span><span class="lay ai">AI results</span><button type="button" class="h-fit" id="hmi-fit">Fit</button></span></div>
-      <div class="h-stage" id="hmi-stage"><div class="h-pan" id="hmi-pan"><img id="hmi-img" alt="Top-camera image of board 02"><div class="h-boxes" id="hmi-boxes"></div><div class="h-scan" id="hmi-scan"></div></div></div>
-      <div class="h-strip" id="hmi-strip"></div>
-    </main>
-    <div class="h-right">
-      <p class="h-lab">AOI alarms <span id="hmi-n"></span></p>
-      <ol class="h-list" id="hmi-list"></ol>
-      <div class="h-route" id="hmi-route"><p class="h-lab">Route board</p><span class="r go">Back to the line</span><span class="r stop">To an inspector</span></div>
-    </div>
-    <footer class="h-status"><span class="h-msg" id="hmi-msg"></span><span class="h-links"><i></i>AOI link <i></i>AI service</span>
-      <span class="h-fine">Scripted concept on our 3D-rendered board. No AI model is running here.</span></footer>
-  </div>
-  <i data-step="1"></i><i data-step="2"></i><i data-step="3"></i>
+<section class="slide paper cx" id="s-hmi" data-section="solution" data-speaker="C" data-title="Inspection screen — concept demo" data-label="Solution" data-time="33">
+  <p class="tag cx-tag">Concept demo · simulated results</p>
+  <h2 class="cx-h wide">The AI checks each AOI alarm</h2>
+  <div class="hx-board"><img id="hmi-img" alt="Top-camera image of board 02"><div class="hx-boxes" id="hmi-boxes"></div></div>
+  <ol class="hx-list" id="hmi-list"></ol>
+  <p class="hx-sum" id="hmi-sum"></p>
+  <p class="hx-fine">Scripted concept on our 3D-rendered board. No AI model is running here.</p>
+  <i data-step="1"></i>
   <aside class="notes">
-    <p class="cue">[inspection screen · → next step · keys 1–6 zoom to an alarm, 0 fits the board · click Board 01 in the queue to show it]</p>
-    <p>This is a concept of the review screen. The results are simulated, not a live AI. The AOI flagged six areas on this board.</p>
-    <p class="cue">[→ the AI checks each alarm]</p>
-    <p>The AI checks them one by one. Two are false alarms, like this reflection on a metal part, so they’re cleared.</p>
-    <p class="cue">[→ evidence pictures]</p>
-    <p>Three are real defects: a missing part, a shifted part, and a solder bridge. And for one area, the AI isn’t sure.</p>
-    <p class="cue">[→ route the board]</p>
-    <p>So the inspector checks four areas instead of six, with the pictures ready. Every decision is saved, so we can measure the pilot.</p>
+    <p class="cue">[inspection screen · board 02 with six AOI alarms]</p>
+    <p>This is a simulation of our AI inspection system. As you can see, AOI has found six possible defects.</p>
+    <p class="cue">[→ all AI results appear at once]</p>
+    <p>After the AI check, two are false alarms, three are real defects, and one needs further inspection.</p>
+    <p>So, workers only need to check four areas instead of six. This helps reduce unnecessary manual work.</p>
+    <p class="cue">[→ back on the line]</p>
     <p class="src">Scripted concept demo (animation/demo_flags.py); board images rendered in Blender from the same 3D board as the walkthrough. Not model output. If asked: our group also trained a YOLO model on DeepPCB (bare-board defects); it is kept in demo/model and presentation/yolo_demo_legacy.html, outside the talk.</p>
   </aside>
 </section>
 
-<section class="slide night walk" id="s-route" data-section="solution" data-speaker="C" data-title="Where each board goes" data-foot="none" data-time="34" data-holds="3,4" data-auto="1">
-  <div class="wv"><video muted playsinline preload="auto"></video><img class="hold" alt="3D render: one board passes the QA gate, the other waits in the review tray"></div>
-  <svg class="wlines" viewBox="0 0 1920 1080" aria-hidden="true"></svg>
-  <div class="wc go" data-hold="4" data-at="anc_next" data-off="40,-215"><b>Board 01</b><span>moves on to the next stage</span></div>
-  <div class="wc stop" data-hold="4" data-at="anc_review" data-off="-300,190"><b>Board 02</b><span>review area: a person makes the final call</span></div>
-  <div class="wc" data-hold="4" data-at="anc_qagate" data-off="-430,-150"><b>Existing QA gate</b><span>stays on during the pilot</span></div>
-  <ol class="wsteps"><li>Board arrives</li><li>AOI takes a picture</li><li>AI double-checks</li><li>Board moves on, or goes to a person</li></ol>
-  <p class="wcap">Concept animation made in Blender for this talk, not real machine footage</p>
+<section class="slide paper cx walk" id="s-route" data-section="solution" data-speaker="C" data-title="Where each board goes" data-label="Solution" data-time="26" data-holds="4" data-stepmap="3">
+  <p class="tag cx-tag">Back on the line</p>
+  <h2 class="cx-h">Where each board goes</h2>
+  <div class="cx-say all">
+    <div class="res go"><b>Board 01</b><p>moves on to the next stage</p></div>
+    <div class="res stop"><b>Board 02</b><p>goes to a person for a closer check</p></div>
+    <p class="cx-note">People still make the final decision.</p>
+  </div>
+  <div class="cx-frame"><div class="wstage">
+    <div class="wv"><img class="hold" alt="3D render: one board moves on, the other waits in the review tray"><img class="hold" alt=""></div>
+    <svg class="wlines" viewBox="0 0 1920 1080" aria-hidden="true"></svg>
+    <div class="wc go" data-state="0" data-at="anc_next" data-off="-60,-215"><b>Board 01</b></div>
+    <div class="wc stop" data-state="0" data-at="anc_review" data-off="-300,190"><b>Board 02</b></div>
+  </div></div>
+  <ol class="cx-steps"><li>Board arrives</li><li>Camera takes a picture</li><li>AI checks the alarms</li><li>Board moves on, or goes to a person</li></ol>
+  <p class="cx-cap">Concept animation made in Blender for this talk, not real machine footage</p>
   <aside class="notes">
-    <p class="cue">[slide opens → the camera pulls back on its own (→ skips ahead)]</p>
-    <p>Back on the line, the first board moves on. The second board goes to the review area, where a person makes the final call. And our QA gate at the end of the line stays on during the pilot.</p>
+    <p class="cue">[slide appears: both boards are already in place, no key needed]</p>
+    <p>The first PCB moves to the next stage.</p>
+    <p>The second PCB is sent to a worker for further inspection.</p>
+    <p>We still need workers to make the final decision.</p>
     <p class="cue">[transition to D]</p>
-    <p>Now that we know how the system works, let’s move on to the benefits it can bring to our company.</p>
+    <p>Now that we know how the system works, let’s move on to its benefits.</p>
   </aside>
 </section>
 
@@ -540,7 +537,7 @@
   </aside>
 </section>
 
-<section class="slide paper" id="s-action" data-section="close" data-speaker="A" data-title="Action request — small-scale trial" data-label="Conclusion" data-time="24">
+<section class="slide paper" id="s-action" data-section="close" data-speaker="A" data-title="Action request — small-scale trial" data-label="Conclusion" data-time="18">
   <h2 class="head">Our recommended action: a small-scale trial</h2>
   <ol class="phases">
     <li><b>Before the trial</b>Set clear evaluation measures.</li>
@@ -557,7 +554,7 @@
   </aside>
 </section>
 
-<section class="slide paper" id="s-thanks" data-section="close" data-speaker="A" data-title="Thank you / Q&amp;A" data-label="Questions" data-time="8">
+<section class="slide paper" id="s-thanks" data-section="close" data-speaker="A" data-title="Thank you / Q&amp;A" data-label="Questions" data-time="6">
   <div class="half-r" style="width:1060px"><img src="media/renders/hero_station.jpg" alt="Render of the inspection station" style="object-position:70% 50%"></div>
   <div class="copy">
     <h1>Thank you.</h1>

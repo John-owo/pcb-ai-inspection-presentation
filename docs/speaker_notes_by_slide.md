@@ -15,8 +15,6 @@ In the deck these notes are visible only in the presenter window (press **P**).
 ## 2. One tiny defect, real consequences — Speaker A (~0:22)
 > It gets assembled into a finished product and shipped to a customer. A few days later, the product fails.
 
-- *[click → consequences appear]*
-
 > Suddenly, your factor is dealing with customer complaints, costly compensation, and damaged business trust—all cost because of one missed tiny defect.
 
 
@@ -63,79 +61,81 @@ In the deck these notes are visible only in the presenter window (press **P**).
 
 > When defective PCBs slip past our line and reach customers, the financial impact is severe—resulting in expensive rework, high material scrap rates, warranty claims, and damaged brand reputation.
 
-- *[click → question appears]*
-
 > Clearly, continuing with these outdated methods is no longer sustainable. So, how can we break this cycle of high costs and inspection errors?
 
 - *[hand over to C · John]*
 
 
-## 9. Our solution — keep the AOI, add an AI double-check — Speaker C (~0:31)
+## 9. Our solution — keep the AOI, add an AI double-check — Speaker C (~0:17)
 - *[C · John] [slide appears]*
 
-> To solve these problems, we don’t replace our AOI. We add an AI double-check right after it.
+> To solve these problems, we propose adding AI to our existing AOI system.
 
-> The AI learns from pictures of our own boards.
+> When AOI finds a possible defect, AI checks it again.
 
-- *[click → the two routes appear]*
-
-> When the AOI flags a board, the AI looks at the same picture again. False alarms go back to the line. Real defects, or anything the AI isn’t sure about, go to a person.
+> This can help reduce false alarms and save time.
 
 - *[→ the line walkthrough]*
 
 
-## 10. How it works on the line — 3D walkthrough — Speaker C (~0:38)
-- *[3D walkthrough · → plays to the next stop (press → again to skip ahead) · ← jumps back one stop]*
+## 10. How it works on the line — 3D walkthrough — Speaker C (~0:36)
+- *[3D walkthrough · each → changes the picture at once, no waiting · ← goes back one]*
 
-> Let me show you how it works on the line.
+> Now, let me show you how our system works.
 
-- *[→ boards move into the AOI station]*
+- *[→ 1 · the camera]*
 
-> Every board goes through the AOI station, and the camera takes a picture.
+> First, a camera takes a picture of the PCB.
 
-- *[→ the station screen, board 01]*
+- *[→ 2 · the AI checks the AOI alarms]*
 
-> Then the AI checks every AOI alarm. This board had two alarms, and both are false alarms. So it goes straight back to the line.
+> Then, AI checks the alarms from AOI.
 
-- *[→ board 02]*
+- *[→ 3 · board 01 result]*
 
-> The next board is different. Let’s look at the screen.
+> The first PCB has two alarms, but both are false alarms. So, it can move to the next stage.
 
-- Concept animation of the proposed pilot, rendered in Blender (animation/). Offline fallback: each stop is also a still image, so the slide works even if the video cannot play.
+- *[→ 4 · board 02]*
+
+> Now, let’s take a closer look at the second PCB.
+
+- *[→ the inspection screen]*
+
+- Concept animation of the proposed pilot, rendered in Blender (animation/). Each step shows one still from that render.
 
 
-## 11. Inspection screen — concept demo — Speaker C (~0:51)
-- *[inspection screen · → next step · keys 1–6 zoom to an alarm, 0 fits the board · click Board 01 in the queue to show it]*
+## 11. Inspection screen — concept demo — Speaker C (~0:33)
+- *[inspection screen · board 02 with six AOI alarms]*
 
-> This is a concept of the review screen. The results are simulated, not a live AI. The AOI flagged six areas on this board.
+> This is a simulation of our AI inspection system. As you can see, AOI has found six possible defects.
 
-- *[→ the AI checks each alarm]*
+- *[→ all AI results appear at once]*
 
-> The AI checks them one by one. Two are false alarms, like this reflection on a metal part, so they’re cleared.
+> After the AI check, two are false alarms, three are real defects, and one needs further inspection.
 
-- *[→ evidence pictures]*
+> So, workers only need to check four areas instead of six. This helps reduce unnecessary manual work.
 
-> Three are real defects: a missing part, a shifted part, and a solder bridge. And for one area, the AI isn’t sure.
-
-- *[→ route the board]*
-
-> So the inspector checks four areas instead of six, with the pictures ready. Every decision is saved, so we can measure the pilot.
+- *[→ back on the line]*
 
 - Scripted concept demo (animation/demo_flags.py); board images rendered in Blender from the same 3D board as the walkthrough. Not model output. If asked: our group also trained a YOLO model on DeepPCB (bare-board defects); it is kept in demo/model and presentation/yolo_demo_legacy.html, outside the talk.
 
 
-## 12. Where each board goes — Speaker C (~0:34)
-- *[slide opens → the camera pulls back on its own (→ skips ahead)]*
+## 12. Where each board goes — Speaker C (~0:26)
+- *[slide appears: both boards are already in place, no key needed]*
 
-> Back on the line, the first board moves on. The second board goes to the review area, where a person makes the final call. And our QA gate at the end of the line stays on during the pilot.
+> The first PCB moves to the next stage.
+
+> The second PCB is sent to a worker for further inspection.
+
+> We still need workers to make the final decision.
 
 - *[transition to D]*
 
-> Now that we know how the system works, let’s move on to the benefits it can bring to our company.
+> Now that we know how the system works, let’s move on to its benefits.
 
 
 ## 13. Four checks instead of six — Speaker D (~0:17)
-- *0:00–0:17   Let the two false alarms fade out. Point to the four remaining checks.*
+- *0:00–0:17   Point to the two cleared false alarms. Point to the four remaining checks.*
 
 > Remember the board in John’s demo?
 
@@ -205,7 +205,7 @@ In the deck these notes are visible only in the presenter window (press **P**).
 
 
 ## 19. When the light changes — Speaker D (~0:20)
-- *1:48–2:08   Let the glare move across the right-hand image.*
+- *1:48–2:08   Point to the glare on the right-hand image.*
 
 > Look at these two pictures. Same board, different light.
 
@@ -236,11 +236,11 @@ In the deck these notes are visible only in the presenter window (press **P**).
 > Remember the defective PCB we mentioned at the beginning? Through today’s presentation, we saw how manual inspection and traditional AOI can easily lead to missed defects or inconsistent results. We also see how an AI system works to help manufacturers catch defects more effectively. At the same time, even when we consider the implementation costs, value, and overall feasibility, it is still well worth evaluating.
 
 
-## 22. Action request — small-scale trial — Speaker A (~0:24)
+## 22. Action request — small-scale trial — Speaker A (~0:18)
 > Therefore, we recommend starting with a small-scale trial and deciding whether to expand after confirming the results. Before the trial begins, we can set clear evaluations,such as miss rate, false alarm rate, and inspection time.
 
 
-## 23. Thank you / Q&A — Speaker A (~0:08)
+## 23. Thank you / Q&A — Speaker A (~0:06)
 > Thank you for listening. We’d be happy to take your questions
 
 - *[Q&A — all speakers. References are on the next (appendix) slide.]*

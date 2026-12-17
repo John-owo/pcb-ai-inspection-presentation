@@ -29,7 +29,7 @@ In the deck these notes are visible only in the presenter window (press **P**).
 
 
 ## 4. Objective & overview — Speaker A (~0:25)
-> Our goal today is to show why your factory should introduce an AI-powered visual inspection system on one production line first.
+> Our goal today is to show why your factory should introduce an AI-powered visual inspection system on one production line.
 
 > First, we’ll examine the limitations of current inspection methods. Next, we’ll explain our AI solution and how it works. Finally, we’ll look at the system’s value, costs, and overall feasibility.
 

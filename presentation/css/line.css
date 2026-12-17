@@ -65,8 +65,8 @@ body.line #tblock { display: grid; position: absolute; left: 14px; top: 972px; w
 #tblock b { font: 600 20px var(--f); font-stretch: 87.5%; color: #EAF4FF; }
 #tblock .st b { color: #FFE27A; }
 body.line #world.free #tblock, body.line #world.free::before, body.line #world.free::after { display: none; }
-body.line #world.in { animation: card-in .62s cubic-bezier(.2, 1.2, .35, 1) forwards; pointer-events: auto; }
-body.line #world.out { animation: card-out .32s cubic-bezier(.6, 0, .9, .4) forwards; }
+body.line #world.in { animation: card-in .45s cubic-bezier(.2, 1.2, .35, 1) forwards; pointer-events: auto; }
+body.line #world.out { animation: card-out .24s cubic-bezier(.6, 0, .9, .4) forwards; }
 body.line #world.sheet-out > .slide.active { animation: sheet-out .16s ease-in forwards; }
 body.line #world.sheet-in > .slide.active { animation: sheet-in .26s cubic-bezier(.2,.8,.3,1) both; }
 @keyframes card-in { from { opacity: 0; transform: scale(.03); } 22% { opacity: 1; } to { opacity: 1; transform: scale(1); } }
@@ -78,8 +78,8 @@ body.line #world.sheet-in > .slide.active { animation: sheet-in .26s cubic-bezie
 body.line #world.free { left: 0; top: 0; width: 1920px; height: 1080px; border: 0; box-shadow: none; border-radius: 0; transform-origin: 30% 50%;
   background: linear-gradient(90deg, rgba(11,46,92,.94) 0 28%, rgba(11,46,92,.6) 40%, rgba(11,46,92,0) 56%); }
 body.line #world.free > .slide { left: 0; top: 0; transform: none; }
-body.line #world.free.in { animation: free-in .7s ease forwards; }
-body.line #world.free.out { animation: free-out .3s ease forwards; }
+body.line #world.free.in { animation: free-in .45s ease forwards; }
+body.line #world.free.out { animation: free-out .24s ease forwards; }
 @keyframes free-in { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
 @keyframes free-out { from { opacity: 1; } to { opacity: 0; } }
 

@@ -44,14 +44,13 @@
     <div class="stop-pt s3"><span class="dot"></span><h3>A few days later</h3><p>the product is in use</p></div>
     <div class="stop-pt s4"><span class="dot"></span><h3>The product fails</h3><p>at the customer</p></div>
   </div>
-  <div class="costs" data-step="1">
+  <div class="costs">
     <p class="costs-lead">What the factory then deals with</p>
     <ul><li>Customer complaints</li><li>Costly compensation</li><li>Damaged business trust</li></ul>
   </div>
   <p class="caption bl">Illustrative scenario</p>
   <aside class="notes">
     <p>It gets assembled into a finished product and shipped to a customer. A few days later, the product fails.</p>
-    <p class="cue">[click → consequences appear]</p>
     <p>Suddenly, your factor is dealing with customer complaints, costly compensation, and damaged business trust—all cost because of one missed tiny defect.</p>
   </aside>
 </section>
@@ -87,14 +86,14 @@
 <section class="slide paper" id="s-goal" data-section="opening" data-speaker="A" data-title="Objective &amp; overview" data-label="Opening" data-time="25">
   <div class="half-r" style="width:700px"><img src="media/renders/hero_station.jpg" alt="Render of the proposed inspection station" style="object-position:78% 50%"></div>
   <p class="tag" style="position:absolute;left:120px;top:110px">Our goal today</p>
-  <h2 class="goal">Start <span class="nw">AI-powered</span> visual inspection on one production line first.</h2>
+  <h2 class="goal">Start <span class="nw">AI-powered</span> visual inspection on one production line.</h2>
   <ol class="agenda">
     <li><b>Problem</b><span>Where today’s inspection falls short</span></li>
     <li><b>Solution</b><span>Our AI system and how it works</span></li>
     <li><b>Benefits</b><span>Value, costs and feasibility</span></li>
   </ol>
   <aside class="notes">
-    <p>Our goal today is to show why your factory should introduce an AI-powered visual inspection system on one production line first.</p>
+    <p>Our goal today is to show why your factory should introduce an AI-powered visual inspection system on one production line.</p>
     <p>First, we’ll examine the limitations of current inspection methods. Next, we’ll explain our AI solution and how it works. Finally, we’ll look at the system’s value, costs, and overall feasibility.</p>
     <p class="cue">[hand over to B]</p>
   </aside>
@@ -196,12 +195,11 @@
     <div class="bar b4"><h3>Brand reputation</h3><p>the hardest to win back</p></div>
   </div>
   <div class="axis"><span>Found in the factory</span><span>Found by the customer</span></div>
-  <div class="q" data-step="1"><p>So, how can we break this cycle?</p></div>
+  <div class="q"><p>So, how can we break this cycle?</p></div>
   <aside class="notes">
     <p>According to electronics manufacturing benchmarks, manual inspection only achieves around 80% accuracy, while traditional AOI often generates false-call rates exceeding 30%.</p>
     <p class="flag" id="flag-bench">FLAG for B: the 80% / 30% figures are not shown on the slide until a source is confirmed — see docs/claim_review.md.</p>
     <p>When defective PCBs slip past our line and reach customers, the financial impact is severe—resulting in expensive rework, high material scrap rates, warranty claims, and damaged brand reputation.</p>
-    <p class="cue">[click → question appears]</p>
     <p>Clearly, continuing with these outdated methods is no longer sustainable. So, how can we break this cycle of high costs and inspection errors?</p>
     <p class="cue">[hand over to C · John]</p>
   </aside>
@@ -234,7 +232,7 @@
     <text x="883" y="242" text-anchor="middle" class="sf-ai-t">AI double-check</text>
     <text x="883" y="284" text-anchor="middle" class="sf-ai-s">looks at the same picture again</text>
     <text x="883" y="378" text-anchor="middle" class="sf-s">learns from pictures of our own boards</text>
-    <g data-step="1" class="sf-routes">
+    <g class="sf-routes">
       <path d="M1058 214 H1150 Q1180 214 1180 184 V100 Q1180 70 1210 70" class="sf-l go" marker-end="url(#sf-g)"/>
       <text x="1200" y="158" class="sf-t go">False alarm</text>
       <text x="1200" y="194" class="sf-s">back to the line</text>
@@ -244,7 +242,7 @@
       <text x="1472" y="472" text-anchor="middle" class="sf-s">real defect, or AI not sure</text>
     </g>
   </svg>
-  <div class="keeps" data-step="1">
+  <div class="keeps">
     <div><p class="k">Stays the same</p><p>The AOI machine, our inspectors and the final QA gate</p></div>
     <div><p class="k">New</p><p>AI software that reviews each AOI alarm</p></div>
   </div>
@@ -252,7 +250,6 @@
     <p class="cue">[C · John] [slide appears]</p>
     <p>To solve these problems, we don’t replace our AOI. We add an AI double-check right after it.</p>
     <p>The AI learns from pictures of our own boards.</p>
-    <p class="cue">[click → the two routes appear]</p>
     <p>When the AOI flags a board, the AI looks at the same picture again. False alarms go back to the line. Real defects, or anything the AI isn’t sure about, go to a person.</p>
     <p class="cue">[→ the line walkthrough]</p>
   </aside>
@@ -381,7 +378,7 @@
   </div>
   <p class="db-foot">Simulated results from the inspection demo on slide 11</p>
   <aside class="notes">
-    <p class="cue">0:00–0:17 &nbsp; Let the two false alarms fade out. Point to the four remaining checks.</p>
+    <p class="cue">0:00–0:17 &nbsp; Point to the two cleared false alarms. Point to the four remaining checks.</p>
     <p>Remember the board in John’s demo?</p>
     <p>The machine flagged six spots. Two were false alarms. So our inspector only had to check four.</p>
     <p>That’s two fewer checks on one board.</p>
@@ -495,7 +492,7 @@
   </div>
   <p class="db-foot">Simulated lighting change on a 3D render of the same board</p>
   <aside class="notes">
-    <p class="cue">1:48–2:08 &nbsp; Let the glare move across the right-hand image.</p>
+    <p class="cue">1:48–2:08 &nbsp; Point to the glare on the right-hand image.</p>
     <p>Look at these two pictures. Same board, different light.</p>
     <p>That small change can fool the AI.</p>
     <p>Inspectors can take the tricky cases. They can also check a few boards the AI passed.</p>
@@ -531,7 +528,7 @@
     <h2>Why is AI visual inspection worth trying?</h2>
     <dl class="recap">
       <dt>Problem</dt><dd>Manual checks and traditional AOI can miss defects or give inconsistent results.</dd>
-      <dt>Solution</dt><dd>An AI system helps catch defects more consistently.</dd>
+      <dt>Solution</dt><dd>An AI system helps catch defects more effectively.</dd>
       <dt>Benefits</dt><dd>Even counting costs, value and feasibility, it is worth evaluating.</dd>
     </dl>
   </div>
@@ -539,25 +536,24 @@
   <div class="mark stop cb" style="left:1695px;top:472px;width:120px;height:100px"><i></i><b>Remember this one?</b></div>
   <aside class="notes">
     <p>To conclude, let’s return to our main point : why is AI visual inspection worth trying?</p>
-    <p>Remember the defective PCB we mentioned at the beginning? Through today’s presentation, we saw how manual inspection and traditional AOI can easily lead to missed defects or inconsistent results. We also see how an AI system works to help manufacturers catch defects more consistently. At the same time, even when we consider the implementation costs, value, and overall feasibility, it is still well worth evaluating.</p>
+    <p>Remember the defective PCB we mentioned at the beginning? Through today’s presentation, we saw how manual inspection and traditional AOI can easily lead to missed defects or inconsistent results. We also see how an AI system works to help manufacturers catch defects more effectively. At the same time, even when we consider the implementation costs, value, and overall feasibility, it is still well worth evaluating.</p>
   </aside>
 </section>
 
-<section class="slide paper" id="s-action" data-section="close" data-speaker="A" data-title="Action request — one-line trial" data-label="Conclusion" data-time="24">
-  <h2 class="head">Our next step: a one-line trial</h2>
+<section class="slide paper" id="s-action" data-section="close" data-speaker="A" data-title="Action request — small-scale trial" data-label="Conclusion" data-time="24">
+  <h2 class="head">Our recommended action: a small-scale trial</h2>
   <ol class="phases">
-    <li><b>Before the trial</b>Set clear measures and record today’s baseline on a labelled sample.</li>
-    <li><b>Trial on one line, then decide</b>AI assists while existing checks stay on. Expand to more lines only if the data supports it.</li>
+    <li><b>Before the trial</b>Set clear evaluation measures.</li>
+    <li><b>Start small, then decide</b>Expand only after confirming the results.</li>
   </ol>
   <table class="metrics">
     <tr><th>What we measure</th><th>How</th></tr>
     <tr><td>Miss rate</td><td>defective boards missed ÷ known defective boards</td></tr>
     <tr><td>False-alarm rate</td><td>good boards flagged ÷ known good boards</td></tr>
     <tr><td>Inspection time</td><td>review time per board, before and during the trial</td></tr>
-    <tr><td>Costs and savings</td><td>actual trial costs compared with actual savings</td></tr>
   </table>
   <aside class="notes">
-    <p>Therefore, we recommend starting with a trial on one production line and deciding whether to expand after confirming the results. Before the trial begins, we can set clear evaluation,such as miss rate, false alarm rate, and inspection time—so future decisions can be based on real data.</p>
+    <p>Therefore, we recommend starting with a small-scale trial and deciding whether to expand after confirming the results. Before the trial begins, we can set clear evaluations,such as miss rate, false alarm rate, and inspection time.</p>
   </aside>
 </section>
 
@@ -569,7 +565,7 @@
     <p class="lead">We’d be happy to take your questions.</p>
   </div>
   <aside class="notes">
-    <p>Thank you for your time and attention. We’d be happy to take your questions</p>
+    <p>Thank you for listening. We’d be happy to take your questions</p>
     <p class="cue">[Q&amp;A — all speakers. References are on the next (appendix) slide.]</p>
   </aside>
 </section>

@@ -29,7 +29,7 @@ In the deck these notes are visible only in the presenter window (press **P**).
 
 
 ## 4. Objective & overview — Speaker A (~0:25)
-> Our goal today is to show why your factory should introduce an AI-powered visual inspection system on one production line first.
+> Our goal today is to show why your factory should introduce an AI-powered visual inspection system on one production line.
 
 > First, we’ll examine the limitations of current inspection methods. Next, we’ll explain our AI solution and how it works. Finally, we’ll look at the system’s value, costs, and overall feasibility.
 
@@ -233,15 +233,15 @@ In the deck these notes are visible only in the presenter window (press **P**).
 ## 21. To conclude — summary — Speaker A (~0:39)
 > To conclude, let’s return to our main point : why is AI visual inspection worth trying?
 
-> Remember the defective PCB we mentioned at the beginning? Through today’s presentation, we saw how manual inspection and traditional AOI can easily lead to missed defects or inconsistent results. We also see how an AI system works to help manufacturers catch defects more consistently. At the same time, even when we consider the implementation costs, value, and overall feasibility, it is still well worth evaluating.
+> Remember the defective PCB we mentioned at the beginning? Through today’s presentation, we saw how manual inspection and traditional AOI can easily lead to missed defects or inconsistent results. We also see how an AI system works to help manufacturers catch defects more effectively. At the same time, even when we consider the implementation costs, value, and overall feasibility, it is still well worth evaluating.
 
 
-## 22. Action request — one-line trial — Speaker A (~0:24)
-> Therefore, we recommend starting with a trial on one production line and deciding whether to expand after confirming the results. Before the trial begins, we can set clear evaluation,such as miss rate, false alarm rate, and inspection time—so future decisions can be based on real data.
+## 22. Action request — small-scale trial — Speaker A (~0:24)
+> Therefore, we recommend starting with a small-scale trial and deciding whether to expand after confirming the results. Before the trial begins, we can set clear evaluations,such as miss rate, false alarm rate, and inspection time.
 
 
 ## 23. Thank you / Q&A — Speaker A (~0:08)
-> Thank you for your time and attention. We’d be happy to take your questions
+> Thank you for listening. We’d be happy to take your questions
 
 - *[Q&A — all speakers. References are on the next (appendix) slide.]*
 
